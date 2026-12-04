@@ -1,0 +1,285 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/highschool/analysis/recovered/a.class
+  Last modified Dec 4, 2026; size 1280 bytes
+  SHA-256 checksum c3be30c5ae194e651df2ff547e8ced847d7573dfec034e45d308bf9f06abbe78
+public final class a
+  minor version: 3
+  major version: 45
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #1                          // a
+  super_class: #5                         // java/lang/Object
+  interfaces: 0, fields: 3, methods: 5, attributes: 0
+Constant pool:
+   #1 = Class              #52            // a
+   #2 = Class              #57            // f
+   #3 = Class              #59            // java/io/ByteArrayInputStream
+   #4 = Class              #60            // java/lang/Exception
+   #5 = Class              #61            // java/lang/Object
+   #6 = Class              #62            // java/lang/String
+   #7 = Class              #63            // javax/microedition/media/Manager
+   #8 = Class              #64            // javax/microedition/media/Player
+   #9 = Fieldref           #1.#27         // a.a:[Ljavax/microedition/media/Player;
+  #10 = Fieldref           #1.#29         // a.a:[Ljava/lang/String;
+  #11 = Fieldref           #1.#30         // a.a:I
+  #12 = Methodref          #5.#24         // java/lang/Object."<init>":()V
+  #13 = Methodref          #3.#25         // java/io/ByteArrayInputStream."<init>":([B)V
+  #14 = Methodref          #2.#26         // f.a:(Ljava/lang/String;)V
+  #15 = Methodref          #2.#28         // f.a:(I)[B
+  #16 = Methodref          #7.#31         // javax/microedition/media/Manager.createPlayer:(Ljava/io/InputStream;Ljava/lang/String;)Ljavax/microedition/media/Player;
+  #17 = Methodref          #2.#32         // f.d:()V
+  #18 = InterfaceMethodref #8.#33         // javax/microedition/media/Player.getState:()I
+  #19 = InterfaceMethodref #8.#34         // javax/microedition/media/Player.setLoopCount:(I)V
+  #20 = InterfaceMethodref #8.#35         // javax/microedition/media/Player.start:()V
+  #21 = InterfaceMethodref #8.#36         // javax/microedition/media/Player.stop:()V
+  #22 = String             #53            // audio/midi
+  #23 = String             #54            // audio/x-wav
+  #24 = NameAndType        #47:#39        // "<init>":()V
+  #25 = NameAndType        #47:#45        // "<init>":([B)V
+  #26 = NameAndType        #52:#44        // a:(Ljava/lang/String;)V
+  #27 = NameAndType        #52:#51        // a:[Ljavax/microedition/media/Player;
+  #28 = NameAndType        #52:#41        // a:(I)[B
+  #29 = NameAndType        #52:#50        // a:[Ljava/lang/String;
+  #30 = NameAndType        #52:#49        // a:I
+  #31 = NameAndType        #55:#43        // createPlayer:(Ljava/io/InputStream;Ljava/lang/String;)Ljavax/microedition/media/Player;
+  #32 = NameAndType        #56:#39        // d:()V
+  #33 = NameAndType        #58:#38        // getState:()I
+  #34 = NameAndType        #65:#40        // setLoopCount:(I)V
+  #35 = NameAndType        #66:#39        // start:()V
+  #36 = NameAndType        #67:#39        // stop:()V
+  #37 = Class              #69            // "[B"
+  #38 = Utf8               ()I
+  #39 = Utf8               ()V
+  #40 = Utf8               (I)V
+  #41 = Utf8               (I)[B
+  #42 = Utf8               (IZ)V
+  #43 = Utf8               (Ljava/io/InputStream;Ljava/lang/String;)Ljavax/microedition/media/Player;
+  #44 = Utf8               (Ljava/lang/String;)V
+  #45 = Utf8               ([B)V
+  #46 = Utf8               <clinit>
+  #47 = Utf8               <init>
+  #48 = Utf8               Code
+  #49 = Utf8               I
+  #50 = Utf8               [Ljava/lang/String;
+  #51 = Utf8               [Ljavax/microedition/media/Player;
+  #52 = Utf8               a
+  #53 = Utf8               audio/midi
+  #54 = Utf8               audio/x-wav
+  #55 = Utf8               createPlayer
+  #56 = Utf8               d
+  #57 = Utf8               f
+  #58 = Utf8               getState
+  #59 = Utf8               java/io/ByteArrayInputStream
+  #60 = Utf8               java/lang/Exception
+  #61 = Utf8               java/lang/Object
+  #62 = Utf8               java/lang/String
+  #63 = Utf8               javax/microedition/media/Manager
+  #64 = Utf8               javax/microedition/media/Player
+  #65 = Utf8               setLoopCount
+  #66 = Utf8               start
+  #67 = Utf8               stop
+  #68 = Utf8               StackMap
+  #69 = Utf8               [B
+{
+  static javax.microedition.media.Player[] a;
+    descriptor: [Ljavax/microedition/media/Player;
+    flags: (0x0008) ACC_STATIC
+
+  static int a;
+    descriptor: I
+    flags: (0x0008) ACC_STATIC
+
+  static java.lang.String[] a;
+    descriptor: [Ljava/lang/String;
+    flags: (0x0008) ACC_STATIC
+
+  public a();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #12                 // Method java/lang/Object."<init>":()V
+         4: return
+
+  static void a(java.lang.String);
+    descriptor: (Ljava/lang/String;)V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=5, locals=4, args_size=1
+         0: aload_0
+         1: invokestatic  #14                 // Method f.a:(Ljava/lang/String;)V
+         4: getstatic     #9                  // Field a:[Ljavax/microedition/media/Player;
+         7: ifnonnull     18
+        10: bipush        15
+        12: anewarray     #8                  // class javax/microedition/media/Player
+        15: putstatic     #9                  // Field a:[Ljavax/microedition/media/Player;
+        18: iconst_0
+        19: istore_1
+        20: iload_1
+        21: bipush        15
+        23: if_icmpge     103
+        26: iload_1
+        27: invokestatic  #15                 // Method f.a:(I)[B
+        30: dup
+        31: astore_2
+        32: arraylength
+        33: ifne          39
+        36: goto          97
+        39: aload_2
+        40: iconst_0
+        41: baload
+        42: bipush        82
+        44: if_icmpne     57
+        47: getstatic     #10                 // Field a:[Ljava/lang/String;
+        50: iload_1
+        51: ldc           #23                 // String audio/x-wav
+        53: aastore
+        54: goto          72
+        57: aload_2
+        58: iconst_0
+        59: baload
+        60: bipush        77
+        62: if_icmpne     72
+        65: getstatic     #10                 // Field a:[Ljava/lang/String;
+        68: iload_1
+        69: ldc           #22                 // String audio/midi
+        71: aastore
+        72: getstatic     #9                  // Field a:[Ljavax/microedition/media/Player;
+        75: iload_1
+        76: new           #3                  // class java/io/ByteArrayInputStream
+        79: dup
+        80: aload_2
+        81: invokespecial #13                 // Method java/io/ByteArrayInputStream."<init>":([B)V
+        84: getstatic     #10                 // Field a:[Ljava/lang/String;
+        87: iload_1
+        88: aaload
+        89: invokestatic  #16                 // Method javax/microedition/media/Manager.createPlayer:(Ljava/io/InputStream;Ljava/lang/String;)Ljavax/microedition/media/Player;
+        92: aastore
+        93: goto          97
+        96: pop
+        97: iinc          1, 1
+       100: goto          20
+       103: invokestatic  #17                 // Method f.d:()V
+       106: return
+      Exception table:
+         from    to  target type
+            72    93    96   Class java/lang/Exception
+      StackMap: number_of_entries = 8
+        frame_type = 255 offset = 18
+          locals = [ class java/lang/String ]
+          stack = []
+        frame_type = 255 offset = 20
+          locals = [ class java/lang/String, int ]
+          stack = []
+        frame_type = 255 offset = 39
+          locals = [ class java/lang/String, int, class "[B" ]
+          stack = []
+        frame_type = 255 offset = 57
+          locals = [ class java/lang/String, int, class "[B" ]
+          stack = []
+        frame_type = 255 offset = 72
+          locals = [ class java/lang/String, int, class "[B" ]
+          stack = []
+        frame_type = 255 offset = 96
+          locals = [ class java/lang/String, int, class "[B" ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 255 offset = 97
+          locals = [ class java/lang/String, int, class "[B" ]
+          stack = []
+        frame_type = 255 offset = 103
+          locals = [ class java/lang/String, int ]
+          stack = []
+
+  static void a(int, boolean);
+    descriptor: (IZ)V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=2, locals=3, args_size=2
+         0: getstatic     #11                 // Field a:I
+         3: iconst_m1
+         4: if_icmpeq     26
+         7: getstatic     #9                  // Field a:[Ljavax/microedition/media/Player;
+        10: getstatic     #11                 // Field a:I
+        13: aaload
+        14: invokeinterface #18,  1           // InterfaceMethod javax/microedition/media/Player.getState:()I
+        19: sipush        400
+        22: if_icmpne     26
+        25: return
+        26: getstatic     #9                  // Field a:[Ljavax/microedition/media/Player;
+        29: iload_0
+        30: aaload
+        31: iload_1
+        32: ifeq          40
+        35: bipush        100
+        37: goto          41
+        40: iconst_1
+        41: invokeinterface #19,  2           // InterfaceMethod javax/microedition/media/Player.setLoopCount:(I)V
+        46: getstatic     #9                  // Field a:[Ljavax/microedition/media/Player;
+        49: iload_0
+        50: aaload
+        51: invokeinterface #20,  1           // InterfaceMethod javax/microedition/media/Player.start:()V
+        56: iload_0
+        57: putstatic     #11                 // Field a:I
+        60: return
+        61: pop
+        62: return
+      Exception table:
+         from    to  target type
+             0    25    61   Class java/lang/Exception
+            26    60    61   Class java/lang/Exception
+      StackMap: number_of_entries = 4
+        frame_type = 255 offset = 26
+          locals = [ int, int ]
+          stack = []
+        frame_type = 255 offset = 40
+          locals = [ int, int ]
+          stack = [ class javax/microedition/media/Player ]
+        frame_type = 255 offset = 41
+          locals = [ int, int ]
+          stack = [ class javax/microedition/media/Player, int ]
+        frame_type = 255 offset = 61
+          locals = [ int, int ]
+          stack = [ class java/lang/Exception ]
+
+  static void a();
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=0
+         0: getstatic     #9                  // Field a:[Ljavax/microedition/media/Player;
+         3: ifnull        25
+         6: getstatic     #11                 // Field a:I
+         9: iconst_m1
+        10: if_icmpeq     25
+        13: getstatic     #9                  // Field a:[Ljavax/microedition/media/Player;
+        16: getstatic     #11                 // Field a:I
+        19: aaload
+        20: invokeinterface #21,  1           // InterfaceMethod javax/microedition/media/Player.stop:()V
+        25: return
+        26: pop
+        27: return
+      Exception table:
+         from    to  target type
+             0    25    26   Class java/lang/Exception
+      StackMap: number_of_entries = 2
+        frame_type = 255 offset = 25
+          locals = []
+          stack = []
+        frame_type = 255 offset = 26
+          locals = []
+          stack = [ class java/lang/Exception ]
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: bipush        15
+         2: anewarray     #8                  // class javax/microedition/media/Player
+         5: putstatic     #9                  // Field a:[Ljavax/microedition/media/Player;
+         8: iconst_m1
+         9: putstatic     #11                 // Field a:I
+        12: bipush        15
+        14: anewarray     #6                  // class java/lang/String
+        17: putstatic     #10                 // Field a:[Ljava/lang/String;
+        20: return
+}

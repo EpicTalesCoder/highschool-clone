@@ -1,0 +1,48 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/highschool/analysis/recovered/k.class
+  Last modified Dec 4, 2026; size 176 bytes
+  SHA-256 checksum 6c7e3092caed21be5f12b034d28b35a782736fecb847b14a1e639e2d04bb92e1
+interface k
+  minor version: 3
+  major version: 45
+  flags: (0x0600) ACC_INTERFACE, ACC_ABSTRACT
+  this_class: #3                          // k
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 2, methods: 1, attributes: 0
+Constant pool:
+   #1 = Class              #15            // c
+   #2 = Class              #16            // java/lang/Object
+   #3 = Class              #17            // k
+   #4 = Fieldref           #3.#7          // k.a:I
+   #5 = Fieldref           #1.#7          // c.a:I
+   #6 = Fieldref           #3.#8          // k.b:I
+   #7 = NameAndType        #13:#12        // a:I
+   #8 = NameAndType        #14:#12        // b:I
+   #9 = Utf8               ()V
+  #10 = Utf8               <clinit>
+  #11 = Utf8               Code
+  #12 = Utf8               I
+  #13 = Utf8               a
+  #14 = Utf8               b
+  #15 = Utf8               c
+  #16 = Utf8               java/lang/Object
+  #17 = Utf8               k
+{
+  public static final int a;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  public static final int b;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=1, locals=1, args_size=0
+         0: sipush        512
+         3: putstatic     #4                  // Field a:I
+         6: getstatic     #5                  // Field c.a:I
+         9: putstatic     #6                  // Field b:I
+        12: return
+}

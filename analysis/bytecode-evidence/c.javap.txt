@@ -1,0 +1,901 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/highschool/analysis/recovered/c.class
+  Last modified Dec 4, 2026; size 1378 bytes
+  SHA-256 checksum 818e998fe616f1fd7f413cabc06b351a382cdb3f84ff0daf50391c0bde429933
+interface c
+  minor version: 3
+  major version: 45
+  flags: (0x0600) ACC_INTERFACE, ACC_ABSTRACT
+  this_class: #2                          // c
+  super_class: #3                         // java/lang/Object
+  interfaces: 0, fields: 4, methods: 1, attributes: 0
+Constant pool:
+   #1 = Class              #27            // "[I"
+   #2 = Class              #31            // c
+   #3 = Class              #32            // java/lang/Object
+   #4 = Fieldref           #2.#19         // c.a:[[I
+   #5 = Fieldref           #2.#20         // c.a:[I
+   #6 = Fieldref           #2.#21         // c.a:I
+   #7 = Fieldref           #2.#22         // c.b:[[I
+   #8 = Integer            1485824
+   #9 = Integer            5620480
+  #10 = Integer            6885376
+  #11 = Integer            7986944
+  #12 = Integer            10420028
+  #13 = Integer            10682625
+  #14 = Integer            15930379
+  #15 = Integer            16749214
+  #16 = Integer            16753920
+  #17 = Integer            16759631
+  #18 = Integer            16770651
+  #19 = NameAndType        #29:#28        // a:[[I
+  #20 = NameAndType        #29:#27        // a:[I
+  #21 = NameAndType        #29:#26        // a:I
+  #22 = NameAndType        #30:#28        // b:[[I
+  #23 = Utf8               ()V
+  #24 = Utf8               <clinit>
+  #25 = Utf8               Code
+  #26 = Utf8               I
+  #27 = Utf8               [I
+  #28 = Utf8               [[I
+  #29 = Utf8               a
+  #30 = Utf8               b
+  #31 = Utf8               c
+  #32 = Utf8               java/lang/Object
+{
+  public static final int[][] a;
+    descriptor: [[I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  public static final int[][] b;
+    descriptor: [[I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  public static final int[] a;
+    descriptor: [I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  public static final int a;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=7, locals=1, args_size=0
+         0: bipush        14
+         2: anewarray     #1                  // class "[I"
+         5: dup
+         6: iconst_0
+         7: bipush        7
+         9: newarray       int
+        11: dup
+        12: iconst_0
+        13: iconst_0
+        14: iastore
+        15: dup
+        16: iconst_1
+        17: iconst_0
+        18: iastore
+        19: dup
+        20: iconst_2
+        21: bipush        20
+        23: iastore
+        24: dup
+        25: iconst_3
+        26: sipush        150
+        29: iastore
+        30: dup
+        31: iconst_4
+        32: iconst_1
+        33: iastore
+        34: dup
+        35: iconst_5
+        36: iconst_0
+        37: iastore
+        38: dup
+        39: bipush        6
+        41: bipush        30
+        43: iastore
+        44: aastore
+        45: dup
+        46: iconst_1
+        47: bipush        7
+        49: newarray       int
+        51: dup
+        52: iconst_0
+        53: iconst_0
+        54: iastore
+        55: dup
+        56: iconst_1
+        57: iconst_0
+        58: iastore
+        59: dup
+        60: iconst_2
+        61: bipush        80
+        63: iastore
+        64: dup
+        65: iconst_3
+        66: sipush        150
+        69: iastore
+        70: dup
+        71: iconst_4
+        72: iconst_1
+        73: iastore
+        74: dup
+        75: iconst_5
+        76: iconst_0
+        77: iastore
+        78: dup
+        79: bipush        6
+        81: bipush        121
+        83: iastore
+        84: aastore
+        85: dup
+        86: iconst_2
+        87: bipush        7
+        89: newarray       int
+        91: dup
+        92: iconst_0
+        93: iconst_0
+        94: iastore
+        95: dup
+        96: iconst_1
+        97: iconst_0
+        98: iastore
+        99: dup
+       100: iconst_2
+       101: bipush        86
+       103: iastore
+       104: dup
+       105: iconst_3
+       106: sipush        140
+       109: iastore
+       110: dup
+       111: iconst_4
+       112: iconst_0
+       113: iastore
+       114: dup
+       115: iconst_5
+       116: iconst_0
+       117: iastore
+       118: dup
+       119: bipush        6
+       121: iconst_m1
+       122: iastore
+       123: aastore
+       124: dup
+       125: iconst_3
+       126: bipush        7
+       128: newarray       int
+       130: dup
+       131: iconst_0
+       132: iconst_0
+       133: iastore
+       134: dup
+       135: iconst_1
+       136: iconst_0
+       137: iastore
+       138: dup
+       139: iconst_2
+       140: bipush        86
+       142: iastore
+       143: dup
+       144: iconst_3
+       145: sipush        140
+       148: iastore
+       149: dup
+       150: iconst_4
+       151: iconst_0
+       152: iastore
+       153: dup
+       154: iconst_5
+       155: iconst_0
+       156: iastore
+       157: dup
+       158: bipush        6
+       160: iconst_m1
+       161: iastore
+       162: aastore
+       163: dup
+       164: iconst_4
+       165: bipush        7
+       167: newarray       int
+       169: dup
+       170: iconst_0
+       171: iconst_0
+       172: iastore
+       173: dup
+       174: iconst_1
+       175: iconst_0
+       176: iastore
+       177: dup
+       178: iconst_2
+       179: bipush        40
+       181: iastore
+       182: dup
+       183: iconst_3
+       184: sipush        140
+       187: iastore
+       188: dup
+       189: iconst_4
+       190: iconst_1
+       191: iastore
+       192: dup
+       193: iconst_5
+       194: iconst_1
+       195: iastore
+       196: dup
+       197: bipush        6
+       199: bipush        38
+       201: iastore
+       202: aastore
+       203: dup
+       204: iconst_5
+       205: bipush        7
+       207: newarray       int
+       209: dup
+       210: iconst_0
+       211: iconst_0
+       212: iastore
+       213: dup
+       214: iconst_1
+       215: iconst_0
+       216: iastore
+       217: dup
+       218: iconst_2
+       219: bipush        100
+       221: iastore
+       222: dup
+       223: iconst_3
+       224: sipush        142
+       227: iastore
+       228: dup
+       229: iconst_4
+       230: iconst_1
+       231: iastore
+       232: dup
+       233: iconst_5
+       234: iconst_1
+       235: iastore
+       236: dup
+       237: bipush        6
+       239: bipush        100
+       241: iastore
+       242: aastore
+       243: dup
+       244: bipush        6
+       246: bipush        7
+       248: newarray       int
+       250: dup
+       251: iconst_0
+       252: bipush        25
+       254: iastore
+       255: dup
+       256: iconst_1
+       257: iconst_0
+       258: iastore
+       259: dup
+       260: iconst_2
+       261: bipush        120
+       263: iastore
+       264: dup
+       265: iconst_3
+       266: sipush        144
+       269: iastore
+       270: dup
+       271: iconst_4
+       272: iconst_1
+       273: iastore
+       274: dup
+       275: iconst_5
+       276: iconst_1
+       277: iastore
+       278: dup
+       279: bipush        6
+       281: bipush        127
+       283: iastore
+       284: aastore
+       285: dup
+       286: bipush        7
+       288: bipush        7
+       290: newarray       int
+       292: dup
+       293: iconst_0
+       294: iconst_0
+       295: iastore
+       296: dup
+       297: iconst_1
+       298: bipush        28
+       300: iastore
+       301: dup
+       302: iconst_2
+       303: bipush        54
+       305: iastore
+       306: dup
+       307: iconst_3
+       308: sipush        154
+       311: iastore
+       312: dup
+       313: iconst_4
+       314: iconst_1
+       315: iastore
+       316: dup
+       317: iconst_5
+       318: iconst_1
+       319: iastore
+       320: dup
+       321: bipush        6
+       323: bipush        48
+       325: iastore
+       326: aastore
+       327: dup
+       328: bipush        8
+       330: bipush        7
+       332: newarray       int
+       334: dup
+       335: iconst_0
+       336: bipush        25
+       338: iastore
+       339: dup
+       340: iconst_1
+       341: bipush        28
+       343: iastore
+       344: dup
+       345: iconst_2
+       346: bipush        117
+       348: iastore
+       349: dup
+       350: iconst_3
+       351: sipush        154
+       354: iastore
+       355: dup
+       356: iconst_4
+       357: iconst_1
+       358: iastore
+       359: dup
+       360: iconst_5
+       361: iconst_1
+       362: iastore
+       363: dup
+       364: bipush        6
+       366: bipush        117
+       368: iastore
+       369: aastore
+       370: dup
+       371: bipush        9
+       373: bipush        7
+       375: newarray       int
+       377: dup
+       378: iconst_0
+       379: bipush        120
+       381: iastore
+       382: dup
+       383: iconst_1
+       384: bipush        47
+       386: iastore
+       387: dup
+       388: iconst_2
+       389: bipush        120
+       391: iastore
+       392: dup
+       393: iconst_3
+       394: sipush        190
+       397: iastore
+       398: dup
+       399: iconst_4
+       400: iconst_1
+       401: iastore
+       402: dup
+       403: iconst_5
+       404: iconst_1
+       405: iastore
+       406: dup
+       407: bipush        6
+       409: bipush        120
+       411: iastore
+       412: aastore
+       413: dup
+       414: bipush        10
+       416: bipush        7
+       418: newarray       int
+       420: dup
+       421: iconst_0
+       422: bipush        120
+       424: iastore
+       425: dup
+       426: iconst_1
+       427: bipush        47
+       429: iastore
+       430: dup
+       431: iconst_2
+       432: bipush        120
+       434: iastore
+       435: dup
+       436: iconst_3
+       437: sipush        240
+       440: iastore
+       441: dup
+       442: iconst_4
+       443: iconst_0
+       444: iastore
+       445: dup
+       446: iconst_5
+       447: iconst_0
+       448: iastore
+       449: dup
+       450: bipush        6
+       452: iconst_m1
+       453: iastore
+       454: aastore
+       455: dup
+       456: bipush        11
+       458: bipush        7
+       460: newarray       int
+       462: dup
+       463: iconst_0
+       464: bipush        120
+       466: iastore
+       467: dup
+       468: iconst_1
+       469: bipush        47
+       471: iastore
+       472: dup
+       473: iconst_2
+       474: bipush        120
+       476: iastore
+       477: dup
+       478: iconst_3
+       479: sipush        240
+       482: iastore
+       483: dup
+       484: iconst_4
+       485: iconst_0
+       486: iastore
+       487: dup
+       488: iconst_5
+       489: iconst_0
+       490: iastore
+       491: dup
+       492: bipush        6
+       494: iconst_m1
+       495: iastore
+       496: aastore
+       497: dup
+       498: bipush        12
+       500: bipush        7
+       502: newarray       int
+       504: dup
+       505: iconst_0
+       506: bipush        120
+       508: iastore
+       509: dup
+       510: iconst_1
+       511: bipush        47
+       513: iastore
+       514: dup
+       515: iconst_2
+       516: bipush        120
+       518: iastore
+       519: dup
+       520: iconst_3
+       521: sipush        240
+       524: iastore
+       525: dup
+       526: iconst_4
+       527: iconst_0
+       528: iastore
+       529: dup
+       530: iconst_5
+       531: iconst_0
+       532: iastore
+       533: dup
+       534: bipush        6
+       536: iconst_m1
+       537: iastore
+       538: aastore
+       539: dup
+       540: bipush        13
+       542: bipush        7
+       544: newarray       int
+       546: dup
+       547: iconst_0
+       548: bipush        120
+       550: iastore
+       551: dup
+       552: iconst_1
+       553: bipush        47
+       555: iastore
+       556: dup
+       557: iconst_2
+       558: bipush        120
+       560: iastore
+       561: dup
+       562: iconst_3
+       563: sipush        240
+       566: iastore
+       567: dup
+       568: iconst_4
+       569: iconst_0
+       570: iastore
+       571: dup
+       572: iconst_5
+       573: iconst_0
+       574: iastore
+       575: dup
+       576: bipush        6
+       578: iconst_m1
+       579: iastore
+       580: aastore
+       581: putstatic     #4                  // Field a:[[I
+       584: iconst_5
+       585: anewarray     #1                  // class "[I"
+       588: dup
+       589: iconst_0
+       590: iconst_3
+       591: newarray       int
+       593: dup
+       594: iconst_0
+       595: bipush        -50
+       597: iastore
+       598: dup
+       599: iconst_1
+       600: bipush        124
+       602: iastore
+       603: dup
+       604: iconst_2
+       605: bipush        20
+       607: iastore
+       608: aastore
+       609: dup
+       610: iconst_1
+       611: iconst_3
+       612: newarray       int
+       614: dup
+       615: iconst_0
+       616: bipush        -57
+       618: iastore
+       619: dup
+       620: iconst_1
+       621: sipush        135
+       624: iastore
+       625: dup
+       626: iconst_2
+       627: bipush        20
+       629: iastore
+       630: aastore
+       631: dup
+       632: iconst_2
+       633: iconst_3
+       634: newarray       int
+       636: dup
+       637: iconst_0
+       638: bipush        -32
+       640: iastore
+       641: dup
+       642: iconst_1
+       643: bipush        94
+       645: iastore
+       646: dup
+       647: iconst_2
+       648: bipush        10
+       650: iastore
+       651: aastore
+       652: dup
+       653: iconst_3
+       654: iconst_3
+       655: newarray       int
+       657: dup
+       658: iconst_0
+       659: bipush        -18
+       661: iastore
+       662: dup
+       663: iconst_1
+       664: bipush        10
+       666: iastore
+       667: dup
+       668: iconst_2
+       669: bipush        12
+       671: iastore
+       672: aastore
+       673: dup
+       674: iconst_4
+       675: iconst_3
+       676: newarray       int
+       678: dup
+       679: iconst_0
+       680: bipush        -14
+       682: iastore
+       683: dup
+       684: iconst_1
+       685: bipush        13
+       687: iastore
+       688: dup
+       689: iconst_2
+       690: bipush        11
+       692: iastore
+       693: aastore
+       694: putstatic     #7                  // Field b:[[I
+       697: bipush        69
+       699: newarray       int
+       701: dup
+       702: iconst_0
+       703: bipush        13
+       705: iastore
+       706: dup
+       707: iconst_1
+       708: sipush        192
+       711: iastore
+       712: dup
+       713: iconst_2
+       714: sipush        150
+       717: iastore
+       718: dup
+       719: iconst_3
+       720: ldc           #18                 // int 16770651
+       722: iastore
+       723: dup
+       724: iconst_4
+       725: ldc           #18                 // int 16770651
+       727: iastore
+       728: dup
+       729: iconst_5
+       730: ldc           #18                 // int 16770651
+       732: iastore
+       733: dup
+       734: bipush        6
+       736: ldc           #18                 // int 16770651
+       738: iastore
+       739: dup
+       740: bipush        7
+       742: ldc           #18                 // int 16770651
+       744: iastore
+       745: dup
+       746: bipush        8
+       748: ldc           #17                 // int 16759631
+       750: iastore
+       751: dup
+       752: bipush        9
+       754: ldc           #16                 // int 16753920
+       756: iastore
+       757: dup
+       758: bipush        10
+       760: ldc           #16                 // int 16753920
+       762: iastore
+       763: dup
+       764: bipush        11
+       766: ldc           #16                 // int 16753920
+       768: iastore
+       769: dup
+       770: bipush        12
+       772: ldc           #17                 // int 16759631
+       774: iastore
+       775: dup
+       776: bipush        13
+       778: ldc           #18                 // int 16770651
+       780: iastore
+       781: dup
+       782: bipush        14
+       784: ldc           #18                 // int 16770651
+       786: iastore
+       787: dup
+       788: bipush        15
+       790: ldc           #18                 // int 16770651
+       792: iastore
+       793: dup
+       794: bipush        16
+       796: ldc           #18                 // int 16770651
+       798: iastore
+       799: dup
+       800: bipush        17
+       802: ldc           #18                 // int 16770651
+       804: iastore
+       805: dup
+       806: bipush        18
+       808: ldc           #17                 // int 16759631
+       810: iastore
+       811: dup
+       812: bipush        19
+       814: ldc           #16                 // int 16753920
+       816: iastore
+       817: dup
+       818: bipush        20
+       820: ldc           #16                 // int 16753920
+       822: iastore
+       823: dup
+       824: bipush        21
+       826: ldc           #16                 // int 16753920
+       828: iastore
+       829: dup
+       830: bipush        22
+       832: ldc           #17                 // int 16759631
+       834: iastore
+       835: dup
+       836: bipush        23
+       838: iconst_5
+       839: iastore
+       840: dup
+       841: bipush        24
+       843: bipush        11
+       845: iastore
+       846: dup
+       847: bipush        25
+       849: sipush        160
+       852: iastore
+       853: dup
+       854: bipush        26
+       856: ldc           #8                  // int 1485824
+       858: iastore
+       859: dup
+       860: bipush        27
+       862: ldc           #11                 // int 7986944
+       864: iastore
+       865: dup
+       866: bipush        28
+       868: ldc           #12                 // int 10420028
+       870: iastore
+       871: dup
+       872: bipush        29
+       874: ldc           #11                 // int 7986944
+       876: iastore
+       877: dup
+       878: bipush        30
+       880: ldc           #11                 // int 7986944
+       882: iastore
+       883: dup
+       884: bipush        31
+       886: ldc           #11                 // int 7986944
+       888: iastore
+       889: dup
+       890: bipush        32
+       892: ldc           #11                 // int 7986944
+       894: iastore
+       895: dup
+       896: bipush        33
+       898: ldc           #11                 // int 7986944
+       900: iastore
+       901: dup
+       902: bipush        34
+       904: ldc           #9                  // int 5620480
+       906: iastore
+       907: dup
+       908: bipush        35
+       910: ldc           #8                  // int 1485824
+       912: iastore
+       913: dup
+       914: bipush        36
+       916: ldc           #8                  // int 1485824
+       918: iastore
+       919: dup
+       920: bipush        37
+       922: ldc           #11                 // int 7986944
+       924: iastore
+       925: dup
+       926: bipush        38
+       928: ldc           #12                 // int 10420028
+       930: iastore
+       931: dup
+       932: bipush        39
+       934: ldc           #11                 // int 7986944
+       936: iastore
+       937: dup
+       938: bipush        40
+       940: ldc           #11                 // int 7986944
+       942: iastore
+       943: dup
+       944: bipush        41
+       946: ldc           #11                 // int 7986944
+       948: iastore
+       949: dup
+       950: bipush        42
+       952: ldc           #11                 // int 7986944
+       954: iastore
+       955: dup
+       956: bipush        43
+       958: ldc           #11                 // int 7986944
+       960: iastore
+       961: dup
+       962: bipush        44
+       964: ldc           #9                  // int 5620480
+       966: iastore
+       967: dup
+       968: bipush        45
+       970: ldc           #8                  // int 1485824
+       972: iastore
+       973: dup
+       974: bipush        46
+       976: bipush        13
+       978: iastore
+       979: dup
+       980: bipush        47
+       982: bipush        14
+       984: iastore
+       985: dup
+       986: bipush        48
+       988: sipush        150
+       991: iastore
+       992: dup
+       993: bipush        49
+       995: ldc           #13                 // int 10682625
+       997: iastore
+       998: dup
+       999: bipush        50
+      1001: ldc           #15                 // int 16749214
+      1003: iastore
+      1004: dup
+      1005: bipush        51
+      1007: ldc           #15                 // int 16749214
+      1009: iastore
+      1010: dup
+      1011: bipush        52
+      1013: ldc           #15                 // int 16749214
+      1015: iastore
+      1016: dup
+      1017: bipush        53
+      1019: ldc           #14                 // int 15930379
+      1021: iastore
+      1022: dup
+      1023: bipush        54
+      1025: ldc           #14                 // int 15930379
+      1027: iastore
+      1028: dup
+      1029: bipush        55
+      1031: ldc           #14                 // int 15930379
+      1033: iastore
+      1034: dup
+      1035: bipush        56
+      1037: ldc           #14                 // int 15930379
+      1039: iastore
+      1040: dup
+      1041: bipush        57
+      1043: ldc           #13                 // int 10682625
+      1045: iastore
+      1046: dup
+      1047: bipush        58
+      1049: ldc           #10                 // int 6885376
+      1051: iastore
+      1052: dup
+      1053: bipush        59
+      1055: ldc           #9                  // int 5620480
+      1057: iastore
+      1058: dup
+      1059: bipush        60
+      1061: ldc           #12                 // int 10420028
+      1063: iastore
+      1064: dup
+      1065: bipush        61
+      1067: ldc           #12                 // int 10420028
+      1069: iastore
+      1070: dup
+      1071: bipush        62
+      1073: ldc           #12                 // int 10420028
+      1075: iastore
+      1076: dup
+      1077: bipush        63
+      1079: ldc           #11                 // int 7986944
+      1081: iastore
+      1082: dup
+      1083: bipush        64
+      1085: ldc           #11                 // int 7986944
+      1087: iastore
+      1088: dup
+      1089: bipush        65
+      1091: ldc           #11                 // int 7986944
+      1093: iastore
+      1094: dup
+      1095: bipush        66
+      1097: ldc           #11                 // int 7986944
+      1099: iastore
+      1100: dup
+      1101: bipush        67
+      1103: ldc           #9                  // int 5620480
+      1105: iastore
+      1106: dup
+      1107: bipush        68
+      1109: ldc           #8                  // int 1485824
+      1111: iastore
+      1112: putstatic     #5                  // Field a:[I
+      1115: sipush        4096
+      1118: putstatic     #6                  // Field a:I
+      1121: return
+}

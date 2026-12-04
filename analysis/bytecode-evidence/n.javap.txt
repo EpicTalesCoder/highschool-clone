@@ -1,0 +1,168 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/highschool/analysis/recovered/n.class
+  Last modified Dec 4, 2026; size 585 bytes
+  SHA-256 checksum 7ca68515b2c39a78ab1c7fb5fc06668cee2c84262d14b6c53f85be43ead63d2f
+final class n
+  minor version: 3
+  major version: 45
+  flags: (0x0030) ACC_FINAL, ACC_SUPER
+  this_class: #4                          // n
+  super_class: #3                         // java/lang/Object
+  interfaces: 0, fields: 3, methods: 5, attributes: 0
+Constant pool:
+   #1 = Class              #41            // f
+   #2 = Class              #42            // j
+   #3 = Class              #43            // java/lang/Object
+   #4 = Class              #44            // n
+   #5 = Fieldref           #4.#18         // n.a:I
+   #6 = Fieldref           #4.#20         // n.a:Lj;
+   #7 = Fieldref           #4.#22         // n.b:I
+   #8 = Methodref          #4.#16         // n."<init>":()V
+   #9 = Methodref          #3.#16         // java/lang/Object."<init>":()V
+  #10 = Methodref          #4.#17         // n.a:(Lj;)V
+  #11 = Methodref          #4.#19         // n.a:()V
+  #12 = Methodref          #2.#21         // j.a:(I)Le;
+  #13 = Methodref          #1.#23         // f.d:()I
+  #14 = Methodref          #1.#24         // f.e:()I
+  #15 = Methodref          #1.#25         // f.f:()I
+  #16 = NameAndType        #33:#29        // "<init>":()V
+  #17 = NameAndType        #37:#31        // a:(Lj;)V
+  #18 = NameAndType        #37:#35        // a:I
+  #19 = NameAndType        #37:#29        // a:()V
+  #20 = NameAndType        #37:#36        // a:Lj;
+  #21 = NameAndType        #37:#30        // a:(I)Le;
+  #22 = NameAndType        #38:#35        // b:I
+  #23 = NameAndType        #39:#27        // d:()I
+  #24 = NameAndType        #40:#27        // e:()I
+  #25 = NameAndType        #41:#27        // f:()I
+  #26 = Class              #46            // "[Ln;"
+  #27 = Utf8               ()I
+  #28 = Utf8               ()Le;
+  #29 = Utf8               ()V
+  #30 = Utf8               (I)Le;
+  #31 = Utf8               (Lj;)V
+  #32 = Utf8               (Lj;)[Ln;
+  #33 = Utf8               <init>
+  #34 = Utf8               Code
+  #35 = Utf8               I
+  #36 = Utf8               Lj;
+  #37 = Utf8               a
+  #38 = Utf8               b
+  #39 = Utf8               d
+  #40 = Utf8               e
+  #41 = Utf8               f
+  #42 = Utf8               j
+  #43 = Utf8               java/lang/Object
+  #44 = Utf8               n
+  #45 = Utf8               StackMap
+  #46 = Utf8               [Ln;
+{
+  int a;
+    descriptor: I
+    flags: (0x0000)
+
+  private int b;
+    descriptor: I
+    flags: (0x0002) ACC_PRIVATE
+
+  private j a;
+    descriptor: Lj;
+    flags: (0x0002) ACC_PRIVATE
+
+  static n[] a(j);
+    descriptor: (Lj;)[Ln;
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=4, locals=4, args_size=1
+         0: invokestatic  #13                 // Method f.d:()I
+         3: dup
+         4: istore_1
+         5: ifgt          10
+         8: aconst_null
+         9: areturn
+        10: iload_1
+        11: anewarray     #4                  // class n
+        14: astore_2
+        15: iconst_0
+        16: istore_3
+        17: iload_3
+        18: iload_1
+        19: if_icmpge     45
+        22: aload_2
+        23: iload_3
+        24: new           #4                  // class n
+        27: dup
+        28: invokespecial #8                  // Method "<init>":()V
+        31: aastore
+        32: aload_2
+        33: iload_3
+        34: aaload
+        35: aload_0
+        36: invokespecial #10                 // Method a:(Lj;)V
+        39: iinc          3, 1
+        42: goto          17
+        45: aload_2
+        46: areturn
+      StackMap: number_of_entries = 3
+        frame_type = 255 offset = 10
+          locals = [ class j, int ]
+          stack = []
+        frame_type = 255 offset = 17
+          locals = [ class j, int, class "[Ln;", int ]
+          stack = []
+        frame_type = 255 offset = 45
+          locals = [ class j, int, class "[Ln;", int ]
+          stack = []
+
+  private n();
+    descriptor: ()V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #9                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: iconst_m1
+         6: putfield      #5                  // Field a:I
+         9: aload_0
+        10: iconst_m1
+        11: putfield      #7                  // Field b:I
+        14: return
+
+  private void a(j);
+    descriptor: (Lj;)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: invokespecial #11                 // Method a:()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #6                  // Field a:Lj;
+         9: return
+
+  private void a();
+    descriptor: ()V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: invokestatic  #15                 // Method f.f:()I
+         4: putfield      #5                  // Field a:I
+         7: aload_0
+         8: invokestatic  #14                 // Method f.e:()I
+        11: i2s
+        12: putfield      #7                  // Field b:I
+        15: return
+
+  final e a();
+    descriptor: ()Le;
+    flags: (0x0010) ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #6                  // Field a:Lj;
+         4: aload_0
+         5: getfield      #7                  // Field b:I
+         8: invokevirtual #12                 // Method j.a:(I)Le;
+        11: areturn
+}

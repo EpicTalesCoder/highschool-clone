@@ -1,0 +1,18 @@
+Summary for /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/highschool/original/highschool_nzdc929x.jar
+Decompiled with CFR 0.152
+
+
+d
+----------------------------
+
+j()
+  Unable to fully structure code
+E()
+  Unable to fully structure code
+
+
+f
+----------------------------
+
+H(int )
+  Unable to fully structure code

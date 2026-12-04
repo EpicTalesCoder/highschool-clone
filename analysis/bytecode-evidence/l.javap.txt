@@ -1,0 +1,78 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/highschool/analysis/recovered/l.class
+  Last modified Dec 4, 2026; size 262 bytes
+  SHA-256 checksum 9591ad1d6722aaeee4ab29385533ca71f2d1c8ef397b594af08a401d8eb8b5b3
+interface l
+  minor version: 3
+  major version: 45
+  flags: (0x0600) ACC_INTERFACE, ACC_ABSTRACT
+  this_class: #2                          // l
+  super_class: #1                         // java/lang/Object
+  interfaces: 0, fields: 5, methods: 1, attributes: 0
+Constant pool:
+   #1 = Class              #22            // java/lang/Object
+   #2 = Class              #23            // l
+   #3 = Fieldref           #2.#8          // l.cT:I
+   #4 = Fieldref           #2.#9          // l.cU:I
+   #5 = Fieldref           #2.#10         // l.cV:I
+   #6 = Fieldref           #2.#11         // l.cW:I
+   #7 = Fieldref           #2.#12         // l.cX:I
+   #8 = NameAndType        #17:#16        // cT:I
+   #9 = NameAndType        #18:#16        // cU:I
+  #10 = NameAndType        #19:#16        // cV:I
+  #11 = NameAndType        #20:#16        // cW:I
+  #12 = NameAndType        #21:#16        // cX:I
+  #13 = Utf8               ()V
+  #14 = Utf8               <clinit>
+  #15 = Utf8               Code
+  #16 = Utf8               I
+  #17 = Utf8               cT
+  #18 = Utf8               cU
+  #19 = Utf8               cV
+  #20 = Utf8               cW
+  #21 = Utf8               cX
+  #22 = Utf8               java/lang/Object
+  #23 = Utf8               l
+{
+  public static final int cT;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  public static final int cU;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  public static final int cV;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  public static final int cW;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  public static final int cX;
+    descriptor: I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=2, locals=5, args_size=0
+         0: sipush        15360
+         3: putstatic     #3                  // Field cT:I
+         6: sipush        30720
+         9: putstatic     #4                  // Field cU:I
+        12: sipush        240
+        15: bipush        8
+        17: ishl
+        18: putstatic     #5                  // Field cV:I
+        21: sipush        255
+        24: bipush        8
+        26: ishl
+        27: putstatic     #6                  // Field cW:I
+        30: sipush        360
+        33: bipush        8
+        35: ishl
+        36: putstatic     #7                  // Field cX:I
+        39: return
+}

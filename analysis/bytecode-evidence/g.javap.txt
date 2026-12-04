@@ -1,0 +1,4126 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/highschool/analysis/recovered/g.class
+  Last modified Dec 4, 2026; size 13969 bytes
+  SHA-256 checksum b002d2150901d2bfafe01ae8ac35bc96a12fc3bac19d816dd3a83fe7cc8b88f1
+final class g implements java.lang.Runnable
+  minor version: 3
+  major version: 45
+  flags: (0x0030) ACC_FINAL, ACC_SUPER
+  this_class: #8                          // g
+  super_class: #11                        // java/lang/Object
+  interfaces: 1, fields: 30, methods: 38, attributes: 0
+Constant pool:
+    #1 = Class              #208          // "[B"
+    #2 = Class              #211          // "[[I"
+    #3 = Class              #212          // "[[Ljavax/microedition/lcdui/Graphics;"
+    #4 = Class              #213          // "[[Ljavax/microedition/lcdui/Image;"
+    #5 = Class              #214          // "[[[B"
+    #6 = Class              #215          // "[[[I"
+    #7 = Class              #226          // f
+    #8 = Class              #227          // g
+    #9 = Class              #231          // h
+   #10 = Class              #234          // java/lang/Exception
+   #11 = Class              #235          // java/lang/Object
+   #12 = Class              #236          // java/lang/Runnable
+   #13 = Class              #237          // java/lang/Thread
+   #14 = Class              #238          // javax/microedition/lcdui/Graphics
+   #15 = Class              #239          // javax/microedition/lcdui/Image
+   #16 = Fieldref           #8.#96        // g.a:I
+   #17 = Fieldref           #8.#98        // g.a:Lh;
+   #18 = Fieldref           #8.#99        // g.a:Z
+   #19 = Fieldref           #8.#104       // g.a:Ljava/lang/Thread;
+   #20 = Fieldref           #8.#105       // g.a:[I
+   #21 = Fieldref           #8.#106       // g.a:[[I
+   #22 = Fieldref           #8.#107       // g.a:[[[B
+   #23 = Fieldref           #8.#108       // g.a:[[Ljavax/microedition/lcdui/Image;
+   #24 = Fieldref           #8.#109       // g.a:[[Ljavax/microedition/lcdui/Graphics;
+   #25 = Fieldref           #8.#110       // g.a:[Lh;
+   #26 = Fieldref           #8.#111       // g.a:[[[I
+   #27 = Fieldref           #7.#122       // f.aO:Z
+   #28 = Fieldref           #8.#123       // g.b:I
+   #29 = Fieldref           #7.#125       // f.b:Ljavax/microedition/lcdui/Graphics;
+   #30 = Fieldref           #8.#126       // g.b:Z
+   #31 = Fieldref           #8.#130       // g.c:I
+   #32 = Fieldref           #8.#134       // g.c:Z
+   #33 = Fieldref           #7.#138       // f.cw:I
+   #34 = Fieldref           #7.#139       // f.cx:I
+   #35 = Fieldref           #8.#140       // g.d:I
+   #36 = Fieldref           #8.#145       // g.e:I
+   #37 = Fieldref           #8.#149       // g.f:I
+   #38 = Fieldref           #8.#151       // g.g:I
+   #39 = Fieldref           #8.#155       // g.h:I
+   #40 = Fieldref           #8.#156       // g.j:I
+   #41 = Fieldref           #8.#157       // g.k:I
+   #42 = Fieldref           #8.#158       // g.l:I
+   #43 = Fieldref           #8.#159       // g.m:I
+   #44 = Fieldref           #8.#160       // g.n:I
+   #45 = Fieldref           #8.#161       // g.o:I
+   #46 = Fieldref           #8.#162       // g.p:I
+   #47 = Fieldref           #8.#163       // g.q:I
+   #48 = Fieldref           #8.#164       // g.r:I
+   #49 = Fieldref           #9.#165       // h.s:I
+   #50 = Methodref          #11.#94       // java/lang/Object."<init>":()V
+   #51 = Methodref          #8.#95        // g.a:()V
+   #52 = Methodref          #8.#97        // g.a:(Lh;)V
+   #53 = Methodref          #8.#100       // g.a:(II)V
+   #54 = Methodref          #8.#101       // g.a:(I)I
+   #55 = Methodref          #9.#101       // h.a:(I)I
+   #56 = Methodref          #9.#102       // h.a:(II)I
+   #57 = Methodref          #9.#103       // h.a:(Ljavax/microedition/lcdui/Graphics;IIIIIII)V
+   #58 = Methodref          #8.#112       // g.a:(I[B[B[BLh;IIII)V
+   #59 = Methodref          #8.#113       // g.a:(IZ)V
+   #60 = Methodref          #7.#114       // f.a:([BI)S
+   #61 = Methodref          #8.#115       // g.a:(Ljavax/microedition/lcdui/Graphics;III)V
+   #62 = Methodref          #8.#116       // g.a:(II)Z
+   #63 = Methodref          #7.#117       // f.a:(Ljavax/microedition/lcdui/Graphics;)Z
+   #64 = Methodref          #7.#118       // f.a:(Ljavax/microedition/lcdui/Graphics;)I
+   #65 = Methodref          #8.#103       // g.a:(Ljavax/microedition/lcdui/Graphics;IIIIIII)V
+   #66 = Methodref          #8.#119       // g.a:(Ljavax/microedition/lcdui/Graphics;IIIIIIIZ)V
+   #67 = Methodref          #7.#120       // f.a:(Ljavax/microedition/lcdui/Graphics;IIII)V
+   #68 = Methodref          #9.#120       // h.a:(Ljavax/microedition/lcdui/Graphics;IIII)V
+   #69 = Methodref          #9.#121       // h.a:(Ljavax/microedition/lcdui/Graphics;IIIIII)V
+   #70 = Methodref          #8.#102       // g.a:(II)I
+   #71 = Methodref          #8.#124       // g.b:()I
+   #72 = Methodref          #8.#127       // g.b:(IIZ)V
+   #73 = Methodref          #7.#128       // f.b:(Ljavax/microedition/lcdui/Graphics;)I
+   #74 = Methodref          #7.#129       // f.b:(Ljavax/microedition/lcdui/Graphics;IIII)V
+   #75 = Methodref          #9.#124       // h.b:()I
+   #76 = Methodref          #9.#131       // h.c:(II)I
+   #77 = Methodref          #9.#132       // h.c:(I)V
+   #78 = Methodref          #8.#133       // g.c:()I
+   #79 = Methodref          #7.#135       // f.c:(Ljavax/microedition/lcdui/Graphics;)I
+   #80 = Methodref          #9.#136       // h.c:(I)I
+   #81 = Methodref          #15.#137      // javax/microedition/lcdui/Image.createImage:(II)Ljavax/microedition/lcdui/Image;
+   #82 = Methodref          #8.#141       // g.d:()V
+   #83 = Methodref          #7.#142       // f.d:(Ljavax/microedition/lcdui/Graphics;)I
+   #84 = Methodref          #9.#143       // h.d:(I)I
+   #85 = Methodref          #14.#144      // javax/microedition/lcdui/Graphics.drawImage:(Ljavax/microedition/lcdui/Image;III)V
+   #86 = Methodref          #8.#146       // g.e:()V
+   #87 = Methodref          #8.#147       // g.e:(I)V
+   #88 = Methodref          #9.#148       // h.e:(I)I
+   #89 = Methodref          #9.#150       // h.f:(I)I
+   #90 = Methodref          #15.#152      // javax/microedition/lcdui/Image.getGraphics:()Ljavax/microedition/lcdui/Graphics;
+   #91 = Methodref          #15.#153      // javax/microedition/lcdui/Image.getHeight:()I
+   #92 = Methodref          #15.#154      // javax/microedition/lcdui/Image.getWidth:()I
+   #93 = Methodref          #13.#166      // java/lang/Thread.sleep:(J)V
+   #94 = NameAndType        #200:#170     // "<init>":()V
+   #95 = NameAndType        #216:#170     // a:()V
+   #96 = NameAndType        #216:#203     // a:I
+   #97 = NameAndType        #216:#188     // a:(Lh;)V
+   #98 = NameAndType        #216:#204     // a:Lh;
+   #99 = NameAndType        #216:#207     // a:Z
+  #100 = NameAndType        #216:#177     // a:(II)V
+  #101 = NameAndType        #216:#172     // a:(I)I
+  #102 = NameAndType        #216:#175     // a:(II)I
+  #103 = NameAndType        #216:#195     // a:(Ljavax/microedition/lcdui/Graphics;IIIIIII)V
+  #104 = NameAndType        #216:#205     // a:Ljava/lang/Thread;
+  #105 = NameAndType        #216:#209     // a:[I
+  #106 = NameAndType        #216:#211     // a:[[I
+  #107 = NameAndType        #216:#214     // a:[[[B
+  #108 = NameAndType        #216:#213     // a:[[Ljavax/microedition/lcdui/Image;
+  #109 = NameAndType        #216:#212     // a:[[Ljavax/microedition/lcdui/Graphics;
+  #110 = NameAndType        #216:#210     // a:[Lh;
+  #111 = NameAndType        #216:#215     // a:[[[I
+  #112 = NameAndType        #216:#185     // a:(I[B[B[BLh;IIII)V
+  #113 = NameAndType        #216:#184     // a:(IZ)V
+  #114 = NameAndType        #216:#198     // a:([BI)S
+  #115 = NameAndType        #216:#192     // a:(Ljavax/microedition/lcdui/Graphics;III)V
+  #116 = NameAndType        #216:#178     // a:(II)Z
+  #117 = NameAndType        #216:#191     // a:(Ljavax/microedition/lcdui/Graphics;)Z
+  #118 = NameAndType        #216:#190     // a:(Ljavax/microedition/lcdui/Graphics;)I
+  #119 = NameAndType        #216:#196     // a:(Ljavax/microedition/lcdui/Graphics;IIIIIIIZ)V
+  #120 = NameAndType        #216:#193     // a:(Ljavax/microedition/lcdui/Graphics;IIII)V
+  #121 = NameAndType        #216:#194     // a:(Ljavax/microedition/lcdui/Graphics;IIIIII)V
+  #122 = NameAndType        #217:#207     // aO:Z
+  #123 = NameAndType        #218:#203     // b:I
+  #124 = NameAndType        #218:#168     // b:()I
+  #125 = NameAndType        #218:#206     // b:Ljavax/microedition/lcdui/Graphics;
+  #126 = NameAndType        #218:#207     // b:Z
+  #127 = NameAndType        #218:#182     // b:(IIZ)V
+  #128 = NameAndType        #218:#190     // b:(Ljavax/microedition/lcdui/Graphics;)I
+  #129 = NameAndType        #218:#193     // b:(Ljavax/microedition/lcdui/Graphics;IIII)V
+  #130 = NameAndType        #219:#203     // c:I
+  #131 = NameAndType        #219:#175     // c:(II)I
+  #132 = NameAndType        #219:#173     // c:(I)V
+  #133 = NameAndType        #219:#168     // c:()I
+  #134 = NameAndType        #219:#207     // c:Z
+  #135 = NameAndType        #219:#190     // c:(Ljavax/microedition/lcdui/Graphics;)I
+  #136 = NameAndType        #219:#172     // c:(I)I
+  #137 = NameAndType        #220:#176     // createImage:(II)Ljavax/microedition/lcdui/Image;
+  #138 = NameAndType        #221:#203     // cw:I
+  #139 = NameAndType        #222:#203     // cx:I
+  #140 = NameAndType        #223:#203     // d:I
+  #141 = NameAndType        #223:#170     // d:()V
+  #142 = NameAndType        #223:#190     // d:(Ljavax/microedition/lcdui/Graphics;)I
+  #143 = NameAndType        #223:#172     // d:(I)I
+  #144 = NameAndType        #224:#197     // drawImage:(Ljavax/microedition/lcdui/Image;III)V
+  #145 = NameAndType        #225:#203     // e:I
+  #146 = NameAndType        #225:#170     // e:()V
+  #147 = NameAndType        #225:#173     // e:(I)V
+  #148 = NameAndType        #225:#172     // e:(I)I
+  #149 = NameAndType        #226:#203     // f:I
+  #150 = NameAndType        #226:#172     // f:(I)I
+  #151 = NameAndType        #227:#203     // g:I
+  #152 = NameAndType        #228:#169     // getGraphics:()Ljavax/microedition/lcdui/Graphics;
+  #153 = NameAndType        #229:#168     // getHeight:()I
+  #154 = NameAndType        #230:#168     // getWidth:()I
+  #155 = NameAndType        #231:#203     // h:I
+  #156 = NameAndType        #233:#203     // j:I
+  #157 = NameAndType        #240:#203     // k:I
+  #158 = NameAndType        #241:#203     // l:I
+  #159 = NameAndType        #242:#203     // m:I
+  #160 = NameAndType        #243:#203     // n:I
+  #161 = NameAndType        #244:#203     // o:I
+  #162 = NameAndType        #245:#203     // p:I
+  #163 = NameAndType        #246:#203     // q:I
+  #164 = NameAndType        #247:#203     // r:I
+  #165 = NameAndType        #249:#203     // s:I
+  #166 = NameAndType        #250:#187     // sleep:(J)V
+  #167 = Class              #209          // "[I"
+  #168 = Utf8               ()I
+  #169 = Utf8               ()Ljavax/microedition/lcdui/Graphics;
+  #170 = Utf8               ()V
+  #171 = Utf8               ()Z
+  #172 = Utf8               (I)I
+  #173 = Utf8               (I)V
+  #174 = Utf8               (I)Z
+  #175 = Utf8               (II)I
+  #176 = Utf8               (II)Ljavax/microedition/lcdui/Image;
+  #177 = Utf8               (II)V
+  #178 = Utf8               (II)Z
+  #179 = Utf8               (III)I
+  #180 = Utf8               (III)V
+  #181 = Utf8               (IIII)V
+  #182 = Utf8               (IIZ)V
+  #183 = Utf8               (ILh;IIII)V
+  #184 = Utf8               (IZ)V
+  #185 = Utf8               (I[B[B[BLh;IIII)V
+  #186 = Utf8               (I[B[B[BLh;ZIII)V
+  #187 = Utf8               (J)V
+  #188 = Utf8               (Lh;)V
+  #189 = Utf8               (Lh;II)V
+  #190 = Utf8               (Ljavax/microedition/lcdui/Graphics;)I
+  #191 = Utf8               (Ljavax/microedition/lcdui/Graphics;)Z
+  #192 = Utf8               (Ljavax/microedition/lcdui/Graphics;III)V
+  #193 = Utf8               (Ljavax/microedition/lcdui/Graphics;IIII)V
+  #194 = Utf8               (Ljavax/microedition/lcdui/Graphics;IIIIII)V
+  #195 = Utf8               (Ljavax/microedition/lcdui/Graphics;IIIIIII)V
+  #196 = Utf8               (Ljavax/microedition/lcdui/Graphics;IIIIIIIZ)V
+  #197 = Utf8               (Ljavax/microedition/lcdui/Image;III)V
+  #198 = Utf8               ([BI)S
+  #199 = Utf8               <clinit>
+  #200 = Utf8               <init>
+  #201 = Utf8               Code
+  #202 = Utf8               Exceptions
+  #203 = Utf8               I
+  #204 = Utf8               Lh;
+  #205 = Utf8               Ljava/lang/Thread;
+  #206 = Utf8               Ljavax/microedition/lcdui/Graphics;
+  #207 = Utf8               Z
+  #208 = Utf8               [B
+  #209 = Utf8               [I
+  #210 = Utf8               [Lh;
+  #211 = Utf8               [[I
+  #212 = Utf8               [[Ljavax/microedition/lcdui/Graphics;
+  #213 = Utf8               [[Ljavax/microedition/lcdui/Image;
+  #214 = Utf8               [[[B
+  #215 = Utf8               [[[I
+  #216 = Utf8               a
+  #217 = Utf8               aO
+  #218 = Utf8               b
+  #219 = Utf8               c
+  #220 = Utf8               createImage
+  #221 = Utf8               cw
+  #222 = Utf8               cx
+  #223 = Utf8               d
+  #224 = Utf8               drawImage
+  #225 = Utf8               e
+  #226 = Utf8               f
+  #227 = Utf8               g
+  #228 = Utf8               getGraphics
+  #229 = Utf8               getHeight
+  #230 = Utf8               getWidth
+  #231 = Utf8               h
+  #232 = Utf8               i
+  #233 = Utf8               j
+  #234 = Utf8               java/lang/Exception
+  #235 = Utf8               java/lang/Object
+  #236 = Utf8               java/lang/Runnable
+  #237 = Utf8               java/lang/Thread
+  #238 = Utf8               javax/microedition/lcdui/Graphics
+  #239 = Utf8               javax/microedition/lcdui/Image
+  #240 = Utf8               k
+  #241 = Utf8               l
+  #242 = Utf8               m
+  #243 = Utf8               n
+  #244 = Utf8               o
+  #245 = Utf8               p
+  #246 = Utf8               q
+  #247 = Utf8               r
+  #248 = Utf8               run
+  #249 = Utf8               s
+  #250 = Utf8               sleep
+  #251 = Utf8               StackMap
+{
+  int a;
+    descriptor: I
+    flags: (0x0000)
+
+  int b;
+    descriptor: I
+    flags: (0x0000)
+
+  int c;
+    descriptor: I
+    flags: (0x0000)
+
+  h a;
+    descriptor: Lh;
+    flags: (0x0000)
+
+  int d;
+    descriptor: I
+    flags: (0x0000)
+
+  int e;
+    descriptor: I
+    flags: (0x0000)
+
+  public int f;
+    descriptor: I
+    flags: (0x0001) ACC_PUBLIC
+
+  private int j;
+    descriptor: I
+    flags: (0x0002) ACC_PRIVATE
+
+  private boolean a;
+    descriptor: Z
+    flags: (0x0002) ACC_PRIVATE
+
+  private static int k;
+    descriptor: I
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  int g;
+    descriptor: I
+    flags: (0x0000)
+
+  public static int h;
+    descriptor: I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+
+  private static final int l;
+    descriptor: I
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  static int i;
+    descriptor: I
+    flags: (0x0008) ACC_STATIC
+
+  private static boolean b;
+    descriptor: Z
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  private static java.lang.Thread a;
+    descriptor: Ljava/lang/Thread;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  private static boolean c;
+    descriptor: Z
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  private static int m;
+    descriptor: I
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  private static int n;
+    descriptor: I
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  private static int o;
+    descriptor: I
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  private static int p;
+    descriptor: I
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  static int[] a;
+    descriptor: [I
+    flags: (0x0008) ACC_STATIC
+
+  static int[][] a;
+    descriptor: [[I
+    flags: (0x0008) ACC_STATIC
+
+  private static byte[][][] a;
+    descriptor: [[[B
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  static javax.microedition.lcdui.Image[][] a;
+    descriptor: [[Ljavax/microedition/lcdui/Image;
+    flags: (0x0008) ACC_STATIC
+
+  static javax.microedition.lcdui.Graphics[][] a;
+    descriptor: [[Ljavax/microedition/lcdui/Graphics;
+    flags: (0x0008) ACC_STATIC
+
+  private static int[][][] a;
+    descriptor: [[[I
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  private static int q;
+    descriptor: I
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  private static h[] a;
+    descriptor: [Lh;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  private static final int r;
+    descriptor: I
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  g();
+    descriptor: ()V
+    flags: (0x0000)
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #50                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: invokevirtual #51                 // Method a:()V
+         8: return
+
+  g(h, int, int);
+    descriptor: (Lh;II)V
+    flags: (0x0000)
+    Code:
+      stack=2, locals=4, args_size=4
+         0: aload_0
+         1: invokespecial #50                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: invokevirtual #51                 // Method a:()V
+         8: aload_0
+         9: iload_2
+        10: putfield      #16                 // Field a:I
+        13: aload_0
+        14: iload_3
+        15: putfield      #28                 // Field b:I
+        18: aload_0
+        19: aload_1
+        20: invokevirtual #52                 // Method a:(Lh;)V
+        23: return
+
+  final void a();
+    descriptor: ()V
+    flags: (0x0010) ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: iconst_0
+         2: putfield      #16                 // Field a:I
+         5: aload_0
+         6: iconst_0
+         7: putfield      #28                 // Field b:I
+        10: aload_0
+        11: getstatic     #39                 // Field h:I
+        14: putfield      #35                 // Field d:I
+        17: aload_0
+        18: iconst_0
+        19: putfield      #36                 // Field e:I
+        22: aload_0
+        23: aconst_null
+        24: putfield      #17                 // Field a:Lh;
+        27: aload_0
+        28: iconst_0
+        29: putfield      #31                 // Field c:I
+        32: aload_0
+        33: iconst_0
+        34: putfield      #37                 // Field f:I
+        37: aload_0
+        38: iconst_1
+        39: putfield      #40                 // Field j:I
+        42: aload_0
+        43: iconst_m1
+        44: putfield      #38                 // Field g:I
+        47: aload_0
+        48: iconst_1
+        49: putfield      #18                 // Field a:Z
+        52: return
+
+  final void a(h);
+    descriptor: (Lh;)V
+    flags: (0x0010) ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: putfield      #17                 // Field a:Lh;
+         5: aload_0
+         6: getstatic     #39                 // Field h:I
+         9: iconst_m1
+        10: invokevirtual #53                 // Method a:(II)V
+        13: return
+
+  final void a(int, int, boolean);
+    descriptor: (IIZ)V
+    flags: (0x0010) ACC_FINAL
+    Code:
+      stack=3, locals=4, args_size=4
+         0: iload_3
+         1: ifeq          12
+         4: aload_0
+         5: getstatic     #39                 // Field h:I
+         8: iconst_1
+         9: invokevirtual #53                 // Method a:(II)V
+        12: aload_0
+        13: iload_1
+        14: iload_2
+        15: invokevirtual #53                 // Method a:(II)V
+        18: return
+      StackMap: number_of_entries = 1
+        frame_type = 255 offset = 12
+          locals = [ class g, int, int, int ]
+          stack = []
+
+  final void a(int, int);
+    descriptor: (II)V
+    flags: (0x0010) ACC_FINAL
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_0
+         1: getfield      #18                 // Field a:Z
+         4: ifne          15
+         7: iload_1
+         8: aload_0
+         9: getfield      #35                 // Field d:I
+        12: if_icmpeq     38
+        15: aload_0
+        16: iload_1
+        17: putfield      #35                 // Field d:I
+        20: aload_0
+        21: iconst_0
+        22: invokevirtual #54                 // Method a:(I)I
+        25: pop
+        26: aload_0
+        27: iload_2
+        28: iconst_1
+        29: isub
+        30: putfield      #40                 // Field j:I
+        33: aload_0
+        34: iconst_0
+        35: putfield      #18                 // Field a:Z
+        38: return
+      StackMap: number_of_entries = 2
+        frame_type = 255 offset = 15
+          locals = [ class g, int, int ]
+          stack = []
+        frame_type = 255 offset = 38
+          locals = [ class g, int, int ]
+          stack = []
+
+  final int a(int);
+    descriptor: (I)I
+    flags: (0x0010) ACC_FINAL
+    Code:
+      stack=2, locals=3, args_size=2
+         0: aload_0
+         1: getfield      #35                 // Field d:I
+         4: ifge          9
+         7: iconst_m1
+         8: ireturn
+         9: aload_0
+        10: invokevirtual #71                 // Method b:()I
+        13: istore_2
+        14: iload_1
+        15: iload_2
+        16: if_icmple     26
+        19: iload_1
+        20: iload_2
+        21: isub
+        22: istore_1
+        23: goto          14
+        26: aload_0
+        27: iload_1
+        28: putfield      #36                 // Field e:I
+        31: aload_0
+        32: iconst_0
+        33: putfield      #37                 // Field f:I
+        36: iload_1
+        37: ireturn
+      StackMap: number_of_entries = 3
+        frame_type = 255 offset = 9
+          locals = [ class g, int ]
+          stack = []
+        frame_type = 255 offset = 14
+          locals = [ class g, int, int ]
+          stack = []
+        frame_type = 255 offset = 26
+          locals = [ class g, int, int ]
+          stack = []
+
+  final int a();
+    descriptor: ()I
+    flags: (0x0010) ACC_FINAL
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #17                 // Field a:Lh;
+         4: ifnull        17
+         7: aload_0
+         8: getfield      #35                 // Field d:I
+        11: getstatic     #39                 // Field h:I
+        14: if_icmpne     19
+        17: iconst_m1
+        18: ireturn
+        19: aload_0
+        20: getfield      #17                 // Field a:Lh;
+        23: aload_0
+        24: getfield      #35                 // Field d:I
+        27: aload_0
+        28: getfield      #36                 // Field e:I
+        31: invokevirtual #76                 // Method h.c:(II)I
+        34: ireturn
+      StackMap: number_of_entries = 2
+        frame_type = 255 offset = 17
+          locals = [ class g ]
+          stack = []
+        frame_type = 255 offset = 19
+          locals = [ class g ]
+          stack = []
+
+  final void a(int);
+    descriptor: (I)V
+    flags: (0x0010) ACC_FINAL
+    Code:
+      stack=2, locals=2, args_size=2
+         0: iload_1
+         1: tableswitch   { // 0 to 7
+                       0: 48
+                       1: 60
+                       2: 54
+                       3: 66
+                       4: 92
+                       5: 72
+                       6: 78
+                       7: 85
+                 default: 97
+            }
+        48: aload_0
+        49: iconst_0
+        50: putfield      #31                 // Field c:I
+        53: return
+        54: aload_0
+        55: iconst_1
+        56: putfield      #31                 // Field c:I
+        59: return
+        60: aload_0
+        61: iconst_2
+        62: putfield      #31                 // Field c:I
+        65: return
+        66: aload_0
+        67: iconst_3
+        68: putfield      #31                 // Field c:I
+        71: return
+        72: aload_0
+        73: iconst_4
+        74: putfield      #31                 // Field c:I
+        77: return
+        78: aload_0
+        79: bipush        7
+        81: putfield      #31                 // Field c:I
+        84: return
+        85: aload_0
+        86: bipush        6
+        88: putfield      #31                 // Field c:I
+        91: return
+        92: aload_0
+        93: iconst_5
+        94: putfield      #31                 // Field c:I
+        97: return
+      StackMap: number_of_entries = 9
+        frame_type = 255 offset = 48
+          locals = [ class g, int ]
+          stack = []
+        frame_type = 255 offset = 54
+          locals = [ class g, int ]
+          stack = []
+        frame_type = 255 offset = 60
+          locals = [ class g, int ]
+          stack = []
+        frame_type = 255 offset = 66
+          locals = [ class g, int ]
+          stack = []
+        frame_type = 255 offset = 72
+          locals = [ class g, int ]
+          stack = []
+        frame_type = 255 offset = 78
+          locals = [ class g, int ]
+          stack = []
+        frame_type = 255 offset = 85
+          locals = [ class g, int ]
+          stack = []
+        frame_type = 255 offset = 92
+          locals = [ class g, int ]
+          stack = []
+        frame_type = 255 offset = 97
+          locals = [ class g, int ]
+          stack = []
+
+  final int b();
+    descriptor: ()I
+    flags: (0x0010) ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #35                 // Field d:I
+         4: iflt          19
+         7: aload_0
+         8: getfield      #17                 // Field a:Lh;
+        11: aload_0
+        12: getfield      #35                 // Field d:I
+        15: invokevirtual #55                 // Method h.a:(I)I
+        18: ireturn
+        19: iconst_m1
+        20: ireturn
+      StackMap: number_of_entries = 1
+        frame_type = 255 offset = 19
+          locals = [ class g ]
+          stack = []
+
+  private int c();
+    descriptor: ()I
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #35                 // Field d:I
+         4: iflt          27
+         7: aload_0
+         8: getfield      #17                 // Field a:Lh;
+        11: aload_0
+        12: getfield      #35                 // Field d:I
+        15: aload_0
+        16: getfield      #36                 // Field e:I
+        19: invokevirtual #56                 // Method h.a:(II)I
+        22: getstatic     #41                 // Field k:I
+        25: imul
+        26: ireturn
+        27: iconst_0
+        28: ireturn
+      StackMap: number_of_entries = 1
+        frame_type = 255 offset = 27
+          locals = [ class g ]
+          stack = []
+
+  final boolean a();
+    descriptor: ()Z
+    flags: (0x0010) ACC_FINAL
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #35                 // Field d:I
+         4: ifge          9
+         7: iconst_1
+         8: ireturn
+         9: aload_0
+        10: getfield      #40                 // Field j:I
+        13: ifge          18
+        16: iconst_0
+        17: ireturn
+        18: aload_0
+        19: getfield      #18                 // Field a:Z
+        22: ireturn
+      StackMap: number_of_entries = 2
+        frame_type = 255 offset = 9
+          locals = [ class g ]
+          stack = []
+        frame_type = 255 offset = 18
+          locals = [ class g ]
+          stack = []
+
+  final void b();
+    descriptor: ()V
+    flags: (0x0010) ACC_FINAL
+    Code:
+      stack=9, locals=13, args_size=1
+         0: aload_0
+         1: getfield      #35                 // Field d:I
+         4: ifge          8
+         7: return
+         8: aload_0
+         9: getfield      #38                 // Field g:I
+        12: iconst_m1
+        13: if_icmpeq     76
+        16: aload_0
+        17: getfield      #17                 // Field a:Lh;
+        20: getfield      #49                 // Field h.s:I
+        23: istore_1
+        24: aload_0
+        25: getfield      #17                 // Field a:Lh;
+        28: aload_0
+        29: getfield      #38                 // Field g:I
+        32: invokevirtual #77                 // Method h.c:(I)V
+        35: aload_0
+        36: getfield      #17                 // Field a:Lh;
+        39: getstatic     #29                 // Field f.b:Ljavax/microedition/lcdui/Graphics;
+        42: aload_0
+        43: getfield      #35                 // Field d:I
+        46: aload_0
+        47: getfield      #36                 // Field e:I
+        50: aload_0
+        51: getfield      #16                 // Field a:I
+        54: aload_0
+        55: getfield      #28                 // Field b:I
+        58: aload_0
+        59: getfield      #31                 // Field c:I
+        62: iconst_0
+        63: iconst_0
+        64: invokevirtual #57                 // Method h.a:(Ljavax/microedition/lcdui/Graphics;IIIIIII)V
+        67: aload_0
+        68: getfield      #17                 // Field a:Lh;
+        71: iload_1
+        72: invokevirtual #77                 // Method h.c:(I)V
+        75: return
+        76: aload_0
+        77: getfield      #17                 // Field a:Lh;
+        80: getstatic     #29                 // Field f.b:Ljavax/microedition/lcdui/Graphics;
+        83: aload_0
+        84: getfield      #35                 // Field d:I
+        87: aload_0
+        88: getfield      #36                 // Field e:I
+        91: aload_0
+        92: getfield      #16                 // Field a:I
+        95: aload_0
+        96: getfield      #28                 // Field b:I
+        99: aload_0
+       100: getfield      #31                 // Field c:I
+       103: iconst_0
+       104: iconst_0
+       105: invokevirtual #57                 // Method h.a:(Ljavax/microedition/lcdui/Graphics;IIIIIII)V
+       108: return
+      StackMap: number_of_entries = 2
+        frame_type = 255 offset = 8
+          locals = [ class g ]
+          stack = []
+        frame_type = 255 offset = 76
+          locals = [ class g ]
+          stack = []
+
+  final void b(int);
+    descriptor: (I)V
+    flags: (0x0010) ACC_FINAL
+    Code:
+      stack=3, locals=3, args_size=2
+         0: aload_0
+         1: getfield      #18                 // Field a:Z
+         4: ifne          14
+         7: aload_0
+         8: getfield      #35                 // Field d:I
+        11: ifge          15
+        14: return
+        15: aload_0
+        16: invokespecial #78                 // Method c:()I
+        19: istore_2
+        20: aload_0
+        21: getfield      #37                 // Field f:I
+        24: iload_2
+        25: if_icmplt     116
+        28: aload_0
+        29: dup
+        30: getfield      #37                 // Field f:I
+        33: iload_2
+        34: isub
+        35: putfield      #37                 // Field f:I
+        38: aload_0
+        39: getfield      #36                 // Field e:I
+        42: aload_0
+        43: getfield      #17                 // Field a:Lh;
+        46: aload_0
+        47: getfield      #35                 // Field d:I
+        50: invokevirtual #55                 // Method h.a:(I)I
+        53: iconst_1
+        54: isub
+        55: if_icmpge     71
+        58: aload_0
+        59: dup
+        60: getfield      #36                 // Field e:I
+        63: iconst_1
+        64: iadd
+        65: putfield      #36                 // Field e:I
+        68: goto          108
+        71: aload_0
+        72: getfield      #40                 // Field j:I
+        75: ifne          86
+        78: aload_0
+        79: iconst_1
+        80: putfield      #18                 // Field a:Z
+        83: goto          116
+        86: aload_0
+        87: getfield      #40                 // Field j:I
+        90: ifle          103
+        93: aload_0
+        94: dup
+        95: getfield      #40                 // Field j:I
+        98: iconst_1
+        99: isub
+       100: putfield      #40                 // Field j:I
+       103: aload_0
+       104: iconst_0
+       105: putfield      #36                 // Field e:I
+       108: aload_0
+       109: invokespecial #78                 // Method c:()I
+       112: istore_2
+       113: goto          20
+       116: aload_0
+       117: dup
+       118: getfield      #37                 // Field f:I
+       121: iload_1
+       122: iadd
+       123: putfield      #37                 // Field f:I
+       126: return
+      StackMap: number_of_entries = 8
+        frame_type = 255 offset = 14
+          locals = [ class g, int ]
+          stack = []
+        frame_type = 255 offset = 15
+          locals = [ class g, int ]
+          stack = []
+        frame_type = 255 offset = 20
+          locals = [ class g, int, int ]
+          stack = []
+        frame_type = 255 offset = 71
+          locals = [ class g, int, int ]
+          stack = []
+        frame_type = 255 offset = 86
+          locals = [ class g, int, int ]
+          stack = []
+        frame_type = 255 offset = 103
+          locals = [ class g, int, int ]
+          stack = []
+        frame_type = 255 offset = 108
+          locals = [ class g, int, int ]
+          stack = []
+        frame_type = 255 offset = 116
+          locals = [ class g, int, int ]
+          stack = []
+
+  private static void e(int);
+    descriptor: (I)V
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=0, locals=1, args_size=1
+         0: return
+
+  static void c(int) throws java.lang.Exception;
+    descriptor: (I)V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=0, locals=2, args_size=1
+         0: return
+    Exceptions:
+      throws java.lang.Exception
+
+  private static void d();
+    descriptor: ()V
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=0, locals=3, args_size=0
+         0: return
+
+  public final void run();
+    descriptor: ()V
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=2, args_size=1
+         0: getstatic     #19                 // Field a:Ljava/lang/Thread;
+         3: ifnull        22
+         6: invokestatic  #82                 // Method d:()V
+         9: bipush        66
+        11: i2l
+        12: invokestatic  #93                 // Method java/lang/Thread.sleep:(J)V
+        15: goto          0
+        18: pop
+        19: goto          0
+        22: return
+      Exception table:
+         from    to  target type
+             9    15    18   Class java/lang/Exception
+      StackMap: number_of_entries = 3
+        frame_type = 255 offset = 0
+          locals = [ class g ]
+          stack = []
+        frame_type = 255 offset = 18
+          locals = [ class g ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 255 offset = 22
+          locals = [ class g ]
+          stack = []
+
+  protected static boolean a(int) throws java.lang.Exception;
+    descriptor: (I)Z
+    flags: (0x000c) ACC_PROTECTED, ACC_STATIC
+    Code:
+      stack=1, locals=2, args_size=1
+         0: iconst_0
+         1: ireturn
+    Exceptions:
+      throws java.lang.Exception
+
+  private static void e();
+    descriptor: ()V
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=0
+         0: iconst_0
+         1: istore_0
+         2: iload_0
+         3: getstatic     #42                 // Field l:I
+         6: if_icmpge     19
+         9: iload_0
+        10: invokestatic  #87                 // Method e:(I)V
+        13: iinc          0, 1
+        16: goto          2
+        19: getstatic     #27                 // Field f.aO:Z
+        22: iconst_1
+        23: if_icmpne     29
+        26: invokestatic  #82                 // Method d:()V
+        29: return
+      StackMap: number_of_entries = 3
+        frame_type = 255 offset = 2
+          locals = [ int ]
+          stack = []
+        frame_type = 255 offset = 19
+          locals = [ int ]
+          stack = []
+        frame_type = 255 offset = 29
+          locals = [ int ]
+          stack = []
+
+  static void c();
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=0
+         0: invokestatic  #86                 // Method e:()V
+         3: getstatic     #27                 // Field f.aO:Z
+         6: iconst_1
+         7: if_icmpne     13
+        10: invokestatic  #82                 // Method d:()V
+        13: return
+        14: pop
+        15: return
+      Exception table:
+         from    to  target type
+             0    13    14   Class java/lang/Exception
+      StackMap: number_of_entries = 2
+        frame_type = 255 offset = 13
+          locals = []
+          stack = []
+        frame_type = 255 offset = 14
+          locals = []
+          stack = [ class java/lang/Exception ]
+
+  static void a(int, int, int, int);
+    descriptor: (IIII)V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=3, locals=4, args_size=4
+         0: bipush        8
+         2: newarray       int
+         4: putstatic     #20                 // Field a:[I
+         7: getstatic     #43                 // Field m:I
+        10: bipush        15
+        12: multianewarray #2,  2             // class "[[I"
+        16: putstatic     #21                 // Field a:[[I
+        19: getstatic     #43                 // Field m:I
+        22: iconst_2
+        23: multianewarray #5,  2             // class "[[[B"
+        27: putstatic     #22                 // Field a:[[[B
+        30: getstatic     #43                 // Field m:I
+        33: iconst_1
+        34: multianewarray #4,  2             // class "[[Ljavax/microedition/lcdui/Image;"
+        38: putstatic     #23                 // Field a:[[Ljavax/microedition/lcdui/Image;
+        41: getstatic     #43                 // Field m:I
+        44: iconst_1
+        45: multianewarray #3,  2             // class "[[Ljavax/microedition/lcdui/Graphics;"
+        49: putstatic     #24                 // Field a:[[Ljavax/microedition/lcdui/Graphics;
+        52: getstatic     #43                 // Field m:I
+        55: anewarray     #9                  // class h
+        58: putstatic     #25                 // Field a:[Lh;
+        61: getstatic     #43                 // Field m:I
+        64: bipush        6
+        66: iconst_4
+        67: multianewarray #6,  3             // class "[[[I"
+        71: putstatic     #26                 // Field a:[[[I
+        74: getstatic     #20                 // Field a:[I
+        77: iconst_0
+        78: iload_0
+        79: iastore
+        80: getstatic     #20                 // Field a:[I
+        83: iconst_1
+        84: iload_1
+        85: iastore
+        86: getstatic     #20                 // Field a:[I
+        89: iconst_2
+        90: iload_2
+        91: iastore
+        92: getstatic     #20                 // Field a:[I
+        95: iconst_4
+        96: iconst_0
+        97: iastore
+        98: getstatic     #20                 // Field a:[I
+       101: iconst_5
+       102: iload_3
+       103: iastore
+       104: getstatic     #20                 // Field a:[I
+       107: bipush        7
+       109: iconst_0
+       110: iastore
+       111: iconst_1
+       112: putstatic     #32                 // Field c:Z
+       115: return
+
+  private static final boolean a(int, int);
+    descriptor: (II)Z
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    Code:
+      stack=2, locals=2, args_size=2
+         0: getstatic     #21                 // Field a:[[I
+         3: iload_0
+         4: aaload
+         5: bipush        14
+         7: iaload
+         8: iload_1
+         9: iand
+        10: ifeq          15
+        13: iconst_1
+        14: ireturn
+        15: iconst_0
+        16: ireturn
+      StackMap: number_of_entries = 1
+        frame_type = 255 offset = 15
+          locals = [ int, int ]
+          stack = []
+
+  private static final void b(int, int, boolean);
+    descriptor: (IIZ)V
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    Code:
+      stack=5, locals=3, args_size=3
+         0: iload_2
+         1: ifeq          17
+         4: getstatic     #21                 // Field a:[[I
+         7: iload_0
+         8: aaload
+         9: bipush        14
+        11: dup2
+        12: iaload
+        13: iload_1
+        14: ior
+        15: iastore
+        16: return
+        17: getstatic     #21                 // Field a:[[I
+        20: iload_0
+        21: aaload
+        22: bipush        14
+        24: dup2
+        25: iaload
+        26: iload_1
+        27: iconst_m1
+        28: ixor
+        29: iand
+        30: iastore
+        31: return
+      StackMap: number_of_entries = 1
+        frame_type = 255 offset = 17
+          locals = [ int, int, int ]
+          stack = []
+
+  static void a(int, byte[], byte[], byte[], h, boolean, int, int, int);
+    descriptor: (I[B[B[BLh;ZIII)V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=9, locals=9, args_size=9
+         0: iload         5
+         2: ifeq          22
+         5: iload_0
+         6: aload_1
+         7: aload_2
+         8: aload_3
+         9: aload         4
+        11: iload_0
+        12: iload         6
+        14: iload         7
+        16: iload         8
+        18: invokestatic  #58                 // Method a:(I[B[B[BLh;IIII)V
+        21: return
+        22: iload_0
+        23: aload_1
+        24: aload_2
+        25: aload_3
+        26: aload         4
+        28: iconst_m1
+        29: iload         6
+        31: iload         7
+        33: iload         8
+        35: invokestatic  #58                 // Method a:(I[B[B[BLh;IIII)V
+        38: return
+      StackMap: number_of_entries = 1
+        frame_type = 255 offset = 22
+          locals = [ int, class "[B", class "[B", class "[B", class h, int, int, int, int ]
+          stack = []
+
+  private static void a(int, byte[], byte[], byte[], h, int, int, int, int);
+    descriptor: (I[B[B[BLh;IIII)V
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=6, locals=13, args_size=9
+         0: getstatic     #32                 // Field c:Z
+         3: ifne          7
+         6: return
+         7: iload_0
+         8: iconst_0
+         9: invokestatic  #59                 // Method a:(IZ)V
+        12: getstatic     #22                 // Field a:[[[B
+        15: iload_0
+        16: aaload
+        17: iconst_0
+        18: aload_2
+        19: aastore
+        20: getstatic     #22                 // Field a:[[[B
+        23: iload_0
+        24: aaload
+        25: iconst_1
+        26: aload_3
+        27: aastore
+        28: getstatic     #21                 // Field a:[[I
+        31: iload_0
+        32: aaload
+        33: iconst_2
+        34: aload_1
+        35: iconst_0
+        36: invokestatic  #60                 // Method f.a:([BI)S
+        39: iastore
+        40: getstatic     #21                 // Field a:[[I
+        43: iload_0
+        44: aaload
+        45: iconst_3
+        46: aload_1
+        47: iconst_2
+        48: invokestatic  #60                 // Method f.a:([BI)S
+        51: iastore
+        52: getstatic     #21                 // Field a:[[I
+        55: iload_0
+        56: aaload
+        57: iconst_4
+        58: getstatic     #21                 // Field a:[[I
+        61: iload_0
+        62: aaload
+        63: iconst_2
+        64: iaload
+        65: getstatic     #20                 // Field a:[I
+        68: iconst_2
+        69: iaload
+        70: imul
+        71: iastore
+        72: getstatic     #21                 // Field a:[[I
+        75: iload_0
+        76: aaload
+        77: iconst_5
+        78: getstatic     #21                 // Field a:[[I
+        81: iload_0
+        82: aaload
+        83: iconst_3
+        84: iaload
+        85: getstatic     #20                 // Field a:[I
+        88: iconst_5
+        89: iaload
+        90: imul
+        91: iastore
+        92: getstatic     #25                 // Field a:[Lh;
+        95: iload_0
+        96: aload         4
+        98: aastore
+        99: iload         5
+       101: iconst_m1
+       102: if_icmple     360
+       105: getstatic     #20                 // Field a:[I
+       108: iconst_0
+       109: iaload
+       110: getstatic     #20                 // Field a:[I
+       113: iconst_2
+       114: iaload
+       115: irem
+       116: istore        9
+       118: iconst_1
+       119: iload         9
+       121: ifeq          128
+       124: iconst_1
+       125: goto          129
+       128: iconst_0
+       129: iadd
+       130: istore        10
+       132: getstatic     #21                 // Field a:[[I
+       135: iload_0
+       136: aaload
+       137: bipush        6
+       139: getstatic     #20                 // Field a:[I
+       142: iconst_0
+       143: iaload
+       144: iload         9
+       146: isub
+       147: iload         10
+       149: getstatic     #20                 // Field a:[I
+       152: iconst_2
+       153: iaload
+       154: imul
+       155: iadd
+       156: iastore
+       157: getstatic     #20                 // Field a:[I
+       160: iconst_1
+       161: iaload
+       162: getstatic     #20                 // Field a:[I
+       165: iconst_5
+       166: iaload
+       167: irem
+       168: istore        11
+       170: iconst_1
+       171: iload         11
+       173: ifeq          180
+       176: iconst_1
+       177: goto          181
+       180: iconst_0
+       181: iadd
+       182: istore        12
+       184: getstatic     #21                 // Field a:[[I
+       187: iload_0
+       188: aaload
+       189: bipush        7
+       191: getstatic     #20                 // Field a:[I
+       194: iconst_1
+       195: iaload
+       196: iload         11
+       198: isub
+       199: iload         12
+       201: getstatic     #20                 // Field a:[I
+       204: iconst_5
+       205: iaload
+       206: imul
+       207: iadd
+       208: iastore
+       209: iload         5
+       211: iload_0
+       212: if_icmpne     320
+       215: getstatic     #23                 // Field a:[[Ljavax/microedition/lcdui/Image;
+       218: iload_0
+       219: aaload
+       220: iconst_0
+       221: aaload
+       222: ifnull        267
+       225: getstatic     #23                 // Field a:[[Ljavax/microedition/lcdui/Image;
+       228: iload_0
+       229: aaload
+       230: iconst_0
+       231: aaload
+       232: invokevirtual #92                 // Method javax/microedition/lcdui/Image.getWidth:()I
+       235: getstatic     #21                 // Field a:[[I
+       238: iload_0
+       239: aaload
+       240: bipush        6
+       242: iaload
+       243: if_icmpne     267
+       246: getstatic     #23                 // Field a:[[Ljavax/microedition/lcdui/Image;
+       249: iload_0
+       250: aaload
+       251: iconst_0
+       252: aaload
+       253: invokevirtual #91                 // Method javax/microedition/lcdui/Image.getHeight:()I
+       256: getstatic     #21                 // Field a:[[I
+       259: iload_0
+       260: aaload
+       261: bipush        7
+       263: iaload
+       264: if_icmpeq     350
+       267: getstatic     #23                 // Field a:[[Ljavax/microedition/lcdui/Image;
+       270: iload_0
+       271: aaload
+       272: iconst_0
+       273: getstatic     #21                 // Field a:[[I
+       276: iload_0
+       277: aaload
+       278: bipush        6
+       280: iaload
+       281: getstatic     #21                 // Field a:[[I
+       284: iload_0
+       285: aaload
+       286: bipush        7
+       288: iaload
+       289: invokestatic  #81                 // Method javax/microedition/lcdui/Image.createImage:(II)Ljavax/microedition/lcdui/Image;
+       292: aastore
+       293: getstatic     #24                 // Field a:[[Ljavax/microedition/lcdui/Graphics;
+       296: iload_0
+       297: aaload
+       298: iconst_0
+       299: getstatic     #23                 // Field a:[[Ljavax/microedition/lcdui/Image;
+       302: iload_0
+       303: aaload
+       304: iconst_0
+       305: aaload
+       306: invokevirtual #90                 // Method javax/microedition/lcdui/Image.getGraphics:()Ljavax/microedition/lcdui/Graphics;
+       309: aastore
+       310: iload_0
+       311: bipush        64
+       313: iconst_1
+       314: invokestatic  #72                 // Method b:(IIZ)V
+       317: goto          350
+       320: getstatic     #23                 // Field a:[[Ljavax/microedition/lcdui/Image;
+       323: iload_0
+       324: aaload
+       325: iconst_0
+       326: getstatic     #23                 // Field a:[[Ljavax/microedition/lcdui/Image;
+       329: iload         5
+       331: aaload
+       332: iconst_0
+       333: aaload
+       334: aastore
+       335: getstatic     #24                 // Field a:[[Ljavax/microedition/lcdui/Graphics;
+       338: iload_0
+       339: aaload
+       340: iconst_0
+       341: getstatic     #24                 // Field a:[[Ljavax/microedition/lcdui/Graphics;
+       344: iload         5
+       346: aaload
+       347: iconst_0
+       348: aaload
+       349: aastore
+       350: iload_0
+       351: iconst_4
+       352: iconst_1
+       353: invokestatic  #72                 // Method b:(IIZ)V
+       356: goto          360
+       359: pop
+       360: getstatic     #21                 // Field a:[[I
+       363: iload_0
+       364: aaload
+       365: bipush        8
+       367: iconst_m1
+       368: iastore
+       369: getstatic     #21                 // Field a:[[I
+       372: iload_0
+       373: aaload
+       374: bipush        9
+       376: iconst_m1
+       377: iastore
+       378: getstatic     #21                 // Field a:[[I
+       381: iload_0
+       382: aaload
+       383: bipush        10
+       385: iconst_m1
+       386: iastore
+       387: getstatic     #21                 // Field a:[[I
+       390: iload_0
+       391: aaload
+       392: bipush        11
+       394: iconst_m1
+       395: iastore
+       396: getstatic     #21                 // Field a:[[I
+       399: iload_0
+       400: aaload
+       401: iconst_0
+       402: iconst_1
+       403: iastore
+       404: getstatic     #21                 // Field a:[[I
+       407: iload_0
+       408: aaload
+       409: iconst_1
+       410: iconst_1
+       411: iastore
+       412: getstatic     #21                 // Field a:[[I
+       415: iload_0
+       416: aaload
+       417: bipush        12
+       419: iconst_0
+       420: iastore
+       421: getstatic     #21                 // Field a:[[I
+       424: iload_0
+       425: aaload
+       426: bipush        13
+       428: iconst_0
+       429: iastore
+       430: iload_0
+       431: iconst_1
+       432: iload         7
+       434: iconst_1
+       435: if_icmpne     442
+       438: iconst_1
+       439: goto          443
+       442: iconst_0
+       443: invokestatic  #72                 // Method b:(IIZ)V
+       446: iload_0
+       447: bipush        16
+       449: iload         7
+       451: ifne          458
+       454: iconst_1
+       455: goto          459
+       458: iconst_0
+       459: invokestatic  #72                 // Method b:(IIZ)V
+       462: iload_0
+       463: iconst_2
+       464: iload         8
+       466: iconst_1
+       467: if_icmpne     474
+       470: iconst_1
+       471: goto          475
+       474: iconst_0
+       475: invokestatic  #72                 // Method b:(IIZ)V
+       478: iload_0
+       479: bipush        32
+       481: iload         8
+       483: ifne          490
+       486: iconst_1
+       487: goto          491
+       490: iconst_0
+       491: invokestatic  #72                 // Method b:(IIZ)V
+       494: iload_0
+       495: bipush        8
+       497: iload         6
+       499: bipush        32
+       501: if_icmpne     508
+       504: iconst_1
+       505: goto          509
+       508: iconst_0
+       509: invokestatic  #72                 // Method b:(IIZ)V
+       512: return
+      Exception table:
+         from    to  target type
+           105   356   359   Class java/lang/Exception
+      StackMap: number_of_entries = 20
+        frame_type = 255 offset = 7
+          locals = [ int, class "[B", class "[B", class "[B", class h, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 128
+          locals = [ int, class "[B", class "[B", class "[B", class h, int, int, int, int, int ]
+          stack = [ int ]
+        frame_type = 255 offset = 129
+          locals = [ int, class "[B", class "[B", class "[B", class h, int, int, int, int, int ]
+          stack = [ int, int ]
+        frame_type = 255 offset = 180
+          locals = [ int, class "[B", class "[B", class "[B", class h, int, int, int, int, int, int, int ]
+          stack = [ int ]
+        frame_type = 255 offset = 181
+          locals = [ int, class "[B", class "[B", class "[B", class h, int, int, int, int, int, int, int ]
+          stack = [ int, int ]
+        frame_type = 255 offset = 267
+          locals = [ int, class "[B", class "[B", class "[B", class h, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 320
+          locals = [ int, class "[B", class "[B", class "[B", class h, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 350
+          locals = [ int, class "[B", class "[B", class "[B", class h, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 359
+          locals = [ int, class "[B", class "[B", class "[B", class h, int, int, int, int ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 255 offset = 360
+          locals = [ int, class "[B", class "[B", class "[B", class h, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 442
+          locals = [ int, class "[B", class "[B", class "[B", class h, int, int, int, int ]
+          stack = [ int, int ]
+        frame_type = 255 offset = 443
+          locals = [ int, class "[B", class "[B", class "[B", class h, int, int, int, int ]
+          stack = [ int, int, int ]
+        frame_type = 255 offset = 458
+          locals = [ int, class "[B", class "[B", class "[B", class h, int, int, int, int ]
+          stack = [ int, int ]
+        frame_type = 255 offset = 459
+          locals = [ int, class "[B", class "[B", class "[B", class h, int, int, int, int ]
+          stack = [ int, int, int ]
+        frame_type = 255 offset = 474
+          locals = [ int, class "[B", class "[B", class "[B", class h, int, int, int, int ]
+          stack = [ int, int ]
+        frame_type = 255 offset = 475
+          locals = [ int, class "[B", class "[B", class "[B", class h, int, int, int, int ]
+          stack = [ int, int, int ]
+        frame_type = 255 offset = 490
+          locals = [ int, class "[B", class "[B", class "[B", class h, int, int, int, int ]
+          stack = [ int, int ]
+        frame_type = 255 offset = 491
+          locals = [ int, class "[B", class "[B", class "[B", class h, int, int, int, int ]
+          stack = [ int, int, int ]
+        frame_type = 255 offset = 508
+          locals = [ int, class "[B", class "[B", class "[B", class h, int, int, int, int ]
+          stack = [ int, int ]
+        frame_type = 255 offset = 509
+          locals = [ int, class "[B", class "[B", class "[B", class h, int, int, int, int ]
+          stack = [ int, int, int ]
+
+  static void d(int);
+    descriptor: (I)V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: iload_0
+         1: iconst_1
+         2: invokestatic  #59                 // Method a:(IZ)V
+         5: return
+
+  private static void a(int, boolean);
+    descriptor: (IZ)V
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: getstatic     #32                 // Field c:Z
+         3: ifne          7
+         6: return
+         7: getstatic     #21                 // Field a:[[I
+        10: iload_0
+        11: bipush        15
+        13: newarray       int
+        15: aastore
+        16: iload_1
+        17: ifeq          38
+        20: getstatic     #23                 // Field a:[[Ljavax/microedition/lcdui/Image;
+        23: iload_0
+        24: iconst_1
+        25: anewarray     #15                 // class javax/microedition/lcdui/Image
+        28: aastore
+        29: getstatic     #24                 // Field a:[[Ljavax/microedition/lcdui/Graphics;
+        32: iload_0
+        33: iconst_1
+        34: anewarray     #14                 // class javax/microedition/lcdui/Graphics
+        37: aastore
+        38: getstatic     #22                 // Field a:[[[B
+        41: iload_0
+        42: iconst_2
+        43: anewarray     #1                  // class "[B"
+        46: aastore
+        47: getstatic     #25                 // Field a:[Lh;
+        50: iload_0
+        51: aconst_null
+        52: aastore
+        53: return
+      StackMap: number_of_entries = 2
+        frame_type = 255 offset = 7
+          locals = [ int, int ]
+          stack = []
+        frame_type = 255 offset = 38
+          locals = [ int, int ]
+          stack = []
+
+  static void a(javax.microedition.lcdui.Graphics, int, int, int);
+    descriptor: (Ljavax/microedition/lcdui/Graphics;III)V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=9, locals=26, args_size=4
+         0: getstatic     #32                 // Field c:Z
+         3: ifne          7
+         6: return
+         7: getstatic     #20                 // Field a:[I
+        10: iconst_0
+        11: iaload
+        12: istore        4
+        14: getstatic     #20                 // Field a:[I
+        17: iconst_1
+        18: iaload
+        19: istore        5
+        21: iload_3
+        22: iconst_m1
+        23: if_icmpne     52
+        26: iconst_0
+        27: istore        6
+        29: iload         6
+        31: getstatic     #43                 // Field m:I
+        34: if_icmpge     51
+        37: aload_0
+        38: iload_1
+        39: iload_2
+        40: iload         6
+        42: invokestatic  #61                 // Method a:(Ljavax/microedition/lcdui/Graphics;III)V
+        45: iinc          6, 1
+        48: goto          29
+        51: return
+        52: getstatic     #21                 // Field a:[[I
+        55: iload_3
+        56: aaload
+        57: dup
+        58: astore        6
+        60: iconst_0
+        61: iaload
+        62: iconst_1
+        63: if_icmpne     74
+        66: aload         6
+        68: iconst_1
+        69: iaload
+        70: iconst_1
+        71: if_icmpeq     75
+        74: return
+        75: aload         6
+        77: bipush        12
+        79: iaload
+        80: istore        7
+        82: aload         6
+        84: bipush        13
+        86: iaload
+        87: istore        8
+        89: iload_3
+        90: iconst_4
+        91: invokestatic  #62                 // Method a:(II)Z
+        94: ifeq          1234
+        97: iconst_0
+        98: istore        9
+       100: iconst_0
+       101: istore        10
+       103: iconst_0
+       104: istore        11
+       106: iconst_0
+       107: istore        12
+       109: aload_0
+       110: invokestatic  #63                 // Method f.a:(Ljavax/microedition/lcdui/Graphics;)Z
+       113: ifeq          140
+       116: aload_0
+       117: invokestatic  #64                 // Method f.a:(Ljavax/microedition/lcdui/Graphics;)I
+       120: istore        9
+       122: aload_0
+       123: invokestatic  #73                 // Method f.b:(Ljavax/microedition/lcdui/Graphics;)I
+       126: istore        10
+       128: aload_0
+       129: invokestatic  #79                 // Method f.c:(Ljavax/microedition/lcdui/Graphics;)I
+       132: istore        11
+       134: aload_0
+       135: invokestatic  #83                 // Method f.d:(Ljavax/microedition/lcdui/Graphics;)I
+       138: istore        12
+       140: iload         7
+       142: istore        17
+       144: iload         8
+       146: istore        18
+       148: iload         17
+       150: ifge          163
+       153: iload         17
+       155: getstatic     #20                 // Field a:[I
+       158: iconst_2
+       159: iaload
+       160: isub
+       161: istore        17
+       163: iload         18
+       165: ifge          178
+       168: iload         18
+       170: getstatic     #20                 // Field a:[I
+       173: iconst_5
+       174: iaload
+       175: isub
+       176: istore        18
+       178: iload         17
+       180: getstatic     #20                 // Field a:[I
+       183: iconst_2
+       184: iaload
+       185: idiv
+       186: istore        13
+       188: iload         18
+       190: getstatic     #20                 // Field a:[I
+       193: iconst_5
+       194: iaload
+       195: idiv
+       196: istore        14
+       198: iload         13
+       200: aload         6
+       202: bipush        6
+       204: iaload
+       205: getstatic     #20                 // Field a:[I
+       208: iconst_2
+       209: iaload
+       210: idiv
+       211: iadd
+       212: iconst_1
+       213: isub
+       214: istore        15
+       216: iload         14
+       218: aload         6
+       220: bipush        7
+       222: iaload
+       223: getstatic     #20                 // Field a:[I
+       226: iconst_5
+       227: iaload
+       228: idiv
+       229: iadd
+       230: iconst_1
+       231: isub
+       232: istore        16
+       234: iconst_0
+       235: istore        19
+       237: iconst_0
+       238: istore        20
+       240: aload         6
+       242: bipush        9
+       244: iaload
+       245: iload         14
+       247: if_icmpne     260
+       250: aload         6
+       252: bipush        11
+       254: iaload
+       255: iload         16
+       257: if_icmpeq     351
+       260: aload         6
+       262: bipush        9
+       264: iaload
+       265: iload         14
+       267: if_icmplt     280
+       270: aload         6
+       272: bipush        11
+       274: iaload
+       275: iload         16
+       277: if_icmpge     317
+       280: aload         6
+       282: bipush        11
+       284: iaload
+       285: iload         14
+       287: if_icmpge     301
+       290: iload         14
+       292: istore        19
+       294: iload         16
+       296: istore        20
+       298: goto          351
+       301: aload         6
+       303: bipush        11
+       305: iaload
+       306: iconst_1
+       307: iadd
+       308: istore        19
+       310: iload         16
+       312: istore        20
+       314: goto          351
+       317: aload         6
+       319: bipush        9
+       321: iaload
+       322: iload         16
+       324: if_icmple     338
+       327: iload         14
+       329: istore        19
+       331: iload         16
+       333: istore        20
+       335: goto          351
+       338: iload         14
+       340: istore        19
+       342: aload         6
+       344: bipush        9
+       346: iaload
+       347: iconst_1
+       348: isub
+       349: istore        20
+       351: iload_3
+       352: bipush        64
+       354: invokestatic  #62                 // Method a:(II)Z
+       357: ifeq          364
+       360: iconst_0
+       361: putstatic     #47                 // Field q:I
+       364: aload         6
+       366: bipush        8
+       368: iaload
+       369: iload         13
+       371: if_icmpne     384
+       374: aload         6
+       376: bipush        10
+       378: iaload
+       379: iload         15
+       381: if_icmpeq     608
+       384: aload         6
+       386: bipush        8
+       388: iaload
+       389: iload         13
+       391: if_icmplt     404
+       394: aload         6
+       396: bipush        10
+       398: iaload
+       399: iload         15
+       401: if_icmpge     441
+       404: aload         6
+       406: bipush        10
+       408: iaload
+       409: iload         13
+       411: if_icmpge     425
+       414: iload         13
+       416: istore        17
+       418: iload         15
+       420: istore        18
+       422: goto          475
+       425: aload         6
+       427: bipush        10
+       429: iaload
+       430: iconst_1
+       431: iadd
+       432: istore        17
+       434: iload         15
+       436: istore        18
+       438: goto          475
+       441: aload         6
+       443: bipush        8
+       445: iaload
+       446: iload         15
+       448: if_icmple     462
+       451: iload         13
+       453: istore        17
+       455: iload         15
+       457: istore        18
+       459: goto          475
+       462: iload         13
+       464: istore        17
+       466: aload         6
+       468: bipush        8
+       470: iaload
+       471: iconst_1
+       472: isub
+       473: istore        18
+       475: iload         16
+       477: iload         14
+       479: isub
+       480: istore        21
+       482: iload         14
+       484: istore        22
+       486: aload         6
+       488: bipush        9
+       490: iaload
+       491: iload         14
+       493: if_icmpne     506
+       496: aload         6
+       498: bipush        11
+       500: iaload
+       501: iload         16
+       503: if_icmpeq     565
+       506: aload         6
+       508: bipush        9
+       510: iaload
+       511: iload         14
+       513: if_icmplt     526
+       516: aload         6
+       518: bipush        11
+       520: iaload
+       521: iload         16
+       523: if_icmpge     541
+       526: iload         21
+       528: iload         20
+       530: iload         19
+       532: isub
+       533: iconst_1
+       534: iadd
+       535: isub
+       536: istore        21
+       538: goto          565
+       541: iload         21
+       543: iload         20
+       545: iload         19
+       547: isub
+       548: iconst_1
+       549: iadd
+       550: isub
+       551: istore        21
+       553: iload         22
+       555: iload         20
+       557: iload         19
+       559: isub
+       560: iconst_1
+       561: iadd
+       562: iadd
+       563: istore        22
+       565: iload         21
+       567: iflt          594
+       570: getstatic     #24                 // Field a:[[Ljavax/microedition/lcdui/Graphics;
+       573: iload_3
+       574: aaload
+       575: iconst_0
+       576: aaload
+       577: iload_3
+       578: iload         17
+       580: iload         22
+       582: iload         18
+       584: iload         17
+       586: isub
+       587: iload         21
+       589: iconst_0
+       590: iconst_0
+       591: invokestatic  #65                 // Method a:(Ljavax/microedition/lcdui/Graphics;IIIIIII)V
+       594: aload         6
+       596: bipush        8
+       598: iload         13
+       600: iastore
+       601: aload         6
+       603: bipush        10
+       605: iload         15
+       607: iastore
+       608: aload         6
+       610: bipush        9
+       612: iaload
+       613: iload         14
+       615: if_icmpne     628
+       618: aload         6
+       620: bipush        11
+       622: iaload
+       623: iload         16
+       625: if_icmpeq     669
+       628: getstatic     #24                 // Field a:[[Ljavax/microedition/lcdui/Graphics;
+       631: iload_3
+       632: aaload
+       633: iconst_0
+       634: aaload
+       635: iload_3
+       636: iload         13
+       638: iload         19
+       640: iload         15
+       642: iload         13
+       644: isub
+       645: iload         20
+       647: iload         19
+       649: isub
+       650: iconst_0
+       651: iconst_0
+       652: invokestatic  #65                 // Method a:(Ljavax/microedition/lcdui/Graphics;IIIIIII)V
+       655: aload         6
+       657: bipush        9
+       659: iload         14
+       661: iastore
+       662: aload         6
+       664: bipush        11
+       666: iload         16
+       668: iastore
+       669: aload_0
+       670: ifnull        1233
+       673: iconst_0
+       674: istore        21
+       676: iload_3
+       677: bipush        17
+       679: invokestatic  #62                 // Method a:(II)Z
+       682: ifne          744
+       685: iload         7
+       687: ifge          704
+       690: iload_1
+       691: iload         7
+       693: isub
+       694: istore_1
+       695: iconst_0
+       696: istore        7
+       698: iconst_1
+       699: istore        21
+       701: goto          762
+       704: iload         7
+       706: aload         6
+       708: iconst_4
+       709: iaload
+       710: iload         4
+       712: isub
+       713: if_icmple     762
+       716: iload_1
+       717: iload         7
+       719: aload         6
+       721: iconst_4
+       722: iaload
+       723: iload         4
+       725: isub
+       726: isub
+       727: isub
+       728: istore_1
+       729: aload         6
+       731: iconst_4
+       732: iaload
+       733: iload         4
+       735: isub
+       736: istore        7
+       738: iconst_1
+       739: istore        21
+       741: goto          762
+       744: iload         7
+       746: ifge          762
+       749: iload         7
+       751: aload         6
+       753: bipush        6
+       755: iaload
+       756: iadd
+       757: istore        7
+       759: goto          744
+       762: iload_3
+       763: bipush        34
+       765: invokestatic  #62                 // Method a:(II)Z
+       768: ifne          830
+       771: iload         8
+       773: ifge          790
+       776: iload_2
+       777: iload         8
+       779: isub
+       780: istore_2
+       781: iconst_0
+       782: istore        8
+       784: iconst_1
+       785: istore        21
+       787: goto          848
+       790: iload         8
+       792: aload         6
+       794: iconst_5
+       795: iaload
+       796: iload         5
+       798: isub
+       799: if_icmple     848
+       802: iload_2
+       803: iload         8
+       805: aload         6
+       807: iconst_5
+       808: iaload
+       809: iload         5
+       811: isub
+       812: isub
+       813: isub
+       814: istore_2
+       815: aload         6
+       817: iconst_5
+       818: iaload
+       819: iload         5
+       821: isub
+       822: istore        8
+       824: iconst_1
+       825: istore        21
+       827: goto          848
+       830: iload         8
+       832: ifge          848
+       835: iload         8
+       837: aload         6
+       839: bipush        7
+       841: iaload
+       842: iadd
+       843: istore        8
+       845: goto          830
+       848: iload         7
+       850: aload         6
+       852: bipush        6
+       854: iaload
+       855: irem
+       856: istore        22
+       858: iload         8
+       860: aload         6
+       862: bipush        7
+       864: iaload
+       865: irem
+       866: istore        23
+       868: iload         7
+       870: iload         4
+       872: iadd
+       873: aload         6
+       875: bipush        6
+       877: iaload
+       878: irem
+       879: istore        24
+       881: iload         8
+       883: iload         5
+       885: iadd
+       886: aload         6
+       888: bipush        7
+       890: iaload
+       891: irem
+       892: istore        25
+       894: aload_0
+       895: iload         9
+       897: iload         10
+       899: iload         11
+       901: iload         12
+       903: invokestatic  #74                 // Method f.b:(Ljavax/microedition/lcdui/Graphics;IIII)V
+       906: iload         24
+       908: iload         22
+       910: if_icmple     1007
+       913: iload         25
+       915: iload         23
+       917: if_icmple     944
+       920: aload_0
+       921: iload_3
+       922: iload         22
+       924: iload         23
+       926: iload         4
+       928: iload         5
+       930: iconst_0
+       931: iload_1
+       932: iadd
+       933: iconst_0
+       934: iload_2
+       935: iadd
+       936: iload         21
+       938: invokestatic  #66                 // Method a:(Ljavax/microedition/lcdui/Graphics;IIIIIIIZ)V
+       941: goto          1221
+       944: aload_0
+       945: iload_3
+       946: iload         22
+       948: iload         23
+       950: iload         4
+       952: iload         5
+       954: iload         25
+       956: isub
+       957: iconst_0
+       958: iload_1
+       959: iadd
+       960: iconst_0
+       961: iload_2
+       962: iadd
+       963: iload         21
+       965: invokestatic  #66                 // Method a:(Ljavax/microedition/lcdui/Graphics;IIIIIIIZ)V
+       968: aload_0
+       969: iload         9
+       971: iload         10
+       973: iload         11
+       975: iload         12
+       977: invokestatic  #74                 // Method f.b:(Ljavax/microedition/lcdui/Graphics;IIII)V
+       980: aload_0
+       981: iload_3
+       982: iload         22
+       984: iconst_0
+       985: iload         4
+       987: iload         25
+       989: iconst_0
+       990: iload_1
+       991: iadd
+       992: iload         5
+       994: iload         25
+       996: isub
+       997: iload_2
+       998: iadd
+       999: iload         21
+      1001: invokestatic  #66                 // Method a:(Ljavax/microedition/lcdui/Graphics;IIIIIIIZ)V
+      1004: goto          1221
+      1007: iload         25
+      1009: iload         23
+      1011: if_icmple     1077
+      1014: aload_0
+      1015: iload_3
+      1016: iload         22
+      1018: iload         23
+      1020: iload         4
+      1022: iload         24
+      1024: isub
+      1025: iload         5
+      1027: iconst_0
+      1028: iload_1
+      1029: iadd
+      1030: iconst_0
+      1031: iload_2
+      1032: iadd
+      1033: iload         21
+      1035: invokestatic  #66                 // Method a:(Ljavax/microedition/lcdui/Graphics;IIIIIIIZ)V
+      1038: aload_0
+      1039: iload         9
+      1041: iload         10
+      1043: iload         11
+      1045: iload         12
+      1047: invokestatic  #74                 // Method f.b:(Ljavax/microedition/lcdui/Graphics;IIII)V
+      1050: aload_0
+      1051: iload_3
+      1052: iconst_0
+      1053: iload         23
+      1055: iload         24
+      1057: iload         5
+      1059: iload         4
+      1061: iload         24
+      1063: isub
+      1064: iload_1
+      1065: iadd
+      1066: iconst_0
+      1067: iload_2
+      1068: iadd
+      1069: iload         21
+      1071: invokestatic  #66                 // Method a:(Ljavax/microedition/lcdui/Graphics;IIIIIIIZ)V
+      1074: goto          1221
+      1077: aload_0
+      1078: iload_3
+      1079: iload         22
+      1081: iload         23
+      1083: iload         4
+      1085: iload         24
+      1087: isub
+      1088: iload         5
+      1090: iload         25
+      1092: isub
+      1093: iconst_0
+      1094: iload_1
+      1095: iadd
+      1096: iconst_0
+      1097: iload_2
+      1098: iadd
+      1099: iload         21
+      1101: invokestatic  #66                 // Method a:(Ljavax/microedition/lcdui/Graphics;IIIIIIIZ)V
+      1104: aload_0
+      1105: iload         9
+      1107: iload         10
+      1109: iload         11
+      1111: iload         12
+      1113: invokestatic  #74                 // Method f.b:(Ljavax/microedition/lcdui/Graphics;IIII)V
+      1116: aload_0
+      1117: iload_3
+      1118: iload         22
+      1120: iconst_0
+      1121: iload         4
+      1123: iload         24
+      1125: isub
+      1126: iload         25
+      1128: iconst_0
+      1129: iload_1
+      1130: iadd
+      1131: iload         5
+      1133: iload         25
+      1135: isub
+      1136: iload_2
+      1137: iadd
+      1138: iload         21
+      1140: invokestatic  #66                 // Method a:(Ljavax/microedition/lcdui/Graphics;IIIIIIIZ)V
+      1143: aload_0
+      1144: iload         9
+      1146: iload         10
+      1148: iload         11
+      1150: iload         12
+      1152: invokestatic  #74                 // Method f.b:(Ljavax/microedition/lcdui/Graphics;IIII)V
+      1155: aload_0
+      1156: iload_3
+      1157: iconst_0
+      1158: iload         23
+      1160: iload         24
+      1162: iload         5
+      1164: iload         25
+      1166: isub
+      1167: iload         4
+      1169: iload         24
+      1171: isub
+      1172: iload_1
+      1173: iadd
+      1174: iconst_0
+      1175: iload_2
+      1176: iadd
+      1177: iload         21
+      1179: invokestatic  #66                 // Method a:(Ljavax/microedition/lcdui/Graphics;IIIIIIIZ)V
+      1182: aload_0
+      1183: iload         9
+      1185: iload         10
+      1187: iload         11
+      1189: iload         12
+      1191: invokestatic  #74                 // Method f.b:(Ljavax/microedition/lcdui/Graphics;IIII)V
+      1194: aload_0
+      1195: iload_3
+      1196: iconst_0
+      1197: iconst_0
+      1198: iload         24
+      1200: iload         25
+      1202: iload         4
+      1204: iload         24
+      1206: isub
+      1207: iload_1
+      1208: iadd
+      1209: iload         5
+      1211: iload         25
+      1213: isub
+      1214: iload_2
+      1215: iadd
+      1216: iload         21
+      1218: invokestatic  #66                 // Method a:(Ljavax/microedition/lcdui/Graphics;IIIIIIIZ)V
+      1221: aload_0
+      1222: iload         9
+      1224: iload         10
+      1226: iload         11
+      1228: iload         12
+      1230: invokestatic  #74                 // Method f.b:(Ljavax/microedition/lcdui/Graphics;IIII)V
+      1233: return
+      1234: aload_0
+      1235: ifnull        1393
+      1238: iload         7
+      1240: istore        15
+      1242: iload         8
+      1244: istore        16
+      1246: iload         15
+      1248: ifge          1261
+      1251: iload         15
+      1253: getstatic     #20                 // Field a:[I
+      1256: iconst_2
+      1257: iaload
+      1258: isub
+      1259: istore        15
+      1261: iload         16
+      1263: ifge          1276
+      1266: iload         16
+      1268: getstatic     #20                 // Field a:[I
+      1271: iconst_5
+      1272: iaload
+      1273: isub
+      1274: istore        16
+      1276: iload         15
+      1278: getstatic     #20                 // Field a:[I
+      1281: iconst_2
+      1282: iaload
+      1283: idiv
+      1284: istore        9
+      1286: iload         16
+      1288: getstatic     #20                 // Field a:[I
+      1291: iconst_5
+      1292: iaload
+      1293: idiv
+      1294: istore        10
+      1296: iload         4
+      1298: getstatic     #20                 // Field a:[I
+      1301: iconst_2
+      1302: iaload
+      1303: idiv
+      1304: dup
+      1305: istore        11
+      1307: getstatic     #20                 // Field a:[I
+      1310: iconst_2
+      1311: iaload
+      1312: imul
+      1313: iload         4
+      1315: if_icmpge     1321
+      1318: iinc          11, 1
+      1321: iload         5
+      1323: getstatic     #20                 // Field a:[I
+      1326: iconst_5
+      1327: iaload
+      1328: idiv
+      1329: dup
+      1330: istore        12
+      1332: getstatic     #20                 // Field a:[I
+      1335: iconst_5
+      1336: iaload
+      1337: imul
+      1338: iload         5
+      1340: if_icmpge     1346
+      1343: iinc          12, 1
+      1346: iload         9
+      1348: getstatic     #20                 // Field a:[I
+      1351: iconst_2
+      1352: iaload
+      1353: imul
+      1354: iload         7
+      1356: isub
+      1357: istore        13
+      1359: iload         10
+      1361: getstatic     #20                 // Field a:[I
+      1364: iconst_5
+      1365: iaload
+      1366: imul
+      1367: iload         8
+      1369: isub
+      1370: istore        14
+      1372: aload_0
+      1373: iload_3
+      1374: iload         9
+      1376: iload         10
+      1378: iload         11
+      1380: iload         12
+      1382: iload         13
+      1384: iload_1
+      1385: iadd
+      1386: iload         14
+      1388: iload_2
+      1389: iadd
+      1390: invokestatic  #65                 // Method a:(Ljavax/microedition/lcdui/Graphics;IIIIIII)V
+      1393: return
+      StackMap: number_of_entries = 47
+        frame_type = 255 offset = 7
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 29
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 51
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 52
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 74
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I" ]
+          stack = []
+        frame_type = 255 offset = 75
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I" ]
+          stack = []
+        frame_type = 255 offset = 140
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 163
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, top, top, top, top, int, int ]
+          stack = []
+        frame_type = 255 offset = 178
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, top, top, top, top, int, int ]
+          stack = []
+        frame_type = 255 offset = 260
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 280
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 301
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 317
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 338
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 351
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 364
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 384
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 404
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 425
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 441
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 462
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 475
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 506
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 526
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 541
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 565
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 594
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 608
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 628
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 669
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 704
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 744
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 762
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 790
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 830
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 848
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 944
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 1007
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 1077
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 1221
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 1233
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 1234
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int ]
+          stack = []
+        frame_type = 255 offset = 1261
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, top, top, top, top, top, top, int, int ]
+          stack = []
+        frame_type = 255 offset = 1276
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, top, top, top, top, top, top, int, int ]
+          stack = []
+        frame_type = 255 offset = 1321
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, top, top, top, int, int ]
+          stack = []
+        frame_type = 255 offset = 1346
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int, int, int, top, top, int, int ]
+          stack = []
+        frame_type = 255 offset = 1393
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int ]
+          stack = []
+
+  private static void a(javax.microedition.lcdui.Graphics, int, int, int, int, int, int, int, boolean);
+    descriptor: (Ljavax/microedition/lcdui/Graphics;IIIIIIIZ)V
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=5, locals=9, args_size=9
+         0: iload         8
+         2: ifeq          83
+         5: iload         6
+         7: getstatic     #33                 // Field f.cw:I
+        10: if_icmpgt     37
+        13: iload         7
+        15: getstatic     #34                 // Field f.cx:I
+        18: if_icmpgt     37
+        21: iload         6
+        23: iload         4
+        25: iadd
+        26: iflt          37
+        29: iload         7
+        31: iload         5
+        33: iadd
+        34: ifge          38
+        37: return
+        38: aload_0
+        39: iload         6
+        41: iload         7
+        43: iload         4
+        45: iload         5
+        47: invokestatic  #67                 // Method f.a:(Ljavax/microedition/lcdui/Graphics;IIII)V
+        50: aload_0
+        51: iconst_0
+        52: iconst_0
+        53: getstatic     #33                 // Field f.cw:I
+        56: getstatic     #34                 // Field f.cx:I
+        59: invokestatic  #67                 // Method f.a:(Ljavax/microedition/lcdui/Graphics;IIII)V
+        62: aload_0
+        63: getstatic     #23                 // Field a:[[Ljavax/microedition/lcdui/Image;
+        66: iload_1
+        67: aaload
+        68: iconst_0
+        69: aaload
+        70: iload         6
+        72: iload_2
+        73: isub
+        74: iload         7
+        76: iload_3
+        77: isub
+        78: iconst_0
+        79: invokevirtual #85                 // Method javax/microedition/lcdui/Graphics.drawImage:(Ljavax/microedition/lcdui/Image;III)V
+        82: return
+        83: aload_0
+        84: iload         6
+        86: iload         7
+        88: iload         4
+        90: iload         5
+        92: invokestatic  #67                 // Method f.a:(Ljavax/microedition/lcdui/Graphics;IIII)V
+        95: aload_0
+        96: getstatic     #23                 // Field a:[[Ljavax/microedition/lcdui/Image;
+        99: iload_1
+       100: aaload
+       101: iconst_0
+       102: aaload
+       103: iload         6
+       105: iload_2
+       106: isub
+       107: iload         7
+       109: iload_3
+       110: isub
+       111: iconst_0
+       112: invokevirtual #85                 // Method javax/microedition/lcdui/Graphics.drawImage:(Ljavax/microedition/lcdui/Image;III)V
+       115: return
+      StackMap: number_of_entries = 3
+        frame_type = 255 offset = 37
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 38
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 83
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int ]
+          stack = []
+
+  private static void a(javax.microedition.lcdui.Graphics, int, int, int, int, int, int, int);
+    descriptor: (Ljavax/microedition/lcdui/Graphics;IIIIIII)V
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=8, locals=47, args_size=8
+         0: iload_1
+         1: iconst_4
+         2: invokestatic  #62                 // Method a:(II)Z
+         5: istore        8
+         7: iload_1
+         8: iconst_1
+         9: invokestatic  #62                 // Method a:(II)Z
+        12: istore        13
+        14: iload_1
+        15: iconst_2
+        16: invokestatic  #62                 // Method a:(II)Z
+        19: istore        14
+        21: getstatic     #21                 // Field a:[[I
+        24: iload_1
+        25: aaload
+        26: iconst_2
+        27: iaload
+        28: istore        15
+        30: getstatic     #21                 // Field a:[[I
+        33: iload_1
+        34: aaload
+        35: iconst_3
+        36: iaload
+        37: istore        16
+        39: getstatic     #22                 // Field a:[[[B
+        42: iload_1
+        43: aaload
+        44: iconst_0
+        45: aaload
+        46: astore        17
+        48: getstatic     #22                 // Field a:[[[B
+        51: iload_1
+        52: aaload
+        53: iconst_1
+        54: aaload
+        55: astore        18
+        57: getstatic     #20                 // Field a:[I
+        60: iconst_2
+        61: iaload
+        62: istore        19
+        64: getstatic     #20                 // Field a:[I
+        67: iconst_5
+        68: iaload
+        69: istore        20
+        71: iload         8
+        73: ifeq          157
+        76: iload_2
+        77: getstatic     #20                 // Field a:[I
+        80: iconst_2
+        81: iaload
+        82: imul
+        83: getstatic     #21                 // Field a:[[I
+        86: iload_1
+        87: aaload
+        88: bipush        6
+        90: iaload
+        91: irem
+        92: iload         6
+        94: iadd
+        95: istore        21
+        97: iload_3
+        98: getstatic     #20                 // Field a:[I
+       101: iconst_5
+       102: iaload
+       103: imul
+       104: getstatic     #21                 // Field a:[[I
+       107: iload_1
+       108: aaload
+       109: bipush        7
+       111: iaload
+       112: irem
+       113: iload         7
+       115: iadd
+       116: istore        22
+       118: iload         21
+       120: ifge          136
+       123: iload         21
+       125: getstatic     #21                 // Field a:[[I
+       128: iload_1
+       129: aaload
+       130: bipush        6
+       132: iaload
+       133: iadd
+       134: istore        21
+       136: iload         22
+       138: ifge          165
+       141: iload         22
+       143: getstatic     #21                 // Field a:[[I
+       146: iload_1
+       147: aaload
+       148: bipush        7
+       150: iaload
+       151: iadd
+       152: istore        22
+       154: goto          165
+       157: iload         6
+       159: istore        21
+       161: iload         7
+       163: istore        22
+       165: iload         13
+       167: ifeq          196
+       170: iload_2
+       171: ifge          182
+       174: iload_2
+       175: iload         15
+       177: iadd
+       178: istore_2
+       179: goto          170
+       182: iload_2
+       183: iload         15
+       185: if_icmplt     270
+       188: iload_2
+       189: iload         15
+       191: isub
+       192: istore_2
+       193: goto          182
+       196: iload_1
+       197: bipush        16
+       199: invokestatic  #62                 // Method a:(II)Z
+       202: ifne          270
+       205: iload_2
+       206: ifge          247
+       209: iload         21
+       211: iload_2
+       212: iload         19
+       214: imul
+       215: isub
+       216: istore        21
+       218: iload         4
+       220: iload_2
+       221: iadd
+       222: istore        4
+       224: iconst_0
+       225: istore_2
+       226: iload         8
+       228: ifeq          247
+       231: iload         21
+       233: getstatic     #21                 // Field a:[[I
+       236: iload_1
+       237: aaload
+       238: bipush        6
+       240: iaload
+       241: if_icmplt     247
+       244: iconst_0
+       245: istore        21
+       247: iload_2
+       248: iload         4
+       250: iadd
+       251: iload         15
+       253: if_icmplt     264
+       256: iload         15
+       258: iload_2
+       259: isub
+       260: iconst_1
+       261: isub
+       262: istore        4
+       264: iload         4
+       266: ifge          270
+       269: return
+       270: iload         14
+       272: ifeq          301
+       275: iload_3
+       276: ifge          287
+       279: iload_3
+       280: iload         16
+       282: iadd
+       283: istore_3
+       284: goto          275
+       287: iload_3
+       288: iload         16
+       290: if_icmplt     375
+       293: iload_3
+       294: iload         16
+       296: isub
+       297: istore_3
+       298: goto          287
+       301: iload_1
+       302: bipush        32
+       304: invokestatic  #62                 // Method a:(II)Z
+       307: ifne          375
+       310: iload_3
+       311: ifge          352
+       314: iload         22
+       316: iload_3
+       317: iload         20
+       319: imul
+       320: isub
+       321: istore        22
+       323: iload         5
+       325: iload_3
+       326: iadd
+       327: istore        5
+       329: iconst_0
+       330: istore_3
+       331: iload         8
+       333: ifeq          352
+       336: iload         22
+       338: getstatic     #21                 // Field a:[[I
+       341: iload_1
+       342: aaload
+       343: bipush        7
+       345: iaload
+       346: if_icmplt     352
+       349: iconst_0
+       350: istore        22
+       352: iload_3
+       353: iload         5
+       355: iadd
+       356: iload         16
+       358: if_icmplt     369
+       361: iload         16
+       363: iload_3
+       364: isub
+       365: iconst_1
+       366: isub
+       367: istore        5
+       369: iload         5
+       371: ifge          375
+       374: return
+       375: iload         21
+       377: istore        23
+       379: iload         22
+       381: istore        24
+       383: iload         5
+       385: iinc          5, -1
+       388: iflt          685
+       391: iload         21
+       393: istore        23
+       395: iload         4
+       397: istore        25
+       399: iload_2
+       400: istore        26
+       402: iload         25
+       404: iinc          25, -1
+       407: iflt          638
+       410: iload         26
+       412: iload_3
+       413: iload         15
+       415: imul
+       416: iadd
+       417: dup
+       418: istore        27
+       420: aload         17
+       422: arraylength
+       423: if_icmplt     429
+       426: goto          589
+       429: aload         17
+       431: iload         27
+       433: baload
+       434: sipush        255
+       437: iand
+       438: dup
+       439: istore        28
+       441: sipush        255
+       444: if_icmpne     451
+       447: iconst_1
+       448: goto          452
+       451: iconst_0
+       452: dup
+       453: istore        30
+       455: ifne          589
+       458: aload         18
+       460: ifnonnull     469
+       463: iconst_0
+       464: istore        29
+       466: goto          480
+       469: aload         18
+       471: iload         27
+       473: baload
+       474: sipush        255
+       477: iand
+       478: istore        29
+       480: getstatic     #25                 // Field a:[Lh;
+       483: iload_1
+       484: aaload
+       485: invokevirtual #75                 // Method h.b:()I
+       488: ifne          511
+       491: getstatic     #25                 // Field a:[Lh;
+       494: iload_1
+       495: aaload
+       496: aload_0
+       497: iload         28
+       499: iload         23
+       501: iload         24
+       503: iload         29
+       505: invokevirtual #68                 // Method h.a:(Ljavax/microedition/lcdui/Graphics;IIII)V
+       508: goto          589
+       511: iload         23
+       513: istore        35
+       515: iload         24
+       517: istore        36
+       519: iload         29
+       521: iconst_1
+       522: iand
+       523: ifeq          533
+       526: iload         35
+       528: iload         19
+       530: iadd
+       531: istore        35
+       533: iload         29
+       535: iconst_2
+       536: iand
+       537: ifeq          547
+       540: iload         36
+       542: iload         20
+       544: iadd
+       545: istore        36
+       547: getstatic     #25                 // Field a:[Lh;
+       550: iload_1
+       551: aaload
+       552: aload_0
+       553: iload         28
+       555: iload         35
+       557: iload         36
+       559: iload         29
+       561: istore        46
+       563: istore        45
+       565: istore        44
+       567: istore        43
+       569: astore        42
+       571: dup
+       572: astore        41
+       574: aload         42
+       576: iload         43
+       578: iload         44
+       580: iload         45
+       582: iload         46
+       584: iconst_0
+       585: iconst_0
+       586: invokevirtual #69                 // Method h.a:(Ljavax/microedition/lcdui/Graphics;IIIIII)V
+       589: iload         23
+       591: iload         19
+       593: iadd
+       594: istore        23
+       596: iinc          26, 1
+       599: iload         26
+       601: iload         15
+       603: if_icmplt     614
+       606: iload         13
+       608: ifeq          638
+       611: iconst_0
+       612: istore        26
+       614: iload         8
+       616: ifeq          402
+       619: iload         23
+       621: getstatic     #21                 // Field a:[[I
+       624: iload_1
+       625: aaload
+       626: bipush        6
+       628: iaload
+       629: if_icmplt     402
+       632: iconst_0
+       633: istore        23
+       635: goto          402
+       638: iload         24
+       640: iload         20
+       642: iadd
+       643: istore        24
+       645: iinc          3, 1
+       648: iload_3
+       649: iload         16
+       651: if_icmplt     661
+       654: iload         14
+       656: ifeq          685
+       659: iconst_0
+       660: istore_3
+       661: iload         8
+       663: ifeq          383
+       666: iload         24
+       668: getstatic     #21                 // Field a:[[I
+       671: iload_1
+       672: aaload
+       673: bipush        7
+       675: iaload
+       676: if_icmplt     383
+       679: iconst_0
+       680: istore        24
+       682: goto          383
+       685: iload_1
+       686: bipush        64
+       688: invokestatic  #62                 // Method a:(II)Z
+       691: ifeq          921
+       694: iload         23
+       696: iload         21
+       698: if_icmple     711
+       701: iload         23
+       703: istore        35
+       705: iconst_0
+       706: istore        36
+       708: goto          725
+       711: getstatic     #21                 // Field a:[[I
+       714: iload_1
+       715: aaload
+       716: bipush        6
+       718: iaload
+       719: istore        35
+       721: iload         23
+       723: istore        36
+       725: iload         24
+       727: iload         22
+       729: if_icmple     742
+       732: iload         24
+       734: istore        37
+       736: iconst_0
+       737: istore        38
+       739: goto          756
+       742: getstatic     #21                 // Field a:[[I
+       745: iload_1
+       746: aaload
+       747: bipush        7
+       749: iaload
+       750: istore        37
+       752: iload         24
+       754: istore        38
+       756: iconst_0
+       757: istore        39
+       759: iload         39
+       761: iconst_4
+       762: if_icmpge     921
+       765: iload         39
+       767: iconst_1
+       768: if_icmpeq     777
+       771: iload         39
+       773: iconst_3
+       774: if_icmpne     785
+       777: iload         36
+       779: ifne          785
+       782: goto          915
+       785: iload         39
+       787: iconst_2
+       788: if_icmpeq     797
+       791: iload         39
+       793: iconst_3
+       794: if_icmpne     805
+       797: iload         38
+       799: ifne          805
+       802: goto          915
+       805: getstatic     #26                 // Field a:[[[I
+       808: iload_1
+       809: aaload
+       810: getstatic     #47                 // Field q:I
+       813: aaload
+       814: dup
+       815: astore        40
+       817: iconst_0
+       818: iload         39
+       820: ifeq          829
+       823: iload         39
+       825: iconst_2
+       826: if_icmpne     834
+       829: iload         21
+       831: goto          835
+       834: iconst_0
+       835: iastore
+       836: aload         40
+       838: iconst_1
+       839: iload         39
+       841: ifeq          850
+       844: iload         39
+       846: iconst_1
+       847: if_icmpne     855
+       850: iload         22
+       852: goto          856
+       855: iconst_0
+       856: iastore
+       857: aload         40
+       859: iconst_2
+       860: iload         39
+       862: ifeq          871
+       865: iload         39
+       867: iconst_2
+       868: if_icmpne     879
+       871: iload         35
+       873: iload         21
+       875: isub
+       876: goto          881
+       879: iload         36
+       881: iastore
+       882: aload         40
+       884: iconst_3
+       885: iload         39
+       887: ifeq          896
+       890: iload         39
+       892: iconst_1
+       893: if_icmpne     904
+       896: iload         37
+       898: iload         22
+       900: isub
+       901: goto          906
+       904: iload         38
+       906: iastore
+       907: getstatic     #47                 // Field q:I
+       910: iconst_1
+       911: iadd
+       912: putstatic     #47                 // Field q:I
+       915: iinc          39, 1
+       918: goto          759
+       921: return
+      StackMap: number_of_entries = 53
+        frame_type = 255 offset = 136
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 157
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int ]
+          stack = []
+        frame_type = 255 offset = 165
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 170
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 182
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 196
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 247
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 264
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 270
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 275
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 287
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 301
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 352
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 369
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 375
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 383
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 402
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 429
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 451
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 452
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, int, int, int, int ]
+          stack = [ int ]
+        frame_type = 255 offset = 469
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, int, int, int, int, top, int ]
+          stack = []
+        frame_type = 255 offset = 480
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 511
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 533
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, int, int, int, int, int, int, top, top, top, top, int, int ]
+          stack = []
+        frame_type = 255 offset = 547
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, int, int, int, int, int, int, top, top, top, top, int, int ]
+          stack = []
+        frame_type = 255 offset = 589
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 614
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 638
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 661
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 685
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 711
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 725
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, top, top, top, top, top, top, top, top, top, top, int, int ]
+          stack = []
+        frame_type = 255 offset = 742
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, top, top, top, top, top, top, top, top, top, top, int, int ]
+          stack = []
+        frame_type = 255 offset = 756
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, top, top, top, top, top, top, top, top, top, top, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 759
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, top, top, top, top, top, top, top, top, top, top, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 777
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, top, top, top, top, top, top, top, top, top, top, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 785
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, top, top, top, top, top, top, top, top, top, top, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 797
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, top, top, top, top, top, top, top, top, top, top, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 805
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, top, top, top, top, top, top, top, top, top, top, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 829
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, top, top, top, top, top, top, top, top, top, top, int, int, int, int, int, class "[I" ]
+          stack = [ class "[I", int ]
+        frame_type = 255 offset = 834
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, top, top, top, top, top, top, top, top, top, top, int, int, int, int, int, class "[I" ]
+          stack = [ class "[I", int ]
+        frame_type = 255 offset = 835
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, top, top, top, top, top, top, top, top, top, top, int, int, int, int, int, class "[I" ]
+          stack = [ class "[I", int, int ]
+        frame_type = 255 offset = 850
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, top, top, top, top, top, top, top, top, top, top, int, int, int, int, int, class "[I" ]
+          stack = [ class "[I", int ]
+        frame_type = 255 offset = 855
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, top, top, top, top, top, top, top, top, top, top, int, int, int, int, int, class "[I" ]
+          stack = [ class "[I", int ]
+        frame_type = 255 offset = 856
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, top, top, top, top, top, top, top, top, top, top, int, int, int, int, int, class "[I" ]
+          stack = [ class "[I", int, int ]
+        frame_type = 255 offset = 871
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, top, top, top, top, top, top, top, top, top, top, int, int, int, int, int, class "[I" ]
+          stack = [ class "[I", int ]
+        frame_type = 255 offset = 879
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, top, top, top, top, top, top, top, top, top, top, int, int, int, int, int, class "[I" ]
+          stack = [ class "[I", int ]
+        frame_type = 255 offset = 881
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, top, top, top, top, top, top, top, top, top, top, int, int, int, int, int, class "[I" ]
+          stack = [ class "[I", int, int ]
+        frame_type = 255 offset = 896
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, top, top, top, top, top, top, top, top, top, top, int, int, int, int, int, class "[I" ]
+          stack = [ class "[I", int ]
+        frame_type = 255 offset = 904
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, top, top, top, top, top, top, top, top, top, top, int, int, int, int, int, class "[I" ]
+          stack = [ class "[I", int ]
+        frame_type = 255 offset = 906
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, top, top, top, top, top, top, top, top, top, top, int, int, int, int, int, class "[I" ]
+          stack = [ class "[I", int, int ]
+        frame_type = 255 offset = 915
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int, top, top, top, top, top, top, top, top, top, top, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 921
+          locals = [ class javax/microedition/lcdui/Graphics, int, int, int, int, int, int, int, int, top, top, top, top, int, int, int, int, class "[B", class "[B", int, int, int, int, int, int ]
+          stack = []
+
+  private static final int a(int, int);
+    descriptor: (II)I
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    Code:
+      stack=3, locals=2, args_size=2
+         0: iload_0
+         1: bipush        8
+         3: invokestatic  #62                 // Method a:(II)Z
+         6: ifeq          25
+         9: getstatic     #21                 // Field a:[[I
+        12: iload_0
+        13: aaload
+        14: iconst_5
+        15: iaload
+        16: getstatic     #20                 // Field a:[I
+        19: iconst_1
+        20: iaload
+        21: isub
+        22: iload_1
+        23: isub
+        24: ireturn
+        25: iload_1
+        26: ireturn
+      StackMap: number_of_entries = 1
+        frame_type = 255 offset = 25
+          locals = [ int, int ]
+          stack = []
+
+  static final void a(int, int, int);
+    descriptor: (III)V
+    flags: (0x0018) ACC_STATIC, ACC_FINAL
+    Code:
+      stack=5, locals=3, args_size=3
+         0: getstatic     #21                 // Field a:[[I
+         3: iload_0
+         4: aaload
+         5: bipush        12
+         7: iload_1
+         8: iastore
+         9: getstatic     #21                 // Field a:[[I
+        12: iload_0
+        13: aaload
+        14: bipush        13
+        16: iload_0
+        17: iload_2
+        18: invokestatic  #70                 // Method a:(II)I
+        21: iastore
+        22: iload_0
+        23: bipush        16
+        25: invokestatic  #62                 // Method a:(II)Z
+        28: ifeq          99
+        31: getstatic     #21                 // Field a:[[I
+        34: iload_0
+        35: aaload
+        36: bipush        12
+        38: iaload
+        39: ifge          54
+        42: getstatic     #21                 // Field a:[[I
+        45: iload_0
+        46: aaload
+        47: bipush        12
+        49: iconst_0
+        50: iastore
+        51: goto          99
+        54: getstatic     #21                 // Field a:[[I
+        57: iload_0
+        58: aaload
+        59: bipush        12
+        61: iaload
+        62: getstatic     #20                 // Field a:[I
+        65: iconst_0
+        66: iaload
+        67: iadd
+        68: getstatic     #21                 // Field a:[[I
+        71: iload_0
+        72: aaload
+        73: iconst_4
+        74: iaload
+        75: if_icmple     99
+        78: getstatic     #21                 // Field a:[[I
+        81: iload_0
+        82: aaload
+        83: bipush        12
+        85: getstatic     #21                 // Field a:[[I
+        88: iload_0
+        89: aaload
+        90: iconst_4
+        91: iaload
+        92: getstatic     #20                 // Field a:[I
+        95: iconst_0
+        96: iaload
+        97: isub
+        98: iastore
+        99: iload_0
+       100: bipush        32
+       102: invokestatic  #62                 // Method a:(II)Z
+       105: ifeq          174
+       108: getstatic     #21                 // Field a:[[I
+       111: iload_0
+       112: aaload
+       113: bipush        13
+       115: iaload
+       116: ifge          129
+       119: getstatic     #21                 // Field a:[[I
+       122: iload_0
+       123: aaload
+       124: bipush        13
+       126: iconst_0
+       127: iastore
+       128: return
+       129: getstatic     #21                 // Field a:[[I
+       132: iload_0
+       133: aaload
+       134: bipush        13
+       136: iaload
+       137: getstatic     #20                 // Field a:[I
+       140: iconst_1
+       141: iaload
+       142: iadd
+       143: getstatic     #21                 // Field a:[[I
+       146: iload_0
+       147: aaload
+       148: iconst_5
+       149: iaload
+       150: if_icmple     174
+       153: getstatic     #21                 // Field a:[[I
+       156: iload_0
+       157: aaload
+       158: bipush        13
+       160: getstatic     #21                 // Field a:[[I
+       163: iload_0
+       164: aaload
+       165: iconst_5
+       166: iaload
+       167: getstatic     #20                 // Field a:[I
+       170: iconst_1
+       171: iaload
+       172: isub
+       173: iastore
+       174: return
+      StackMap: number_of_entries = 4
+        frame_type = 255 offset = 54
+          locals = [ int, int, int ]
+          stack = []
+        frame_type = 255 offset = 99
+          locals = [ int, int, int ]
+          stack = []
+        frame_type = 255 offset = 129
+          locals = [ int, int, int ]
+          stack = []
+        frame_type = 255 offset = 174
+          locals = [ int, int, int ]
+          stack = []
+
+  static final int b(int);
+    descriptor: (I)I
+    flags: (0x0018) ACC_STATIC, ACC_FINAL
+    Code:
+      stack=3, locals=1, args_size=1
+         0: iload_0
+         1: bipush        8
+         3: invokestatic  #62                 // Method a:(II)Z
+         6: ifeq          32
+         9: getstatic     #21                 // Field a:[[I
+        12: iload_0
+        13: aaload
+        14: iconst_5
+        15: iaload
+        16: getstatic     #20                 // Field a:[I
+        19: iconst_1
+        20: iaload
+        21: isub
+        22: getstatic     #21                 // Field a:[[I
+        25: iload_0
+        26: aaload
+        27: bipush        13
+        29: iaload
+        30: isub
+        31: ireturn
+        32: getstatic     #21                 // Field a:[[I
+        35: iload_0
+        36: aaload
+        37: bipush        13
+        39: iaload
+        40: ireturn
+      StackMap: number_of_entries = 1
+        frame_type = 255 offset = 32
+          locals = [ int ]
+          stack = []
+
+  static final int a(int, int, int);
+    descriptor: (III)I
+    flags: (0x0018) ACC_STATIC, ACC_FINAL
+    Code:
+      stack=4, locals=4, args_size=3
+         0: iload_0
+         1: iload_2
+         2: invokestatic  #70                 // Method a:(II)I
+         5: istore_2
+         6: getstatic     #22                 // Field a:[[[B
+         9: iload_0
+        10: aaload
+        11: iconst_0
+        12: aaload
+        13: iload_2
+        14: getstatic     #21                 // Field a:[[I
+        17: iload_0
+        18: aaload
+        19: iconst_2
+        20: iaload
+        21: imul
+        22: iload_1
+        23: iadd
+        24: baload
+        25: sipush        255
+        28: iand
+        29: dup
+        30: istore_3
+        31: ireturn
+
+  static final int b(int, int, int);
+    descriptor: (III)I
+    flags: (0x0018) ACC_STATIC, ACC_FINAL
+    Code:
+      stack=4, locals=3, args_size=3
+         0: iload_0
+         1: iload_2
+         2: invokestatic  #70                 // Method a:(II)I
+         5: istore_2
+         6: getstatic     #22                 // Field a:[[[B
+         9: iload_0
+        10: aaload
+        11: iconst_1
+        12: aaload
+        13: ifnonnull     18
+        16: iconst_0
+        17: ireturn
+        18: getstatic     #22                 // Field a:[[[B
+        21: iload_0
+        22: aaload
+        23: iconst_1
+        24: aaload
+        25: iload_2
+        26: getstatic     #21                 // Field a:[[I
+        29: iload_0
+        30: aaload
+        31: iconst_2
+        32: iaload
+        33: imul
+        34: iload_1
+        35: iadd
+        36: baload
+        37: sipush        255
+        40: iand
+        41: ireturn
+      StackMap: number_of_entries = 1
+        frame_type = 255 offset = 18
+          locals = [ int, int, int ]
+          stack = []
+
+  static void a(int, h, int, int, int, int);
+    descriptor: (ILh;IIII)V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=8, locals=54, args_size=6
+         0: getstatic     #47                 // Field q:I
+         3: ifne          7
+         6: return
+         7: getstatic     #21                 // Field a:[[I
+        10: iload_0
+        11: aaload
+        12: astore        6
+        14: aload_1
+        15: iload_2
+        16: invokevirtual #88                 // Method h.e:(I)I
+        19: istore        7
+        21: aload_1
+        22: iload_2
+        23: invokevirtual #89                 // Method h.f:(I)I
+        26: istore        8
+        28: aload_1
+        29: iload_2
+        30: invokevirtual #80                 // Method h.c:(I)I
+        33: istore        9
+        35: aload_1
+        36: iload_2
+        37: invokevirtual #84                 // Method h.d:(I)I
+        40: istore        10
+        42: iload_0
+        43: iload         4
+        45: invokestatic  #70                 // Method a:(II)I
+        48: istore        4
+        50: aload         6
+        52: bipush        12
+        54: iaload
+        55: istore        11
+        57: aload         6
+        59: bipush        13
+        61: iaload
+        62: istore        12
+        64: iload         11
+        66: getstatic     #20                 // Field a:[I
+        69: iconst_2
+        70: iaload
+        71: irem
+        72: istore        13
+        74: iload         12
+        76: getstatic     #20                 // Field a:[I
+        79: iconst_5
+        80: iaload
+        81: irem
+        82: istore        14
+        84: iload         11
+        86: ifge          99
+        89: getstatic     #20                 // Field a:[I
+        92: iconst_2
+        93: iaload
+        94: iload         13
+        96: iadd
+        97: istore        13
+        99: iload         12
+       101: ifge          114
+       104: getstatic     #20                 // Field a:[I
+       107: iconst_5
+       108: iaload
+       109: iload         14
+       111: iadd
+       112: istore        14
+       114: iload         11
+       116: iload         13
+       118: isub
+       119: istore        11
+       121: iload         12
+       123: iload         14
+       125: isub
+       126: istore        12
+       128: iload_3
+       129: iload         11
+       131: isub
+       132: istore_3
+       133: iload         4
+       135: iload         12
+       137: isub
+       138: istore        4
+       140: iload_0
+       141: bipush        17
+       143: invokestatic  #62                 // Method a:(II)Z
+       146: ifeq          170
+       149: iload         11
+       151: ifge          170
+       154: aload         6
+       156: bipush        6
+       158: iaload
+       159: iload         11
+       161: aload         6
+       163: bipush        6
+       165: iaload
+       166: irem
+       167: iadd
+       168: istore        11
+       170: iload_0
+       171: bipush        34
+       173: invokestatic  #62                 // Method a:(II)Z
+       176: ifeq          200
+       179: iload         12
+       181: ifge          200
+       184: aload         6
+       186: bipush        7
+       188: iaload
+       189: iload         12
+       191: aload         6
+       193: bipush        7
+       195: iaload
+       196: irem
+       197: iadd
+       198: istore        12
+       200: iload         11
+       202: aload         6
+       204: bipush        6
+       206: iaload
+       207: irem
+       208: istore        15
+       210: iload         12
+       212: aload         6
+       214: bipush        7
+       216: iaload
+       217: irem
+       218: istore        16
+       220: aload         6
+       222: bipush        6
+       224: iaload
+       225: iload         15
+       227: isub
+       228: istore        17
+       230: aload         6
+       232: bipush        7
+       234: iaload
+       235: iload         16
+       237: isub
+       238: istore        18
+       240: getstatic     #24                 // Field a:[[Ljavax/microedition/lcdui/Graphics;
+       243: iload_0
+       244: aaload
+       245: iconst_0
+       246: aaload
+       247: dup
+       248: astore        19
+       250: invokestatic  #64                 // Method f.a:(Ljavax/microedition/lcdui/Graphics;)I
+       253: istore        20
+       255: aload         19
+       257: invokestatic  #73                 // Method f.b:(Ljavax/microedition/lcdui/Graphics;)I
+       260: istore        21
+       262: aload         19
+       264: invokestatic  #79                 // Method f.c:(Ljavax/microedition/lcdui/Graphics;)I
+       267: istore        22
+       269: aload         19
+       271: invokestatic  #83                 // Method f.d:(Ljavax/microedition/lcdui/Graphics;)I
+       274: istore        23
+       276: iconst_0
+       277: istore        24
+       279: getstatic     #47                 // Field q:I
+       282: istore        24
+       284: iinc          24, -1
+       287: iload         24
+       289: iflt          846
+       292: getstatic     #26                 // Field a:[[[I
+       295: iload_0
+       296: aaload
+       297: iload         24
+       299: aaload
+       300: dup
+       301: astore        25
+       303: iconst_0
+       304: iaload
+       305: iload         15
+       307: isub
+       308: istore        26
+       310: aload         25
+       312: iconst_0
+       313: iaload
+       314: iload         15
+       316: if_icmpge     329
+       319: iload         26
+       321: aload         6
+       323: bipush        6
+       325: iaload
+       326: iadd
+       327: istore        26
+       329: iload         26
+       331: aload         25
+       333: iconst_2
+       334: iaload
+       335: iadd
+       336: istore        27
+       338: iload_3
+       339: iload         7
+       341: iadd
+       342: iload         27
+       344: if_icmpge     284
+       347: iload_3
+       348: iload         7
+       350: iadd
+       351: iload         9
+       353: iadd
+       354: iload         26
+       356: if_icmpge     362
+       359: goto          284
+       362: aload         25
+       364: iconst_1
+       365: iaload
+       366: iload         16
+       368: isub
+       369: istore        28
+       371: aload         25
+       373: iconst_1
+       374: iaload
+       375: iload         16
+       377: if_icmpge     390
+       380: iload         28
+       382: aload         6
+       384: bipush        7
+       386: iaload
+       387: iadd
+       388: istore        28
+       390: iload         28
+       392: aload         25
+       394: iconst_3
+       395: iaload
+       396: iadd
+       397: istore        29
+       399: iload         4
+       401: iload         8
+       403: iadd
+       404: iload         29
+       406: if_icmpge     284
+       409: iload         4
+       411: iload         8
+       413: iadd
+       414: iload         10
+       416: iadd
+       417: iload         28
+       419: if_icmpge     425
+       422: goto          284
+       425: iload_3
+       426: iload         7
+       428: iadd
+       429: iload         17
+       431: if_icmpge     631
+       434: iload         4
+       436: iload         8
+       438: iadd
+       439: iload         18
+       441: if_icmpge     529
+       444: aload         19
+       446: iload         20
+       448: iload         21
+       450: iload         22
+       452: iload         23
+       454: invokestatic  #74                 // Method f.b:(Ljavax/microedition/lcdui/Graphics;IIII)V
+       457: aload         19
+       459: iload         15
+       461: iload         16
+       463: iload         17
+       465: iload         18
+       467: invokestatic  #67                 // Method f.a:(Ljavax/microedition/lcdui/Graphics;IIII)V
+       470: aload         19
+       472: aload         25
+       474: iconst_0
+       475: iaload
+       476: aload         25
+       478: iconst_1
+       479: iaload
+       480: aload         25
+       482: iconst_2
+       483: iaload
+       484: aload         25
+       486: iconst_3
+       487: iaload
+       488: invokestatic  #67                 // Method f.a:(Ljavax/microedition/lcdui/Graphics;IIII)V
+       491: aload_1
+       492: aload         19
+       494: iload_2
+       495: iload         15
+       497: iload_3
+       498: iadd
+       499: iload         16
+       501: iload         4
+       503: iadd
+       504: istore        34
+       506: istore        33
+       508: istore        32
+       510: astore        31
+       512: dup
+       513: astore        30
+       515: aload         31
+       517: iload         32
+       519: iload         33
+       521: iload         34
+       523: iconst_0
+       524: iconst_0
+       525: iconst_0
+       526: invokevirtual #69                 // Method h.a:(Ljavax/microedition/lcdui/Graphics;IIIIII)V
+       529: iload         4
+       531: iload         8
+       533: iadd
+       534: iload         10
+       536: iadd
+       537: iload         18
+       539: if_icmplt     631
+       542: iload         16
+       544: ifeq          631
+       547: aload         19
+       549: iload         20
+       551: iload         21
+       553: iload         22
+       555: iload         23
+       557: invokestatic  #74                 // Method f.b:(Ljavax/microedition/lcdui/Graphics;IIII)V
+       560: aload         19
+       562: iload         15
+       564: iconst_0
+       565: iload         17
+       567: iload         16
+       569: invokestatic  #67                 // Method f.a:(Ljavax/microedition/lcdui/Graphics;IIII)V
+       572: aload         19
+       574: aload         25
+       576: iconst_0
+       577: iaload
+       578: aload         25
+       580: iconst_1
+       581: iaload
+       582: aload         25
+       584: iconst_2
+       585: iaload
+       586: aload         25
+       588: iconst_3
+       589: iaload
+       590: invokestatic  #67                 // Method f.a:(Ljavax/microedition/lcdui/Graphics;IIII)V
+       593: aload_1
+       594: aload         19
+       596: iload_2
+       597: iload         15
+       599: iload_3
+       600: iadd
+       601: iload         4
+       603: iload         18
+       605: isub
+       606: istore        40
+       608: istore        39
+       610: istore        38
+       612: astore        37
+       614: dup
+       615: astore        36
+       617: aload         37
+       619: iload         38
+       621: iload         39
+       623: iload         40
+       625: iconst_0
+       626: iconst_0
+       627: iconst_0
+       628: invokevirtual #69                 // Method h.a:(Ljavax/microedition/lcdui/Graphics;IIIIII)V
+       631: iload_3
+       632: iload         7
+       634: iadd
+       635: iload         9
+       637: iadd
+       638: iload         17
+       640: if_icmplt     843
+       643: iload         15
+       645: ifeq          843
+       648: iload         4
+       650: iload         8
+       652: iadd
+       653: iload         18
+       655: if_icmpge     742
+       658: aload         19
+       660: iload         20
+       662: iload         21
+       664: iload         22
+       666: iload         23
+       668: invokestatic  #74                 // Method f.b:(Ljavax/microedition/lcdui/Graphics;IIII)V
+       671: aload         19
+       673: iconst_0
+       674: iload         16
+       676: iload         15
+       678: iload         18
+       680: invokestatic  #67                 // Method f.a:(Ljavax/microedition/lcdui/Graphics;IIII)V
+       683: aload         19
+       685: aload         25
+       687: iconst_0
+       688: iaload
+       689: aload         25
+       691: iconst_1
+       692: iaload
+       693: aload         25
+       695: iconst_2
+       696: iaload
+       697: aload         25
+       699: iconst_3
+       700: iaload
+       701: invokestatic  #67                 // Method f.a:(Ljavax/microedition/lcdui/Graphics;IIII)V
+       704: aload_1
+       705: aload         19
+       707: iload_2
+       708: iload_3
+       709: iload         17
+       711: isub
+       712: iload         16
+       714: iload         4
+       716: iadd
+       717: istore        46
+       719: istore        45
+       721: istore        44
+       723: astore        43
+       725: dup
+       726: astore        42
+       728: aload         43
+       730: iload         44
+       732: iload         45
+       734: iload         46
+       736: iconst_0
+       737: iconst_0
+       738: iconst_0
+       739: invokevirtual #69                 // Method h.a:(Ljavax/microedition/lcdui/Graphics;IIIIII)V
+       742: iload         4
+       744: iload         8
+       746: iadd
+       747: iload         10
+       749: iadd
+       750: iload         18
+       752: if_icmplt     843
+       755: iload         16
+       757: ifeq          843
+       760: aload         19
+       762: iload         20
+       764: iload         21
+       766: iload         22
+       768: iload         23
+       770: invokestatic  #74                 // Method f.b:(Ljavax/microedition/lcdui/Graphics;IIII)V
+       773: aload         19
+       775: iconst_0
+       776: iconst_0
+       777: iload         15
+       779: iload         16
+       781: invokestatic  #67                 // Method f.a:(Ljavax/microedition/lcdui/Graphics;IIII)V
+       784: aload         19
+       786: aload         25
+       788: iconst_0
+       789: iaload
+       790: aload         25
+       792: iconst_1
+       793: iaload
+       794: aload         25
+       796: iconst_2
+       797: iaload
+       798: aload         25
+       800: iconst_3
+       801: iaload
+       802: invokestatic  #67                 // Method f.a:(Ljavax/microedition/lcdui/Graphics;IIII)V
+       805: aload_1
+       806: aload         19
+       808: iload_2
+       809: iload_3
+       810: iload         17
+       812: isub
+       813: iload         4
+       815: iload         18
+       817: isub
+       818: istore        52
+       820: istore        51
+       822: istore        50
+       824: astore        49
+       826: dup
+       827: astore        48
+       829: aload         49
+       831: iload         50
+       833: iload         51
+       835: iload         52
+       837: iconst_0
+       838: iconst_0
+       839: iconst_0
+       840: invokevirtual #69                 // Method h.a:(Ljavax/microedition/lcdui/Graphics;IIIIII)V
+       843: goto          284
+       846: aload         19
+       848: iload         20
+       850: iload         21
+       852: iload         22
+       854: iload         23
+       856: invokestatic  #74                 // Method f.b:(Ljavax/microedition/lcdui/Graphics;IIII)V
+       859: return
+      StackMap: number_of_entries = 15
+        frame_type = 255 offset = 7
+          locals = [ int, class h, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 99
+          locals = [ int, class h, int, int, int, int, class "[I", int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 114
+          locals = [ int, class h, int, int, int, int, class "[I", int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 170
+          locals = [ int, class h, int, int, int, int, class "[I", int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 200
+          locals = [ int, class h, int, int, int, int, class "[I", int, int, int, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 284
+          locals = [ int, class h, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, class javax/microedition/lcdui/Graphics, int, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 329
+          locals = [ int, class h, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int ]
+          stack = []
+        frame_type = 255 offset = 362
+          locals = [ int, class h, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int ]
+          stack = []
+        frame_type = 255 offset = 390
+          locals = [ int, class h, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int ]
+          stack = []
+        frame_type = 255 offset = 425
+          locals = [ int, class h, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 529
+          locals = [ int, class h, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 631
+          locals = [ int, class h, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 742
+          locals = [ int, class h, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 843
+          locals = [ int, class h, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, class javax/microedition/lcdui/Graphics, int, int, int, int, int, class "[I", int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 846
+          locals = [ int, class h, int, int, int, int, class "[I", int, int, int, int, int, int, int, int, int, int, int, int, class javax/microedition/lcdui/Graphics, int, int, int, int, int ]
+          stack = []
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: bipush        66
+         2: putstatic     #41                 // Field k:I
+         5: iconst_m1
+         6: putstatic     #39                 // Field h:I
+         9: iconst_1
+        10: putstatic     #42                 // Field l:I
+        13: iconst_0
+        14: putstatic     #30                 // Field b:Z
+        17: iconst_0
+        18: putstatic     #32                 // Field c:Z
+        21: iconst_4
+        22: putstatic     #43                 // Field m:I
+        25: iconst_m1
+        26: putstatic     #44                 // Field n:I
+        29: iconst_m1
+        30: putstatic     #45                 // Field o:I
+        33: iconst_0
+        34: putstatic     #46                 // Field p:I
+        37: iconst_3
+        38: putstatic     #48                 // Field r:I
+        41: return
+}

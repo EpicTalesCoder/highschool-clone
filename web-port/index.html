@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>High School Hook Ups — J2ME 1:1 Web Port</title>
+  <link rel="icon" href="./assets/icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="stage" aria-label="High School Hook Ups Stage">
+      <div class="screen-frame">
+        <canvas id="game" width="176" height="208"></canvas>
+      </div>
+
+      <div class="floating-toolbar" role="toolbar" aria-label="Game controls">
+        <button id="btn-sound" type="button">Sound: On</button>
+        <button id="btn-lang" type="button">VI</button>
+        <button id="btn-mp-lobby" type="button">Online 2-4P</button>
+        <button id="btn-keypad-toggle" type="button">Keypad</button>
+      </div>
+
+      <div id="dpad-overlay" class="keypad-drawer" hidden>
+        <div class="softkey-row">
+          <button type="button" data-key-action="lsk">LSK (Q)</button>
+          <button type="button" data-key-action="up">▲</button>
+          <button type="button" data-key-action="rsk">RSK (E)</button>
+        </div>
+        <div class="dpad-mid-row">
+          <button type="button" data-key-action="left">◀</button>
+          <button type="button" class="fire-btn" data-key-action="fire">OK (5)</button>
+          <button type="button" data-key-action="right">▶</button>
+        </div>
+        <div class="softkey-row">
+          <button type="button" data-key-action="star">* Mute</button>
+          <button type="button" data-key-action="down">▼</button>
+          <button type="button" data-key-action="num7">7 Swap</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="mp-lobby" class="mp-modal" hidden aria-label="Multiplayer Lobby">
+      <div class="mp-card">
+        <header class="mp-header">
+          <h2>High School Online (2-4P)</h2>
+          <button id="btn-mp-close" type="button">Close</button>
+        </header>
+
+        <div id="mp-room-badge" class="mp-badge">Not in a room</div>
+        <div id="mp-status" class="mp-status"></div>
+
+        <div class="mp-row">
+          <label for="mp-player-name">Name</label>
+          <input id="mp-player-name" type="text" maxlength="14" value="Lena" />
+          <label for="mp-avatar-select">Avatar</label>
+          <select id="mp-avatar-select"></select>
+        </div>
+
+        <div id="mp-entry-controls" class="mp-entry">
+          <button id="btn-mp-host" type="button" class="primary">Create Room</button>
+          <div class="mp-join-group">
+            <input id="mp-join-code" type="text" maxlength="8" placeholder="HS1234" />
+            <button id="btn-mp-join" type="button">Join Room</button>
+          </div>
+        </div>
+
+        <div id="mp-host-controls" class="mp-actions" hidden>
+          <label for="mp-mode-select">Mode</label>
+          <select id="mp-mode-select">
+            <option value="flirt">Flirt Showdown (5 Rounds)</option>
+            <option value="roam">Campus Free Roam</option>
+          </select>
+          <button id="btn-mp-copy" type="button">Copy Link</button>
+          <button id="btn-mp-start" type="button" class="primary">Start Match</button>
+          <button id="btn-mp-leave" type="button" class="danger">Leave</button>
+        </div>
+
+        <div id="mp-guest-controls" class="mp-actions" hidden>
+          <button id="btn-mp-ready" type="button" class="primary">Ready</button>
+        </div>
+
+        <ul id="mp-seats" class="mp-seats"></ul>
+
+        <div class="mp-chat">
+          <div id="mp-chat-feed" class="mp-chat-feed"></div>
+          <div class="mp-chat-row">
+            <input id="mp-chat-input" type="text" maxlength="80" placeholder="Chat..." />
+            <button id="btn-mp-chat-send" type="button">Send</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

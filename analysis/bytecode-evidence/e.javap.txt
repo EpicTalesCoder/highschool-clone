@@ -1,0 +1,633 @@
+Classfile /Users/kd-qa-0294/Desktop/Project/clone-every-game/games/highschool/analysis/recovered/e.class
+  Last modified Dec 4, 2026; size 1943 bytes
+  SHA-256 checksum 8104764d7c859c7d40f55b491600cac69db449940d6ebf700017b35019210f04
+final class e
+  minor version: 3
+  major version: 45
+  flags: (0x0030) ACC_FINAL, ACC_SUPER
+  this_class: #2                          // e
+  super_class: #6                         // java/lang/Object
+  interfaces: 0, fields: 8, methods: 14, attributes: 0
+Constant pool:
+   #1 = Class              #72            // "[Li;"
+   #2 = Class              #79            // e
+   #3 = Class              #80            // f
+   #4 = Class              #81            // i
+   #5 = Class              #82            // j
+   #6 = Class              #83            // java/lang/Object
+   #7 = Fieldref           #2.#33         // e.a:Z
+   #8 = Fieldref           #2.#34         // e.a:Lj;
+   #9 = Fieldref           #2.#36         // e.a:[Li;
+  #10 = Fieldref           #2.#37         // e.a:I
+  #11 = Fieldref           #2.#38         // e.a:[I
+  #12 = Fieldref           #2.#39         // e.a:[[Li;
+  #13 = Fieldref           #2.#40         // e.a:[Z
+  #14 = Fieldref           #2.#44         // e.b:Z
+  #15 = Methodref          #2.#32         // e."<init>":(Lj;)V
+  #16 = Methodref          #6.#31         // java/lang/Object."<init>":()V
+  #17 = Methodref          #4.#35         // i.a:(Lj;)[Li;
+  #18 = Methodref          #4.#41         // i.a:([Li;)Z
+  #19 = Methodref          #2.#42         // e.a:(I)Le;
+  #20 = Methodref          #5.#42         // j.a:(I)Le;
+  #21 = Methodref          #2.#43         // e.b:(I)V
+  #22 = Methodref          #2.#45         // e.b:()V
+  #23 = Methodref          #2.#46         // e.b:(Z)V
+  #24 = Methodref          #4.#47         // i.b:([Li;)Z
+  #25 = Methodref          #2.#48         // e.c:()V
+  #26 = Methodref          #3.#49         // f.d:()I
+  #27 = Methodref          #2.#50         // e.d:()V
+  #28 = Methodref          #3.#51         // f.e:()I
+  #29 = Methodref          #2.#52         // e.e:()V
+  #30 = Methodref          #2.#53         // e.f:()V
+  #31 = NameAndType        #66:#58        // "<init>":()V
+  #32 = NameAndType        #66:#61        // "<init>":(Lj;)V
+  #33 = NameAndType        #75:#70        // a:Z
+  #34 = NameAndType        #75:#69        // a:Lj;
+  #35 = NameAndType        #75:#63        // a:(Lj;)[Li;
+  #36 = NameAndType        #75:#72        // a:[Li;
+  #37 = NameAndType        #75:#68        // a:I
+  #38 = NameAndType        #75:#71        // a:[I
+  #39 = NameAndType        #75:#74        // a:[[Li;
+  #40 = NameAndType        #75:#73        // a:[Z
+  #41 = NameAndType        #75:#65        // a:([Li;)Z
+  #42 = NameAndType        #75:#59        // a:(I)Le;
+  #43 = NameAndType        #76:#60        // b:(I)V
+  #44 = NameAndType        #76:#70        // b:Z
+  #45 = NameAndType        #76:#58        // b:()V
+  #46 = NameAndType        #76:#64        // b:(Z)V
+  #47 = NameAndType        #76:#65        // b:([Li;)Z
+  #48 = NameAndType        #77:#58        // c:()V
+  #49 = NameAndType        #78:#56        // d:()I
+  #50 = NameAndType        #78:#58        // d:()V
+  #51 = NameAndType        #79:#56        // e:()I
+  #52 = NameAndType        #79:#58        // e:()V
+  #53 = NameAndType        #80:#58        // f:()V
+  #54 = Class              #85            // "[Le;"
+  #55 = Class              #73            // "[Z"
+  #56 = Utf8               ()I
+  #57 = Utf8               ()Le;
+  #58 = Utf8               ()V
+  #59 = Utf8               (I)Le;
+  #60 = Utf8               (I)V
+  #61 = Utf8               (Lj;)V
+  #62 = Utf8               (Lj;)[Le;
+  #63 = Utf8               (Lj;)[Li;
+  #64 = Utf8               (Z)V
+  #65 = Utf8               ([Li;)Z
+  #66 = Utf8               <init>
+  #67 = Utf8               Code
+  #68 = Utf8               I
+  #69 = Utf8               Lj;
+  #70 = Utf8               Z
+  #71 = Utf8               [I
+  #72 = Utf8               [Li;
+  #73 = Utf8               [Z
+  #74 = Utf8               [[Li;
+  #75 = Utf8               a
+  #76 = Utf8               b
+  #77 = Utf8               c
+  #78 = Utf8               d
+  #79 = Utf8               e
+  #80 = Utf8               f
+  #81 = Utf8               i
+  #82 = Utf8               j
+  #83 = Utf8               java/lang/Object
+  #84 = Utf8               StackMap
+  #85 = Utf8               [Le;
+{
+  boolean a;
+    descriptor: Z
+    flags: (0x0000)
+
+  boolean b;
+    descriptor: Z
+    flags: (0x0000)
+
+  i[] a;
+    descriptor: [Li;
+    flags: (0x0000)
+
+  private int[] a;
+    descriptor: [I
+    flags: (0x0002) ACC_PRIVATE
+
+  private i[][] a;
+    descriptor: [[Li;
+    flags: (0x0002) ACC_PRIVATE
+
+  private boolean[] a;
+    descriptor: [Z
+    flags: (0x0002) ACC_PRIVATE
+
+  int a;
+    descriptor: I
+    flags: (0x0000)
+
+  private j a;
+    descriptor: Lj;
+    flags: (0x0002) ACC_PRIVATE
+
+  static e[] a(j);
+    descriptor: (Lj;)[Le;
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=5, locals=5, args_size=1
+         0: invokestatic  #28                 // Method f.e:()I
+         3: i2s
+         4: dup
+         5: istore_1
+         6: ifgt          11
+         9: aconst_null
+        10: areturn
+        11: iload_1
+        12: anewarray     #2                  // class e
+        15: astore_2
+        16: iconst_0
+        17: istore_3
+        18: iload_3
+        19: iload_1
+        20: if_icmpge     40
+        23: aload_2
+        24: iload_3
+        25: new           #2                  // class e
+        28: dup
+        29: aload_0
+        30: invokespecial #15                 // Method "<init>":(Lj;)V
+        33: aastore
+        34: iinc          3, 1
+        37: goto          18
+        40: iconst_0
+        41: istore_3
+        42: iload_3
+        43: iload_1
+        44: if_icmpge     67
+        47: invokestatic  #28                 // Method f.e:()I
+        50: i2s
+        51: istore        4
+        53: aload_2
+        54: iload_3
+        55: aaload
+        56: iload         4
+        58: invokespecial #21                 // Method b:(I)V
+        61: iinc          3, 1
+        64: goto          42
+        67: aload_2
+        68: areturn
+      StackMap: number_of_entries = 5
+        frame_type = 255 offset = 11
+          locals = [ class j, int ]
+          stack = []
+        frame_type = 255 offset = 18
+          locals = [ class j, int, class "[Le;", int ]
+          stack = []
+        frame_type = 255 offset = 40
+          locals = [ class j, int, class "[Le;", int ]
+          stack = []
+        frame_type = 255 offset = 42
+          locals = [ class j, int, class "[Le;", int ]
+          stack = []
+        frame_type = 255 offset = 67
+          locals = [ class j, int, class "[Le;", int ]
+          stack = []
+
+  private e(j);
+    descriptor: (Lj;)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: invokespecial #16                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: iconst_0
+         6: putfield      #7                  // Field a:Z
+         9: aload_0
+        10: iconst_0
+        11: putfield      #14                 // Field b:Z
+        14: aload_0
+        15: aload_1
+        16: putfield      #8                  // Field a:Lj;
+        19: return
+
+  private void d();
+    descriptor: ()V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: invokestatic  #26                 // Method f.d:()I
+         4: ifeq          11
+         7: iconst_1
+         8: goto          12
+        11: iconst_0
+        12: putfield      #7                  // Field a:Z
+        15: aload_0
+        16: invokestatic  #26                 // Method f.d:()I
+        19: ifeq          26
+        22: iconst_1
+        23: goto          27
+        26: iconst_0
+        27: putfield      #14                 // Field b:Z
+        30: return
+      StackMap: number_of_entries = 4
+        frame_type = 255 offset = 11
+          locals = [ class e ]
+          stack = [ class e ]
+        frame_type = 255 offset = 12
+          locals = [ class e ]
+          stack = [ class e, int ]
+        frame_type = 255 offset = 26
+          locals = [ class e ]
+          stack = [ class e ]
+        frame_type = 255 offset = 27
+          locals = [ class e ]
+          stack = [ class e, int ]
+
+  private void b(int);
+    descriptor: (I)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: invokespecial #27                 // Method d:()V
+         4: aload_0
+         5: aload_0
+         6: getfield      #8                  // Field a:Lj;
+         9: invokestatic  #17                 // Method i.a:(Lj;)[Li;
+        12: putfield      #9                  // Field a:[Li;
+        15: aload_0
+        16: invokespecial #29                 // Method e:()V
+        19: return
+
+  private void e();
+    descriptor: ()V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=3, locals=3, args_size=1
+         0: invokestatic  #26                 // Method f.d:()I
+         3: dup
+         4: istore_1
+         5: ifgt          9
+         8: return
+         9: aload_0
+        10: iconst_0
+        11: putfield      #10                 // Field a:I
+        14: aload_0
+        15: iload_1
+        16: newarray       int
+        18: putfield      #11                 // Field a:[I
+        21: aload_0
+        22: iload_1
+        23: anewarray     #1                  // class "[Li;"
+        26: putfield      #12                 // Field a:[[Li;
+        29: aload_0
+        30: iload_1
+        31: newarray       boolean
+        33: putfield      #13                 // Field a:[Z
+        36: iconst_0
+        37: istore_2
+        38: iload_2
+        39: iload_1
+        40: if_icmpge     72
+        43: aload_0
+        44: getfield      #11                 // Field a:[I
+        47: iload_2
+        48: invokestatic  #28                 // Method f.e:()I
+        51: i2s
+        52: iastore
+        53: aload_0
+        54: getfield      #12                 // Field a:[[Li;
+        57: iload_2
+        58: aload_0
+        59: getfield      #8                  // Field a:Lj;
+        62: invokestatic  #17                 // Method i.a:(Lj;)[Li;
+        65: aastore
+        66: iinc          2, 1
+        69: goto          38
+        72: return
+      StackMap: number_of_entries = 3
+        frame_type = 255 offset = 9
+          locals = [ class e, int ]
+          stack = []
+        frame_type = 255 offset = 38
+          locals = [ class e, int, int ]
+          stack = []
+        frame_type = 255 offset = 72
+          locals = [ class e, int, int ]
+          stack = []
+
+  final void a();
+    descriptor: ()V
+    flags: (0x0010) ACC_FINAL
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #30                 // Method f:()V
+         4: aload_0
+         5: invokevirtual #22                 // Method b:()V
+         8: return
+
+  final void a(boolean);
+    descriptor: (Z)V
+    flags: (0x0010) ACC_FINAL
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: iload_1
+         2: invokevirtual #23                 // Method b:(Z)V
+         5: iload_1
+         6: ifeq          14
+         9: aload_0
+        10: invokevirtual #22                 // Method b:()V
+        13: return
+        14: aload_0
+        15: invokevirtual #25                 // Method c:()V
+        18: return
+      StackMap: number_of_entries = 1
+        frame_type = 255 offset = 14
+          locals = [ class e, int ]
+          stack = []
+
+  final void b();
+    descriptor: ()V
+    flags: (0x0010) ACC_FINAL
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #9                  // Field a:[Li;
+         4: invokestatic  #24                 // Method i.b:([Li;)Z
+         7: pop
+         8: return
+
+  final void c();
+    descriptor: ()V
+    flags: (0x0010) ACC_FINAL
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #9                  // Field a:[Li;
+         4: invokestatic  #18                 // Method i.a:([Li;)Z
+         7: pop
+         8: return
+
+  final void a(int);
+    descriptor: (I)V
+    flags: (0x0010) ACC_FINAL
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: iload_1
+         2: invokevirtual #19                 // Method a:(I)Le;
+         5: invokevirtual #25                 // Method c:()V
+         8: return
+
+  final e a();
+    descriptor: ()Le;
+    flags: (0x0010) ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: iconst_0
+         2: invokevirtual #19                 // Method a:(I)Le;
+         5: areturn
+
+  final e a(int);
+    descriptor: (I)Le;
+    flags: (0x0010) ACC_FINAL
+    Code:
+      stack=3, locals=5, args_size=2
+         0: aload_0
+         1: getfield      #13                 // Field a:[Z
+         4: ifnonnull     9
+         7: aconst_null
+         8: areturn
+         9: iconst_0
+        10: istore_2
+        11: iconst_0
+        12: istore_3
+        13: iconst_0
+        14: istore        4
+        16: aload_0
+        17: getfield      #13                 // Field a:[Z
+        20: iload         4
+        22: baload
+        23: ifne          29
+        26: iinc          2, 1
+        29: iload         4
+        31: istore_3
+        32: iinc          4, 1
+        35: iload         4
+        37: aload_0
+        38: getfield      #13                 // Field a:[Z
+        41: arraylength
+        42: if_icmpge     52
+        45: iload_3
+        46: iload_2
+        47: isub
+        48: iload_1
+        49: if_icmplt     16
+        52: aload_0
+        53: getfield      #11                 // Field a:[I
+        56: iload_3
+        57: iaload
+        58: iflt          84
+        61: aload_0
+        62: getfield      #13                 // Field a:[Z
+        65: iload_3
+        66: baload
+        67: ifeq          84
+        70: aload_0
+        71: getfield      #8                  // Field a:Lj;
+        74: aload_0
+        75: getfield      #11                 // Field a:[I
+        78: iload_3
+        79: iaload
+        80: invokevirtual #20                 // Method j.a:(I)Le;
+        83: areturn
+        84: aconst_null
+        85: areturn
+      StackMap: number_of_entries = 5
+        frame_type = 255 offset = 9
+          locals = [ class e, int ]
+          stack = []
+        frame_type = 255 offset = 16
+          locals = [ class e, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 29
+          locals = [ class e, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 52
+          locals = [ class e, int, int, int, int ]
+          stack = []
+        frame_type = 255 offset = 84
+          locals = [ class e, int, int, int, int ]
+          stack = []
+
+  private void f();
+    descriptor: ()V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=4, locals=2, args_size=1
+         0: aload_0
+         1: iconst_0
+         2: putfield      #10                 // Field a:I
+         5: aload_0
+         6: getfield      #13                 // Field a:[Z
+         9: ifnonnull     13
+        12: return
+        13: iconst_0
+        14: istore_1
+        15: iload_1
+        16: aload_0
+        17: getfield      #13                 // Field a:[Z
+        20: arraylength
+        21: if_icmpge     77
+        24: aload_0
+        25: getfield      #13                 // Field a:[Z
+        28: iload_1
+        29: aload_0
+        30: getfield      #12                 // Field a:[[Li;
+        33: iload_1
+        34: aaload
+        35: ifnull        50
+        38: aload_0
+        39: getfield      #12                 // Field a:[[Li;
+        42: iload_1
+        43: aaload
+        44: invokestatic  #24                 // Method i.b:([Li;)Z
+        47: goto          51
+        50: iconst_1
+        51: bastore
+        52: aload_0
+        53: getfield      #13                 // Field a:[Z
+        56: iload_1
+        57: baload
+        58: ifeq          71
+        61: aload_0
+        62: dup
+        63: getfield      #10                 // Field a:I
+        66: iconst_1
+        67: iadd
+        68: putfield      #10                 // Field a:I
+        71: iinc          1, 1
+        74: goto          15
+        77: return
+      StackMap: number_of_entries = 6
+        frame_type = 255 offset = 13
+          locals = [ class e ]
+          stack = []
+        frame_type = 255 offset = 15
+          locals = [ class e, int ]
+          stack = []
+        frame_type = 255 offset = 50
+          locals = [ class e, int ]
+          stack = [ class "[Z", int ]
+        frame_type = 255 offset = 51
+          locals = [ class e, int ]
+          stack = [ class "[Z", int, int ]
+        frame_type = 255 offset = 71
+          locals = [ class e, int ]
+          stack = []
+        frame_type = 255 offset = 77
+          locals = [ class e, int ]
+          stack = []
+
+  final void b(boolean);
+    descriptor: (Z)V
+    flags: (0x0010) ACC_FINAL
+    Code:
+      stack=4, locals=3, args_size=2
+         0: aload_0
+         1: iconst_0
+         2: putfield      #10                 // Field a:I
+         5: aload_0
+         6: getfield      #13                 // Field a:[Z
+         9: ifnonnull     13
+        12: return
+        13: iconst_0
+        14: istore_2
+        15: iload_2
+        16: aload_0
+        17: getfield      #13                 // Field a:[Z
+        20: arraylength
+        21: if_icmpge     112
+        24: iload_1
+        25: ifeq          59
+        28: aload_0
+        29: getfield      #13                 // Field a:[Z
+        32: iload_2
+        33: aload_0
+        34: getfield      #12                 // Field a:[[Li;
+        37: iload_2
+        38: aaload
+        39: ifnull        54
+        42: aload_0
+        43: getfield      #12                 // Field a:[[Li;
+        46: iload_2
+        47: aaload
+        48: invokestatic  #24                 // Method i.b:([Li;)Z
+        51: goto          55
+        54: iconst_1
+        55: bastore
+        56: goto          87
+        59: aload_0
+        60: getfield      #13                 // Field a:[Z
+        63: iload_2
+        64: aload_0
+        65: getfield      #12                 // Field a:[[Li;
+        68: iload_2
+        69: aaload
+        70: ifnull        85
+        73: aload_0
+        74: getfield      #12                 // Field a:[[Li;
+        77: iload_2
+        78: aaload
+        79: invokestatic  #18                 // Method i.a:([Li;)Z
+        82: goto          86
+        85: iconst_1
+        86: bastore
+        87: aload_0
+        88: getfield      #13                 // Field a:[Z
+        91: iload_2
+        92: baload
+        93: ifeq          106
+        96: aload_0
+        97: dup
+        98: getfield      #10                 // Field a:I
+       101: iconst_1
+       102: iadd
+       103: putfield      #10                 // Field a:I
+       106: iinc          2, 1
+       109: goto          15
+       112: return
+      StackMap: number_of_entries = 10
+        frame_type = 255 offset = 13
+          locals = [ class e, int ]
+          stack = []
+        frame_type = 255 offset = 15
+          locals = [ class e, int, int ]
+          stack = []
+        frame_type = 255 offset = 54
+          locals = [ class e, int, int ]
+          stack = [ class "[Z", int ]
+        frame_type = 255 offset = 55
+          locals = [ class e, int, int ]
+          stack = [ class "[Z", int, int ]
+        frame_type = 255 offset = 59
+          locals = [ class e, int, int ]
+          stack = []
+        frame_type = 255 offset = 85
+          locals = [ class e, int, int ]
+          stack = [ class "[Z", int ]
+        frame_type = 255 offset = 86
+          locals = [ class e, int, int ]
+          stack = [ class "[Z", int, int ]
+        frame_type = 255 offset = 87
+          locals = [ class e, int, int ]
+          stack = []
+        frame_type = 255 offset = 106
+          locals = [ class e, int, int ]
+          stack = []
+        frame_type = 255 offset = 112
+          locals = [ class e, int, int ]
+          stack = []
+}
