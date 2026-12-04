@@ -1,6 +1,7 @@
-// Port of f.java, d.java, g.java Canvas 2D renderer (176x208 native J2ME viewport)
+// Port of f.java, d.java, g.java Canvas 2D renderer (J2ME native HUD & gameplay views)
 import {
   VIEW_W, VIEW_H, HUD_H, GAME_VIEW_H,
+  GAMEPLAY_VIEW_W, GAMEPLAY_VIEW_H, GAMEPLAY_WORLD_H,
   LEFT, RIGHT, TOP, BOTTOM, HCENTER, VCENTER,
   drawRectMIDP, drawLineMIDP, lerpCoordRound,
 } from './midp-graphics.js';
@@ -53,22 +54,25 @@ export class OriginalRenderer {
   }
 
   _drawSoftkeys(ctx, leftLabel, rightLabel) {
+    const vw = ctx.canvas.width || VIEW_W;
+    const vh = ctx.canvas.height || VIEW_H;
     ctx.fillStyle = '#14091b';
-    ctx.fillRect(0, VIEW_H - 13, VIEW_W, 13);
-    drawLineMIDP(ctx, 0, VIEW_H - 13, VIEW_W - 1, VIEW_H - 13, '#6d3169');
+    ctx.fillRect(0, vh - 13, vw, 13);
+    drawLineMIDP(ctx, 0, vh - 13, vw - 1, vh - 13, '#6d3169');
     const f = this._fSmall();
     if (leftLabel) {
-      f.drawString(ctx, leftLabel, 3, VIEW_H - 11, LEFT | TOP, 4);
+      f.drawString(ctx, leftLabel, 3, vh - 11, LEFT | TOP, 4);
     }
     if (rightLabel) {
-      f.drawString(ctx, rightLabel, VIEW_W - 3, VIEW_H - 11, RIGHT | TOP, 4);
+      f.drawString(ctx, rightLabel, vw - 3, vh - 11, RIGHT | TOP, 4);
     }
   }
 
   _drawHudBar(ctx, title, subText = '') {
+    const vw = ctx.canvas.width || VIEW_W;
     ctx.fillStyle = PAL.barBg;
-    ctx.fillRect(0, 0, VIEW_W, HUD_H);
-    drawLineMIDP(ctx, 0, HUD_H - 1, VIEW_W - 1, HUD_H - 1, PAL.barBorder);
+    ctx.fillRect(0, 0, vw, HUD_H);
+    drawLineMIDP(ctx, 0, HUD_H - 1, vw - 1, HUD_H - 1, PAL.barBorder);
 
     const f = this._fSmall();
     const fl = this._fLarge();
@@ -81,9 +85,9 @@ export class OriginalRenderer {
 
     // Right: Popularity stars + Level badge (f.java:7531-7542)
     const lvText = `Lv.${this.world.level + 1}`;
-    fl.drawString(ctx, lvText, VIEW_W - 4, 3, RIGHT | TOP, 1);
+    fl.drawString(ctx, lvText, vw - 4, 3, RIGHT | TOP, 1);
     const popW = 46;
-    const popX = VIEW_W - 4 - popW;
+    const popX = vw - 4 - popW;
     ctx.fillStyle = '#1b2845';
     ctx.fillRect(popX, 17, popW, 7);
     const fillW = Math.round((Math.min(this.world.popularity, this.world.maxPopularity) / Math.max(1, this.world.maxPopularity)) * (popW - 2));
@@ -93,9 +97,17 @@ export class OriginalRenderer {
   }
 
   render(appState, alpha = 1) {
+    const isGameplay = appState.screen === 'gameplay';
+    const targetW = isGameplay ? GAMEPLAY_VIEW_W : VIEW_W;
+    const targetH = isGameplay ? GAMEPLAY_VIEW_H : VIEW_H;
+    if (this.canvas.width !== targetW || this.canvas.height !== targetH) {
+      this.canvas.width = targetW;
+      this.canvas.height = targetH;
+    }
+
     const ctx = this.ctx;
     ctx.imageSmoothingEnabled = false;
-    this.blinkPhase = Math.floor(Date.now() / 320) % 2;
+    this.blinkPhase = Math.floor(Date.now() / 650) % 2;
 
     switch (appState.screen) {
       case 'splash':
@@ -242,7 +254,7 @@ export class OriginalRenderer {
       this._drawPanel(ctx, cx, 32, 72, 108, sel ? '#3d1955' : '#210e2d', sel ? '#ffe082' : '#6c3474');
       const cardSpr = this.world.getCharacterSprite(g === 0 ? 3 : 2, 0);
       if (cardSpr) {
-        const animId = sel ? 6 : 2;
+        const animId = sel ? 5 : 1;
         const afIdx = sel ? Math.floor(Date.now() / 180) % Math.max(1, cardSpr.getAFrameCount(animId)) : 0;
         cardSpr.drawAnimFrame(ctx, animId, afIdx, cx + 36, 114, 0);
       }
@@ -299,25 +311,28 @@ export class OriginalRenderer {
   }
 
   _renderGameplay(ctx, appState, alpha) {
+    const vw = GAMEPLAY_VIEW_W;
+    const vh = GAMEPLAY_VIEW_H;
+    const worldH = GAMEPLAY_WORLD_H;
     const room = this.world.rooms.get(this.world.roomId);
     const ts = room ? this.world.tilesets.get(room.tilesetIdx) : null;
     const cam = this.world.getInterpolatedCamera(alpha);
     const pPos = this.world.getInterpolatedPlayer(alpha);
 
     ctx.fillStyle = '#0d0e15';
-    ctx.fillRect(0, HUD_H, VIEW_W, GAME_VIEW_H);
+    ctx.fillRect(0, HUD_H, vw, worldH);
 
-    // Clip campus viewport cleanly below 30px HUD bar (f.java:4044 b(0, 30, 176, 178))
+    // Clip campus viewport cleanly below 30px HUD bar (f.java:4044)
     ctx.save();
     ctx.beginPath();
-    ctx.rect(0, HUD_H, VIEW_W, GAME_VIEW_H);
+    ctx.rect(0, HUD_H, vw, worldH);
     ctx.clip();
 
     if (room && ts) {
       const startTx = Math.max(0, Math.floor(cam.x / 12));
-      const endTx = Math.min(room.w - 1, Math.floor((cam.x + VIEW_W) / 12) + 1);
+      const endTx = Math.min(room.w - 1, Math.floor((cam.x + vw) / 12) + 1);
       const startTy = Math.max(0, Math.floor(cam.y / 12));
-      const endTy = Math.min(room.h - 1, Math.floor((cam.y + GAME_VIEW_H) / 12) + 1);
+      const endTy = Math.min(room.h - 1, Math.floor((cam.y + worldH) / 12) + 1);
 
       // 1. Base tile layer
       for (let ty = startTy; ty <= endTy; ty++) {
@@ -334,29 +349,20 @@ export class OriginalRenderer {
         }
       }
 
-      // 2. Portals floor cue (subtle glowing chevron on doorways)
-      for (const pt of this.world.activePortals) {
-        const sx = pt.x - cam.x;
-        const sy = HUD_H + pt.y - cam.y;
-        if (sx + pt.w < 0 || sx > VIEW_W || sy + pt.h < HUD_H || sy > VIEW_H) continue;
-        drawRectMIDP(ctx, sx, sy, pt.w - 1, pt.h - 1, this.blinkPhase === 0 ? '#2de2e6' : '#ff8ec7');
-      }
-
-      // 3. Collectibles
-      const orbSpr = this.world.uiSprites.get(32);
+      // 2. Collectibles (steady crisp heart/star emblem; avoids /6[32] empty-frame flashing)
       for (const col of this.world.collectibles) {
         if (col.collected) continue;
-        const sx = col.x - cam.x;
-        const sy = HUD_H + col.y - cam.y;
-        if (orbSpr && orbSpr.frames.length > 0) {
-          orbSpr.drawFrame(ctx, Math.floor(Date.now() / 220) % orbSpr.frames.length, sx, sy, 0, 0);
-        } else {
-          ctx.fillStyle = '#ff6ec7';
-          ctx.fillRect(sx - 3, sy - 3, 6, 6);
-        }
+        const sx = Math.round(col.x - cam.x);
+        const sy = Math.round(HUD_H + col.y - cam.y);
+        if (sx < -8 || sx > vw + 8 || sy < HUD_H - 8 || sy > vh) continue;
+        ctx.fillStyle = '#ff6ec7';
+        ctx.fillRect(sx - 3, sy - 2, 6, 4);
+        ctx.fillRect(sx - 2, sy - 3, 4, 6);
+        ctx.fillStyle = '#ffe082';
+        ctx.fillRect(sx - 1, sy - 1, 2, 2);
       }
 
-      // 4. Y-sorted drawables: props + NPCs + local player + remote multiplayer players
+      // 3. Y-sorted drawables: props + NPCs + local player + remote multiplayer players
       const drawables = [];
 
       for (const pr of this.world.roomProps) {
@@ -367,10 +373,26 @@ export class OriginalRenderer {
           draw: () => {
             const sx = pr.x - cam.x;
             const sy = HUD_H + pr.y - cam.y;
+            if (sx < -48 || sx > vw + 48 || sy < HUD_H - 48 || sy > vh + 48) return;
             if (pr.animated && spr.anims.length > 0) {
               const aIdx = Math.min(pr.frameOrAnim, spr.anims.length - 1);
-              const af = Math.floor(Date.now() / 200) % Math.max(1, spr.getAFrameCount(aIdx));
-              spr.drawAnimFrame(ctx, aIdx, af, sx, sy, 0, 0);
+              const total = Math.max(1, spr.getAFrameCount(aIdx));
+              // Filter to non-empty AFrames so missing frames never flash the screen
+              const afBase = Math.floor(Date.now() / 300) % total;
+              let picked = afBase;
+              const a = spr.anims[aIdx];
+              if (a && a.n > 0) {
+                for (let step = 0; step < total; step++) {
+                  const cand = (afBase + step) % total;
+                  const af = spr.aframes[a.first + cand];
+                  const fr = af ? spr.frames[af.frame] : null;
+                  if (fr && fr.w > 0 && fr.h > 0) {
+                    picked = cand;
+                    break;
+                  }
+                }
+              }
+              spr.drawAnimFrame(ctx, aIdx, picked, sx, sy, 0, 0);
             } else if (pr.frameOrAnim < spr.frames.length) {
               spr.drawFrame(ctx, pr.frameOrAnim, sx, sy, 0, 0);
             }
@@ -382,16 +404,21 @@ export class OriginalRenderer {
         drawables.push({
           sortY: npc.y,
           draw: () => {
-            const sx = npc.x - cam.x;
-            const sy = HUD_H + npc.y - cam.y;
+            const pos = this.world.getInterpolatedNpc(npc, alpha);
+            const sx = pos.x - cam.x;
+            const sy = HUD_H + pos.y - cam.y;
+            if (sx < -32 || sx > vw + 32 || sy < HUD_H - 12 || sy > vh + 64) return;
             const spr = this.world.getCharacterSprite(npc.archetype, npc.variant);
             if (spr) {
-              const idleAnim = npc.dir === 1 ? 0 : npc.dir === 2 ? 1 : npc.dir === 3 ? 3 : 2;
-              spr.drawAnimFrame(ctx, idleAnim, 0, sx, sy, 0);
+              const animId = npc.poseAnim ?? [0, 1, 2, 3][npc.dir & 3];
+              const afCount = Math.max(1, spr.getAFrameCount(animId));
+              const af = (npc.walking || npc.isChatting) ? (npc.animFrame % afCount) : 0;
+              spr.drawAnimFrame(ctx, animId, af, sx, sy, 0);
             }
-            // Heart / Speech cue above NPCs with available /DIA encounter
-            const near = Math.hypot(npc.x - this.world.player.x, npc.y - this.world.player.y) < 34;
-            if (near || !npc.flirted) {
+            // Overhead cue only when player approaches within conversation range
+            const dist = Math.hypot(pos.x - pPos.x, pos.y - pPos.y);
+            if (dist < 48) {
+              const near = dist < 34;
               const tag = npc.flirted ? '♥' : '!';
               ctx.fillStyle = near ? '#e91e63' : '#1b2640';
               ctx.fillRect(sx - 5, sy - 58, 10, 10);
@@ -413,7 +440,7 @@ export class OriginalRenderer {
               const sy = HUD_H + peer.y - cam.y;
               const spr = this.world.getCharacterSprite(peer.archetype || 3, peer.variant || 0);
               if (spr) {
-                const anim = peer.walking ? [6, 4, 5, 7][peer.dir || 0] : [2, 0, 1, 3][peer.dir || 0];
+                const anim = peer.walking ? [4, 5, 6, 7][(peer.dir || 1) & 3] : [0, 1, 2, 3][(peer.dir || 1) & 3];
                 const af = peer.walking ? (Math.floor(Date.now() / 160) % Math.max(1, spr.getAFrameCount(anim))) : 0;
                 spr.drawAnimFrame(ctx, anim, af, sx, sy, 0);
               }
@@ -427,7 +454,7 @@ export class OriginalRenderer {
         }
       }
 
-      // Local player
+      // Local player (exact J2ME direction mapping: 0=up, 1=down/front, 2=left, 3=right)
       drawables.push({
         sortY: pPos.y,
         draw: () => {
@@ -436,8 +463,8 @@ export class OriginalRenderer {
           const spr = this.world.getCharacterSprite(this.world.player.archetype, this.world.player.variant);
           if (spr) {
             const anim = this.world.player.walking
-              ? [6, 4, 5, 7][this.world.player.dir]
-              : [2, 0, 1, 3][this.world.player.dir];
+              ? [4, 5, 6, 7][this.world.player.dir & 3]
+              : [0, 1, 2, 3][this.world.player.dir & 3];
             const af = this.world.player.walking
               ? (this.world.player.animFrame % Math.max(1, spr.getAFrameCount(anim)))
               : 0;
@@ -456,7 +483,7 @@ export class OriginalRenderer {
       drawables.sort((a, b) => a.sortY - b.sortY);
       for (const d of drawables) d.draw();
 
-      // 5. Overdraw tiles (&8 flag per f.java:7802)
+      // 4. Overdraw tiles (&8 flag per f.java:7802)
       for (let ty = startTy; ty <= endTy; ty++) {
         for (let tx = startTx; tx <= endTx; tx++) {
           const idx = ty * room.w + tx;
@@ -474,12 +501,12 @@ export class OriginalRenderer {
     // Proximity interact hint or Toast
     const nearNpc = this.world.findNearbyNpc(34);
     if (this.world.toast.timerMs > 0) {
-      this._drawPanel(ctx, 14, HUD_H + 6, VIEW_W - 28, 16, '#1c0f28', '#ffe082');
-      this._fSmall().drawString(ctx, this.world.toast.text, VIEW_W >> 1, HUD_H + 10, HCENTER | TOP, 4);
+      this._drawPanel(ctx, 14, HUD_H + 6, vw - 28, 16, '#1c0f28', '#ffe082');
+      this._fSmall().drawString(ctx, this.world.toast.text, vw >> 1, HUD_H + 10, HCENTER | TOP, 4);
     } else if (nearNpc) {
       const hint = `${nearNpc.name}: ${this.i18n.t('talkPrompt')}`;
-      this._drawPanel(ctx, 10, VIEW_H - 32, VIEW_W - 20, 15, '#251034', '#ff8ec7');
-      this._fSmall().drawString(ctx, hint, VIEW_W >> 1, VIEW_H - 29, HCENTER | TOP, 4);
+      this._drawPanel(ctx, 10, vh - 32, vw - 20, 15, '#251034', '#ff8ec7');
+      this._fSmall().drawString(ctx, hint, vw >> 1, vh - 29, HCENTER | TOP, 4);
     }
 
     ctx.restore();
@@ -512,11 +539,11 @@ export class OriginalRenderer {
     const npcArch = this.world.activeNpc?.archetype || (this.world.gender === 0 ? 2 : 3);
     const npcSpr = this.world.getCharacterSprite(npcArch, this.world.activeNpc?.variant || 0);
     if (npcSpr) {
-      npcSpr.drawAnimFrame(ctx, st.mood ? 24 : 2, 0, 34, 92, 0);
+      npcSpr.drawAnimFrame(ctx, st.mood ? 24 : 1, 0, 34, 92, 0);
     }
     const playerSpr = this.world.getCharacterSprite(this.world.player.archetype, 0);
     if (playerSpr) {
-      playerSpr.drawAnimFrame(ctx, 2, 0, VIEW_W - 34, 92, 0);
+      playerSpr.drawAnimFrame(ctx, 1, 0, VIEW_W - 34, 92, 0);
     }
 
     // Topic + Feedback badge
@@ -615,7 +642,7 @@ export class OriginalRenderer {
 
     const arch = 2 + (idx % 5);
     const spr = this.world.getCharacterSprite(arch, idx % 10);
-    if (spr) spr.drawAnimFrame(ctx, 2, 0, VIEW_W - 26, 98, 0);
+    if (spr) spr.drawAnimFrame(ctx, 1, 0, VIEW_W - 26, 98, 0);
 
     const roleLines = f.wrapText(`${this.world.str(1123)}: ${prof.role}`, VIEW_W - 60);
     let y = 52;
@@ -737,13 +764,11 @@ export class OriginalRenderer {
         ctx.fillRect(px - 1, py - 1, 3, 3);
       }
 
-      // Player (blinking gold dot)
-      if (this.blinkPhase === 0) {
-        ctx.fillStyle = '#ffe082';
-        const px = ox + Math.floor(this.world.player.x / 12) * cell;
-        const py = oy + Math.floor(this.world.player.y / 12) * cell;
-        ctx.fillRect(px - 2, py - 2, 4, 4);
-      }
+      // Player (steady gold dot)
+      ctx.fillStyle = '#ffe082';
+      const px = ox + Math.floor(this.world.player.x / 12) * cell;
+      const py = oy + Math.floor(this.world.player.y / 12) * cell;
+      ctx.fillRect(px - 2, py - 2, 4, 4);
     }
 
     this._drawSoftkeys(ctx, '', this.i18n.t('skClose'));

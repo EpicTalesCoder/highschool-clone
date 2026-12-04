@@ -1,6 +1,7 @@
 // Port of d.java, g.java & f.java:940-10451 (Tilemaps, collision nibbles, modular characters, NPCs, portals, yearbook, minimap)
 import {
   VIEW_W, VIEW_H, HUD_H, GAME_VIEW_H,
+  GAMEPLAY_VIEW_W, GAMEPLAY_VIEW_H, GAMEPLAY_WORLD_H,
   u8, u16LE, s16LE, argbIntToCss, lerpCoordRound,
 } from './midp-graphics.js';
 import { BSprite } from './bsprite-loader.js';
@@ -221,7 +222,7 @@ export class WorldEngine {
       prevX: 260,
       prevY: 260,
       interpValid: false,
-      dir: 2, // 0=down, 1=up, 2=left, 3=right
+      dir: 1, // d.java:2814-2827: 0=up, 1=down(front), 2=left, 3=right
       walking: false,
       animFrame: 0,
       animTimer: 0,
@@ -338,6 +339,7 @@ export class WorldEngine {
       const portals = [];
       const bounds = [];
       const rawNpcs = [];
+      const rawPaths = [];
 
       for (const ent of entities) {
         if (ent.type === 16 || ent.type === 17) {
@@ -371,6 +373,8 @@ export class WorldEngine {
           });
         } else if (ent.type === 4) {
           rawNpcs.push(ent);
+        } else if (ent.type === 20) {
+          rawPaths.push(ent);
         }
       }
 
@@ -391,6 +395,7 @@ export class WorldEngine {
         portals,
         bounds,
         rawNpcs,
+        rawPaths,
       });
     }
 
@@ -524,39 +529,117 @@ export class WorldEngine {
     this.updateCamera(true);
   }
 
+  _extractWalkableWaypoints(room, chPaths, idx, anchor) {
+    const pts = [];
+    const pathEnt = chPaths.length > 0 ? chPaths[idx % chPaths.length] : null;
+    if (pathEnt && pathEnt.args && pathEnt.args.length >= 8) {
+      for (let k = 0; k + 1 < pathEnt.args.length && k < 16; k += 4) {
+        const wx = pathEnt.args[k];
+        const wy = pathEnt.args[k + 1];
+        if (wx > 12 && wy > 12 && wx < room.pxW - 12 && wy < room.pxH - 12) {
+          pts.push(this.findNearestWalkable(room.id, wx, wy));
+        }
+      }
+    }
+    // Deduplicate identical points
+    const uniq = [];
+    for (const pt of pts) {
+      if (!uniq.some((u) => Math.hypot(u.x - pt.x, u.y - pt.y) < 16)) uniq.push(pt);
+    }
+    if (uniq.length >= 2) return uniq;
+
+    // Synthesize natural walkable corridor loop around anchor
+    const offsets = idx % 2 === 0
+      ? [[48, 0], [48, 36], [0, 36], [0, 0]]
+      : [[-48, 0], [-48, -36], [0, -36], [0, 0]];
+    const loop = [anchor];
+    for (const [ox, oy] of offsets) {
+      const candidate = this.findNearestWalkable(room.id, anchor.x + ox, anchor.y + oy);
+      if (!loop.some((u) => Math.hypot(u.x - candidate.x, u.y - candidate.y) < 16)) {
+        loop.push(candidate);
+      }
+    }
+    return loop.length >= 2 ? loop : [anchor, this.findNearestWalkable(room.id, anchor.x + 36, anchor.y)];
+  }
+
+  _hasValidAnim(archetype, animId) {
+    const spr = this.charSprites.get(archetype);
+    if (!spr || animId < 0 || animId >= spr.anims.length) return false;
+    const cnt = spr.getAFrameCount(animId);
+    if (cnt <= 0) return false;
+    const b = spr.computeAnimFrameBounds(animId, 0);
+    return b.w > 0 && b.h > 0;
+  }
+
+  _pickValidAnim(archetype, candidates, fallback = 1) {
+    for (const a of candidates) {
+      if (this._hasValidAnim(archetype, a)) return a;
+    }
+    return fallback;
+  }
+
   _populateRoomEntities(room, ch) {
     this.npcs = [];
     const ents = this.chapterScripts?.get(ch.pack) || [];
     const chNpcs = ents.filter((e) => e.type === 4 && e.zone === room.id);
-    const src = chNpcs.length > 0 ? chNpcs : room.rawNpcs;
+    const chPaths = ents.filter((e) => e.type === 20 && e.zone === room.id).concat(room.rawPaths || []);
 
-    // Assign cast archetypes & real /DIA encounters cleanly to NPCs in room
+    const inBoundsFilter = (e) => e.x >= 12 && e.y >= 12 && e.x <= room.pxW - 12 && e.y <= room.pxH - 12;
+    const rawPool = chNpcs.filter(inBoundsFilter);
+    const src = rawPool.length > 0 ? rawPool : (room.rawNpcs.filter(inBoundsFilter));
+
     const defaultArchetypes = [3, 2, 4, 5, 6];
     let diaCursor = 0;
-    const count = Math.max(Math.min(src.length, 6), src.length === 0 ? 2 : 0);
+    const targetCount = Math.max(Math.min(src.length, 14), 5);
+    const sitAnims = new Set([26, 27, 30, 31, 32, 33, 60, 83, 84, 85]);
 
-    for (let i = 0; i < count; i++) {
-      const raw = src[i];
+    for (let i = 0; i < targetCount; i++) {
+      const raw = src[i] || null;
       let arch = 3;
       let variant = 0;
       let castId = (i + 1) % 12;
-      let nx = raw ? raw.x : Math.floor(room.pxW * (0.35 + i * 0.25));
-      let ny = raw ? raw.y : Math.floor(room.pxH * 0.5);
+      let rawAnim = 1;
+      let nx = raw ? raw.x : Math.floor(this.player.x + ((i % 3) - 1) * 58);
+      let ny = raw ? raw.y : Math.floor(this.player.y + (i < 3 ? -42 : 48));
 
       if (raw && raw.args.length >= 14) {
         const useMale = this.gender === 1 && raw.args[7] !== -1;
         arch = useMale ? raw.args[5] : raw.args[0];
         if (arch < 2 || arch > 6) arch = defaultArchetypes[i % defaultArchetypes.length];
+        rawAnim = useMale ? raw.args[6] : raw.args[1];
         variant = Math.max(0, useMale ? raw.args[7] : raw.args[2]);
         castId = Math.max(1, (useMale ? raw.args[8] : raw.args[3]) || ((i + 1) % 12));
       } else {
         arch = defaultArchetypes[i % defaultArchetypes.length];
         variant = (i * 3) % 12;
+        rawAnim = i % 3 === 0 ? 1 : (i % 3 === 1 ? 30 : 2);
+      }
+
+      // Ensure nearby classmates in starter corridor view as well as across the room
+      if (i === 0 && !rawPool.some((e) => Math.hypot(e.x - this.player.x, e.y - this.player.y) < 110)) {
+        nx = this.player.x - 46;
+        ny = this.player.y - 24;
       }
 
       const safePos = this.findNearestWalkable(room.id, nx, ny);
       const assignedDia = ch.diaIds[diaCursor % ch.diaIds.length];
       diaCursor++;
+
+      // Mixed authentic J2ME behaviors: walkers (~35%), sitters (~25%), standers/chatters (~40%)
+      let behavior = 'stand';
+      if (sitAnims.has(rawAnim)) {
+        behavior = 'sit';
+      } else if (i % 3 === 1) {
+        behavior = 'walk';
+      } else if (i % 5 === 2) {
+        behavior = 'sit';
+      }
+
+      const dir = (rawAnim >= 0 && rawAnim <= 3) ? rawAnim : (i % 4);
+      const sitAnim = this._pickValidAnim(arch, sitAnims.has(rawAnim) ? [rawAnim, 30, 31, 26, 32] : [30, 31, 26, 32], 1);
+      const chatAnim = this._pickValidAnim(arch, [22, 23, 24, 25, 28, 29, 83], dir);
+      const waypoints = behavior === 'walk' ? this._extractWalkableWaypoints(room, chPaths, i, safePos) : null;
+      const startPos = waypoints ? waypoints[0] : safePos;
 
       const nameGid = 563 + Math.min(12, Math.max(0, castId));
       this.npcs.push({
@@ -565,16 +648,30 @@ export class WorldEngine {
         castIdx: castId % YEARBOOK_COUNT,
         archetype: arch,
         variant,
-        x: safePos.x,
-        y: safePos.y,
-        dir: i % 2 === 0 ? 0 : 2,
+        x: startPos.x,
+        y: startPos.y,
+        prevX: startPos.x,
+        prevY: startPos.y,
+        interpValid: false,
+        dir,
+        behavior,
+        walking: false,
+        animFrame: i % 4,
+        animTimer: (i * 73) % 240,
+        sitAnim,
+        chatAnim,
+        poseAnim: behavior === 'sit' ? sitAnim : dir,
+        waypoints,
+        wpIdx: 1,
+        pauseTimerMs: 600 + (i % 4) * 550,
+        chatTimerMs: 1400 + (i % 5) * 800,
+        isChatting: false,
         diaId: assignedDia,
         flirted: this.completedDia.has(assignedDia),
-        patrolSeed: i * 17,
       });
     }
 
-    // Spawn 2 collectible popularity hearts/items per room on walkable spots
+    // Spawn 2 collectible popularity stars/items per room on walkable spots
     this.collectibles = [];
     for (let k = 0; k < 2; k++) {
       const cx = Math.floor(room.pxW * (0.28 + k * 0.44));
@@ -628,7 +725,7 @@ export class WorldEngine {
     return { x: Math.floor(room.pxW / 2), y: Math.floor(room.pxH / 2) };
   }
 
-  /** Step player movement + animation + portal checks + collectibles (1 J2ME 66ms tick). */
+  /** Step player movement + NPC AI + portal checks + collectibles (1 J2ME 66ms tick). */
   stepWorldTick(dx, dy) {
     const p = this.player;
     p.prevX = p.x;
@@ -641,7 +738,7 @@ export class WorldEngine {
       if (Math.abs(dx) >= Math.abs(dy)) {
         p.dir = dx < 0 ? 2 : 3;
       } else {
-        p.dir = dy < 0 ? 1 : 0;
+        p.dir = dy < 0 ? 0 : 1; // 0=up, 1=down(front) per d.java:2814-2827
       }
       const nx = p.x + dx * speed;
       const ny = p.y + dy * speed;
@@ -656,10 +753,12 @@ export class WorldEngine {
     }
     p.walking = moved;
     p.animTimer += 66;
-    if (p.animTimer >= 180) {
+    if (p.animTimer >= 165) {
       p.animTimer = 0;
-      p.animFrame = (p.animFrame + 1) % 4;
+      p.animFrame = (p.animFrame + 1) % 6;
     }
+
+    this.stepNpcs(66);
 
     // Check collectibles pickup
     for (const c of this.collectibles) {
@@ -692,15 +791,135 @@ export class WorldEngine {
     return { warped: false, roomId: this.roomId };
   }
 
-  updateCamera(snap = false) {
+  /** Step walking, standing/chatting, and sitting classmates cleanly (port of d.java:3632-3735). */
+  stepNpcs(dtMs = 66) {
+    const px = this.player.x;
+    const py = this.player.y;
+
+    for (const npc of this.npcs) {
+      npc.prevX = npc.x;
+      npc.prevY = npc.y;
+      npc.interpValid = true;
+      npc.animTimer += dtMs;
+      if (npc.animTimer >= 180) {
+        npc.animTimer = 0;
+        npc.animFrame = (npc.animFrame + 1) % 6;
+      }
+
+      if (npc.behavior === 'sit') {
+        npc.walking = false;
+        npc.poseAnim = npc.sitAnim;
+        continue;
+      }
+
+      const distToPlayer = Math.hypot(px - npc.x, py - npc.y);
+
+      if (npc.behavior === 'stand') {
+        npc.walking = false;
+        // Turn casually toward player if right beside them
+        if (distToPlayer < 42) {
+          if (Math.abs(px - npc.x) > Math.abs(py - npc.y)) {
+            npc.dir = px < npc.x ? 2 : 3;
+          } else {
+            npc.dir = py < npc.y ? 0 : 1;
+          }
+          npc.poseAnim = npc.dir;
+        } else {
+          npc.chatTimerMs -= dtMs;
+          if (npc.chatTimerMs <= 0) {
+            npc.isChatting = !npc.isChatting;
+            npc.chatTimerMs = npc.isChatting ? 1200 : (2200 + (npc.id % 5) * 600);
+          }
+          npc.poseAnim = npc.isChatting ? npc.chatAnim : npc.dir;
+        }
+        continue;
+      }
+
+      // Walkers (patrol along waypoints with natural pauses & player courtesy stop)
+      if (!npc.waypoints || npc.waypoints.length < 2) {
+        npc.walking = false;
+        npc.poseAnim = npc.dir;
+        continue;
+      }
+
+      // d.java:3675-3715: pause politely when player stands right next to NPC
+      if (distToPlayer < 26) {
+        npc.walking = false;
+        if (Math.abs(px - npc.x) > Math.abs(py - npc.y)) {
+          npc.dir = px < npc.x ? 2 : 3;
+        } else {
+          npc.dir = py < npc.y ? 0 : 1;
+        }
+        npc.poseAnim = npc.dir;
+        continue;
+      }
+
+      if (npc.pauseTimerMs > 0) {
+        npc.pauseTimerMs -= dtMs;
+        npc.walking = false;
+        npc.poseAnim = npc.dir;
+        continue;
+      }
+
+      const target = npc.waypoints[npc.wpIdx % npc.waypoints.length];
+      const vx = target.x - npc.x;
+      const vy = target.y - npc.y;
+      const d = Math.hypot(vx, vy);
+      if (d <= 3) {
+        npc.x = target.x;
+        npc.y = target.y;
+        npc.wpIdx = (npc.wpIdx + 1) % npc.waypoints.length;
+        npc.pauseTimerMs = 1500 + ((npc.id * 37 + npc.wpIdx * 410) % 1800);
+        npc.walking = false;
+        npc.poseAnim = npc.dir;
+        continue;
+      }
+
+      const speed = 2.4;
+      let stepX = 0;
+      let stepY = 0;
+      if (Math.abs(vx) >= Math.abs(vy)) {
+        stepX = Math.sign(vx) * Math.min(speed, Math.abs(vx));
+        npc.dir = stepX < 0 ? 2 : 3;
+      } else {
+        stepY = Math.sign(vy) * Math.min(speed, Math.abs(vy));
+        npc.dir = stepY < 0 ? 0 : 1;
+      }
+
+      const nx = Math.round(npc.x + stepX);
+      const ny = Math.round(npc.y + stepY);
+      if (!this.isPixelBlocked(this.roomId, nx, ny)) {
+        npc.x = nx;
+        npc.y = ny;
+        npc.walking = true;
+        npc.poseAnim = 4 + npc.dir;
+      } else {
+        // Blocked by wall -> move to next waypoint after short pause
+        npc.wpIdx = (npc.wpIdx + 1) % npc.waypoints.length;
+        npc.pauseTimerMs = 900;
+        npc.walking = false;
+        npc.poseAnim = npc.dir;
+      }
+    }
+  }
+
+  getInterpolatedNpc(npc, alpha) {
+    if (!npc.interpValid) return { x: npc.x, y: npc.y };
+    return {
+      x: lerpCoordRound(npc.prevX, npc.x, alpha),
+      y: lerpCoordRound(npc.prevY, npc.y, alpha),
+    };
+  }
+
+  updateCamera(snap = false, viewW = GAMEPLAY_VIEW_W, gameViewH = GAMEPLAY_WORLD_H) {
     const room = this.rooms.get(this.roomId);
     if (!room) return;
     this.cam.prevX = this.cam.x;
     this.cam.prevY = this.cam.y;
-    const maxCamX = Math.max(0, room.pxW - VIEW_W);
-    const maxCamY = Math.max(0, room.pxH - GAME_VIEW_H);
-    const tx = Math.max(0, Math.min(maxCamX, this.player.x - (VIEW_W >> 1)));
-    const ty = Math.max(0, Math.min(maxCamY, this.player.y - (GAME_VIEW_H >> 1) - 10));
+    const maxCamX = Math.max(0, room.pxW - viewW);
+    const maxCamY = Math.max(0, room.pxH - gameViewH);
+    const tx = Math.max(0, Math.min(maxCamX, this.player.x - (viewW >> 1)));
+    const ty = Math.max(0, Math.min(maxCamY, this.player.y - (gameViewH >> 1) - 10));
     this.cam.x = tx;
     this.cam.y = ty;
     if (snap) {

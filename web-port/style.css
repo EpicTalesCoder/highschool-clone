@@ -48,18 +48,33 @@ html, body {
 
 #game {
   display: block;
-  width: 528px;
-  height: 624px;
+  width: 384px;
+  height: 454px;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   background: #0d0e15;
   cursor: pointer;
 }
 
+.stage.zoom-sm #game {
+  width: 320px;
+  height: 378px;
+}
+
+.stage.zoom-md #game {
+  width: 384px;
+  height: 454px;
+}
+
+.stage.zoom-lg #game {
+  width: 458px;
+  height: 541px;
+}
+
 @media (max-width: 600px), (max-height: 760px) {
   #game {
-    width: 352px;
-    height: 416px;
+    width: 320px;
+    height: 378px;
   }
 }
 

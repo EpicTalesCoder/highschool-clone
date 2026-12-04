@@ -572,17 +572,21 @@ export class HighschoolApp {
     this.canvas.addEventListener('click', (ev) => {
       this.audio.unlock();
       const rect = this.canvas.getBoundingClientRect();
-      const gx = ((ev.clientX - rect.left) / Math.max(1, rect.width)) * VIEW_W;
-      const gy = ((ev.clientY - rect.top) / Math.max(1, rect.height)) * VIEW_H;
+      const cw = this.canvas.width || VIEW_W;
+      const ch = this.canvas.height || VIEW_H;
+      const gx = ((ev.clientX - rect.left) / Math.max(1, rect.width)) * cw;
+      const gy = ((ev.clientY - rect.top) / Math.max(1, rect.height)) * ch;
       this.handleCanvasTap(gx, gy);
     });
   }
 
   handleCanvasTap(gx, gy) {
     const s = this.state;
+    const cw = this.canvas?.width || VIEW_W;
+    const ch = this.canvas?.height || VIEW_H;
     // Bottom softkeys bar
-    if (gy >= VIEW_H - 15) {
-      this.handleKeyAction(gx < VIEW_W / 2 ? 'lsk' : 'rsk');
+    if (gy >= ch - 15) {
+      this.handleKeyAction(gx < cw / 2 ? 'lsk' : 'rsk');
       return;
     }
     if (s.screen === 'title' || s.screen === 'splash' || s.screen === 'chapter_intro' || s.screen === 'flirt_result' || s.screen === 'level_up') {
@@ -959,6 +963,10 @@ export class HighschoolApp {
     };
     set('btn-lang', vi ? 'EN' : 'VI');
     set('btn-sound', this.audio.enabled ? (vi ? 'Âm thanh: Bật' : 'Sound: On') : (vi ? 'Âm thanh: Tắt' : 'Sound: Off'));
+    const zMap = vi
+      ? { sm: 'Góc nhìn: Nhỏ', md: 'Góc nhìn: Vừa', lg: 'Góc nhìn: Lớn' }
+      : { sm: 'Zoom: Small', md: 'Zoom: Med', lg: 'Zoom: Large' };
+    set('btn-zoom', zMap[this.zoomMode || 'md'] || zMap.md);
     set('btn-mp-lobby', vi ? 'Online 2-4P' : 'Online 2-4P');
     set('btn-keypad-toggle', vi ? 'Phím ĐT' : 'Keypad');
     set('btn-mp-host', vi ? 'Tạo phòng' : 'Create Room');
@@ -981,6 +989,7 @@ export class HighschoolApp {
 
     onBtn('btn-lang', () => this.toggleLanguage());
     onBtn('btn-sound', () => this.toggleSound());
+    onBtn('btn-zoom', () => this.cycleZoom());
     onBtn('btn-mp-lobby', () => this.openMpLobby(!this.mpLobbyOpen));
     onBtn('btn-mp-close', () => this.openMpLobby(false));
     onBtn('btn-keypad-toggle', () => {
@@ -1073,6 +1082,19 @@ export class HighschoolApp {
       btn.addEventListener('pointercancel', release);
       btn.addEventListener('pointerleave', release);
     });
+  }
+
+  cycleZoom() {
+    const order = ['sm', 'md', 'lg'];
+    const cur = order.indexOf(this.zoomMode || 'md');
+    this.zoomMode = order[(cur + 1) % order.length];
+    const stage = document.querySelector('.stage');
+    if (stage) {
+      stage.classList.remove('zoom-sm', 'zoom-md', 'zoom-lg');
+      stage.classList.add(`zoom-${this.zoomMode}`);
+    }
+    this._syncToolbarText();
+    this.markDirty();
   }
 }
 

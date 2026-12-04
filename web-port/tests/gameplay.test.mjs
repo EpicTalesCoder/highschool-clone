@@ -140,3 +140,38 @@ test('Save storage round-trips and clears cleanly', () => {
   const reset = loadSaveData(mockStorage);
   assert.equal(reset.hasSave, false);
 });
+
+test('Room spawns mixed walking, standing, and sitting NPCs with smooth walker motion', async () => {
+  const world = await createBootedWorld();
+  world.startChapter(0, { gender: 0, playerName: 'Lena' });
+
+  const behaviors = new Set(world.npcs.map((n) => n.behavior));
+  assert.ok(behaviors.has('walk'), 'Room should contain walking NPCs');
+  assert.ok(behaviors.has('stand'), 'Room should contain standing NPCs');
+  assert.ok(behaviors.has('sit'), 'Room should contain sitting NPCs');
+
+  // Record initial positions of each type
+  const initPos = new Map(world.npcs.map((n) => [n.id, { x: n.x, y: n.y }]));
+  for (const n of world.npcs) {
+    assert.ok(world._hasValidAnim(n.archetype, n.poseAnim), `NPC ${n.id} poseAnim ${n.poseAnim} must be non-empty`);
+  }
+
+  // Advance enough ticks for walkers to move cleanly while sitters/standers remain anchored
+  for (let i = 0; i < 40; i++) {
+    world.stepWorldTick(0, 0);
+  }
+
+  let walkedDistance = 0;
+  for (const n of world.npcs) {
+    const p0 = initPos.get(n.id);
+    const dist = Math.hypot(n.x - p0.x, n.y - p0.y);
+    if (n.behavior === 'walk') {
+      walkedDistance += dist;
+    } else {
+      assert.equal(dist, 0, `${n.behavior} NPC ${n.id} must remain anchored in place`);
+    }
+    const lerpPos = world.getInterpolatedNpc(n, 0.5);
+    assert.ok(Number.isFinite(lerpPos.x) && Number.isFinite(lerpPos.y));
+  }
+  assert.ok(walkedDistance > 5, `Expected walking NPCs to move smoothly, got total dist=${walkedDistance}`);
+});
