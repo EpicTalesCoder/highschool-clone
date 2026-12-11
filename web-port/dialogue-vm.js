@@ -6,6 +6,19 @@ const VAL_TRUE = 1;
 const VAL_FALSE = 0;
 
 /**
+ * Strip J2ME bare soft-wrap markers `_` (h.java:1349,1679) and `\[a|b|c]` inline emote tags
+ * while preserving `\_` underline toggles, `\^` bold toggles, and `\0..\9` palette markers.
+ */
+function cleanDiaMarkers(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/\\n/g, '\n')
+    .replace(/\\\[[^\]]*\]/g, '')
+    .replace(/(^|[^\\])_/g, '$1')
+    .trim();
+}
+
+/**
  * Stack-based expression VM (port of i.java:1-418)
  */
 class ExprNode {
@@ -13,7 +26,6 @@ class ExprNode {
     this.owner = owner;
     this.opcodes = null;
     this.execMode = false;
-    this._fnReturn = 0;
   }
 
   static readArray(reader, owner) {
@@ -125,6 +137,7 @@ class ExprNode {
   _binaryOp(op, stack) {
     const rhs = stack.pop();
     const lhs = stack.pop();
+    // Port of i.java:157-315: strict bool/bool vs int/int operand type matching
     if (!ExprNode._isIntType(rhs) && !ExprNode._isIntType(lhs)) {
       const b2 = this._readOperand(rhs) !== 0;
       const b1 = this._readOperand(lhs) !== 0;
@@ -133,6 +146,10 @@ class ExprNode {
       if (op === 19) return (b1 === b2) ? VAL_TRUE : VAL_FALSE;
       if (op === 4) return (b1 !== b2) ? VAL_TRUE : VAL_FALSE;
       if (op === 14 && ExprNode._isVar(lhs)) return this._writeVar(lhs, b2 ? 1 : 0);
+      return VAL_TRUE;
+    }
+
+    if (!ExprNode._isIntType(rhs) || !ExprNode._isIntType(lhs)) {
       return VAL_TRUE;
     }
 
@@ -196,14 +213,15 @@ class ExprNode {
     for (let i = argc - 1; i >= 0; i--) {
       args[i] = this._readOperand(stack.pop());
     }
-    this.owner._fnReturn = ExprNode._encodeInt(VAL_TRUE);
+    // Port of i.java:359: default return value is boolean VAL_TRUE (not int-encoded)
+    this.owner._fnReturn = VAL_TRUE;
     this.owner.dispatchFunction(fnId, args, this.execMode);
     return this.owner._fnReturn;
   }
 }
 
 /**
- * Dialogue graph node (port of e.java:1-145)
+ * Dialogue graph node (port of e.java:1-139)
  */
 class DiaNode {
   constructor(owner) {
@@ -332,6 +350,7 @@ export class DialogueVM {
     this.curNode = null;
     this.entryNode = null;
     this.entryPoints = [];
+    this.curEntry = null;
     this.entryId = -1;
     this.boolVars = [false];
     this.intVars = [0];
@@ -345,14 +364,19 @@ export class DialogueVM {
     this.prevAttraction = 0; // d.ab
     this.maxAttraction = 100; // d.ac
     this.threshold = 50; // d.ad
-    this.npcVars = new Array(16).fill(0); // f.N
+    this.npcVars = new Array(17).fill(0); // f.N
     this.lastTone = -1; // f.aU
 
     // Bound evaluation stats (m.b / m.c / m.d)
     this.filterFn = -1;
     this.maxOutcome = -0x7fffffff;
     this.minOutcome = 0x7fffffff;
-    this._fnReturn = 0;
+    this.completeFailure = false;
+    this._fnReturn = VAL_TRUE;
+
+    // Optional hooks for SFX (m.java:102 -> f.b(14)) & vibration (m.java:119 -> g.a)
+    this.onSfx = null;
+    this.onVibrate = null;
   }
 
   setBoolVar(slot, val) {
@@ -421,6 +445,8 @@ export class DialogueVM {
         return;
       case 2:
       case 11:
+        if (this.filterFn !== -1 && fnId !== this.filterFn) return;
+        // fall through to case 19 per m.java:52-62
       case 19:
         this._fnReturn = ExprNode._encodeInt(this.attraction);
         return;
@@ -430,6 +456,7 @@ export class DialogueVM {
         this._setSlot(15, args);
         return;
       case 5:
+        if (this.filterFn !== -1 && fnId !== this.filterFn) return;
         return;
       case 6:
         if (this.filterFn !== -1 && fnId !== this.filterFn) return;
@@ -442,12 +469,20 @@ export class DialogueVM {
         const cur0 = Math.max(0, Math.min(100, this.getSlot(0, 0) + delta));
         this._setSlotScalar(0, cur0);
         if (exec) {
+          this.prevAttraction = this.attraction;
           this.attraction = Math.max(0, Math.min(this.maxAttraction, this.attraction + delta));
+          if (delta > 0 && typeof this.onSfx === 'function') {
+            this.onSfx(14);
+          }
         }
         return;
       }
       case 8:
       case 23:
+        if (this.filterFn !== -1 && fnId !== this.filterFn) return;
+        if (exec && typeof this.onVibrate === 'function') {
+          this.onVibrate(args[0] ?? 0);
+        }
         return;
       case 9:
         if (this.filterFn !== -1 && fnId !== this.filterFn) return;
@@ -483,14 +518,23 @@ export class DialogueVM {
   /**
    * Load compiled /DIA buffer and initialize at entry point `entryIndex` (usually 0).
    */
-  loadBuffer(diaBytes, { gender = 0, entryIndex = 0 } = {}) {
+  loadBuffer(diaBytes, { gender = 0, entryIndex = 0, npcVars = null, onSfx = null, onVibrate = null } = {}) {
     this.gender = gender | 0;
     this.attraction = 0;
     this.prevAttraction = 0;
     this.maxAttraction = 100;
     this.threshold = 50;
+    this.lastTone = -1;
+    this.completeFailure = false;
     this.boolVars = [false];
     this.intVars = [0];
+    if (Array.isArray(npcVars)) {
+      for (let i = 0; i < this.npcVars.length; i++) {
+        this.npcVars[i] = (npcVars[i] ?? 0) | 0;
+      }
+    }
+    this.onSfx = onSfx;
+    this.onVibrate = onVibrate;
     this.clearSlots();
 
     const reader = new BinaryReader(diaBytes);
@@ -520,9 +564,9 @@ export class DialogueVM {
     this.startEntry(chosenEp ? chosenEp.id : 0);
   }
 
-  startEntry(epId) {
+  startEntry(epId, { runSetup = true } = {}) {
     this.clearSlots();
-    if (this.entryNode && this.entryId < 0) {
+    if (runSetup && this.entryNode && this.entryId < 0) {
       this.entryNode.execActions();
     }
     this.curEntry = this.entryPoints.find((e) => e.id === epId) || this.entryPoints[0] || null;
@@ -538,8 +582,26 @@ export class DialogueVM {
     this.entryId = -1;
     this.maxOutcome = this.maxAttraction;
     this.minOutcome = 0;
+    this._setSlotScalar(0, this.attraction);
     // Enter first node immediately so speaker/line/choices are populated
     this.step();
+  }
+
+  /**
+   * Port of f.java:5069-5074 — jump to Complete Failure branch (entryPoint id + 1) when winning is impossible.
+   */
+  enterFailBranch() {
+    const nextEpId = this.curEntry ? this.curEntry.id + 1 : 1;
+    const failEp = this.entryPoints.find((e) => e.id === nextEpId) || this.entryPoints[1];
+    this.attraction = 0;
+    this.completeFailure = true;
+    if (!failEp) {
+      this.curNode = null;
+      return false;
+    }
+    this.entryId = failEp.id;
+    this.startEntry(failEp.id, { runSetup: false });
+    return true;
   }
 
   /** Advance one step along narration / non-choice edges (port of j.a()). */
@@ -559,7 +621,7 @@ export class DialogueVM {
           if (this.entryId > 0) {
             const jumpId = this.entryId;
             this.entryId = -1;
-            this.startEntry(jumpId);
+            this.startEntry(jumpId, { runSetup: false });
             return true;
           }
           return false;
@@ -576,32 +638,114 @@ export class DialogueVM {
     return this.curNode && this.curNode.isChoiceHub ? this.curNode.openCount : 0;
   }
 
+  /**
+   * Port of m.java:273-295 & f.java:5063-5078: dry-run remaining reachable paths from curNode
+   * with filterFn=7 to compute min/max achievable final attraction (`minOutcome`, `maxOutcome`).
+   */
+  evalOutcomeBounds() {
+    this.maxOutcome = -0x7fffffff;
+    this.minOutcome = 0x7fffffff;
+    if (!this.curNode) {
+      this.maxOutcome = this.attraction;
+      this.minOutcome = this.attraction;
+      return { min: this.minOutcome, max: this.maxOutcome, canWin: this.attraction >= this.threshold };
+    }
+
+    const savedInts = this.intVars.slice();
+    const savedBools = this.boolVars.slice();
+    const savedSlot0 = this.slots[0] ? this.slots[0].slice() : null;
+    const savedSlot7 = this.slots[7] ? this.slots[7].slice() : null;
+    const savedFilter = this.filterFn;
+
+    this._setSlotScalar(0, this.attraction);
+
+    const walk = (node, depth) => {
+      if (!node || depth > 48) return;
+      this.filterFn = 7;
+      node.evalWithMode(false);
+      const nChildren = node.openCount | 0;
+      const snapInts = this.intVars.slice();
+      const snapBools = this.boolVars.slice();
+      const snapSlot0 = this.getSlot(0, 0);
+
+      if (nChildren <= 0) {
+        if (snapSlot0 < this.minOutcome) this.minOutcome = snapSlot0;
+        if (snapSlot0 > this.maxOutcome) this.maxOutcome = snapSlot0;
+        return;
+      }
+
+      for (let i = 0; i < nChildren; i++) {
+        this._setSlotScalar(0, snapSlot0);
+        walk(node.getVisibleChild(i), depth + 1);
+        this.intVars = snapInts.slice();
+        this.boolVars = snapBools.slice();
+        this._setSlotScalar(0, snapSlot0);
+        this.filterFn = 7;
+        node.evaluateEdgesMode(false);
+      }
+
+      this.filterFn = -1;
+      const curVal = this.getSlot(0, 0);
+      if (curVal < this.minOutcome) this.minOutcome = curVal;
+      if (curVal > this.maxOutcome) this.maxOutcome = curVal;
+    };
+
+    walk(this.curNode, 0);
+
+    this.filterFn = savedFilter;
+    this.intVars = savedInts;
+    this.boolVars = savedBools;
+    this.slots[0] = savedSlot0;
+    this.slots[7] = savedSlot7;
+    if (this.curNode) {
+      this.curNode.evaluateEdgesMode(false);
+    }
+
+    if (this.maxOutcome === -0x7fffffff) this.maxOutcome = this.attraction;
+    if (this.minOutcome === 0x7fffffff) this.minOutcome = this.attraction;
+
+    return {
+      min: this.minOutcome,
+      max: this.maxOutcome,
+      canWin: this.maxOutcome >= this.threshold,
+    };
+  }
+
   /** Port of m.a(7) / m.a(4): read choice text string IDs & attraction deltas for every visible option. */
   getChoices(banks, resolveFn) {
     if (!this.curNode || !this.curNode.isChoiceHub || this.curNode.openCount <= 0) return [];
     const n = this.curNode.openCount;
-    const savedState = {
-      ints: this.intVars.slice(),
-      bools: this.boolVars.slice(),
-    };
+    const savedInts = this.intVars.slice();
+    const savedBools = this.boolVars.slice();
+    const savedSlot0 = this.slots[0] ? this.slots[0].slice() : null;
+    const savedSlot4 = this.slots[4] ? this.slots[4].slice() : null;
+    const savedSlot7 = this.slots[7] ? this.slots[7].slice() : null;
+
     const choices = [];
     for (let i = 0; i < n; i++) {
+      this._setSlotScalar(0, savedSlot0 ? savedSlot0[0] : this.attraction);
       this._setSlotScalar(4, 0);
       this._setSlotScalar(7, 0);
       this.curNode.selectChoice(i);
       const textId = this.getSlot(4, 0);
       const delta = this.getSlot(7, 0);
       const raw = textId > 0 ? (banks ? getBankText(banks, textId) : `#${textId}`) : '';
+      const resolved = resolveFn ? resolveFn(raw) : raw;
       choices.push({
         index: i,
         textId,
-        text: resolveFn ? resolveFn(raw) : raw,
+        text: cleanDiaMarkers(resolved),
         delta,
       });
     }
-    this.curNode.execActions();
-    this.intVars = savedState.ints;
-    this.boolVars = savedState.bools;
+
+    this.slots[0] = savedSlot0;
+    this.slots[4] = savedSlot4;
+    this.slots[7] = savedSlot7;
+    this.intVars = savedInts;
+    this.boolVars = savedBools;
+    // Restore curNode display slots without re-executing side effects (m.java:246 -> c())
+    this.curNode.evalCondsOnly();
     return choices;
   }
 
@@ -638,28 +782,46 @@ export class DialogueVM {
   }
 
   getCurrentState(banks, resolveFn) {
-    const speakerId = this.getSlot(17, this.gender) || this.getSlot(1, this.gender) || 0;
+    const speakerId = this.slots[17] != null
+      ? this.getSlot(17, this.gender)
+      : (this.slots[1] != null ? this.getSlot(1, this.gender) : 0);
+    const partnerId = this.slots[1] != null ? this.getSlot(1, this.gender) : speakerId;
     const topicId = this.getSlot(21, 0);
     const textId = this.getSlot(4, 0);
     const mood = this.getSlot(13, 0);
+    const emoteId = this.getSlot(15, 0);
+    const poseId = this.getSlot(16, 0);
     const choices = this.getChoices(banks, resolveFn);
 
     const rawText = textId > 0 && banks ? getBankText(banks, textId) : '';
     const rawTopic = topicId > 0 && banks ? getBankText(banks, topicId) : '';
+    const text = cleanDiaMarkers(resolveFn ? resolveFn(rawText) : rawText);
+    const topic = cleanDiaMarkers(resolveFn ? resolveFn(rawTopic) : rawTopic);
+
+    const finished = choices.length === 0 && (!this.curNode || (!this.curNode.isChoiceHub && !this.curNode.getFirstChild()));
+    const bounds = finished ? { min: this.attraction, max: this.attraction, canWin: this.attraction >= this.threshold } : this.evalOutcomeBounds();
 
     return {
       speakerId,
+      partnerId,
       mood,
+      emoteId,
+      poseId,
       topicId,
-      topic: resolveFn ? resolveFn(rawTopic) : rawTopic,
+      topic,
       textId,
-      text: resolveFn ? resolveFn(rawText) : rawText,
+      text,
       attraction: this.attraction,
+      prevAttraction: this.prevAttraction,
       threshold: this.threshold,
       maxAttraction: this.maxAttraction,
+      lastTone: this.lastTone,
       choices,
-      finished: choices.length === 0 && (!this.curNode || (!this.curNode.isChoiceHub && !this.curNode.getFirstChild())),
-      won: this.attraction >= this.threshold,
+      finished,
+      won: !this.completeFailure && this.attraction >= this.threshold,
+      completeFailure: this.completeFailure,
+      maxPossibleAttraction: bounds.max,
+      canStillWin: bounds.canWin,
     };
   }
 }
