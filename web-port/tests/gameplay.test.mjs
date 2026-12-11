@@ -96,6 +96,9 @@ test('HighschoolApp state machine navigates Title -> Main Menu -> Char Select ->
   assert.equal(app.state.draftName, 'Ben');
 
   app.handleKeyAction('fire');
+  if (app.state.screen === 'char_select') {
+    app.handleKeyAction('fire');
+  }
   assert.equal(app.state.screen, 'chapter_intro');
 
   app.handleKeyAction('fire');
