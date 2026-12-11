@@ -96,7 +96,12 @@ export class HighschoolApp {
       pauseTabIdx: 0,
       pauseTab: 0, // backward-compatible alias
       pauseCursor: 0,
-      pauseMenuItems: ['resume', 'options', 'help', 'main_menu'],
+      pauseMenuItems: [
+        { id: 'resume', label: 'RESUME' },
+        { id: 'options', label: 'OPTIONS' },
+        { id: 'help', label: 'HELP' },
+        { id: 'main_menu', label: 'MAIN MENU' },
+      ],
       // Minimap (Q)
       minimapCamX: 0,
       minimapCamY: 0,
@@ -302,6 +307,13 @@ export class HighschoolApp {
     }
     this.state.optionRows = rows;
     if (this.state.optionCursor >= rows.length) this.state.optionCursor = 0;
+
+    this.state.pauseMenuItems = [
+      { id: 'resume', label: this._tFallback('skResume', 'RESUME') },
+      { id: 'options', label: this._tFallback('menuOptions', 'OPTIONS') },
+      { id: 'help', label: this._tFallback('menuHelp', 'HELP') },
+      { id: 'main_menu', label: this._tFallback('tabMainMenu', 'MAIN MENU') },
+    ];
   }
 
   toggleLanguage(nextLang = null) {
@@ -797,7 +809,7 @@ export class HighschoolApp {
             s.charSubMode = 'name';
             this._handleNameT9Key(action);
           } else if (action === 'fire' || action === 'lsk' || action === 'num5') {
-            this._confirmCharSelect();
+            s.charSubMode = 'name';
           } else if (action === 'rsk') {
             this.setScreen('main_menu');
           }
@@ -1011,7 +1023,8 @@ export class HighschoolApp {
             s.yearbookReturnScreen = 'pause';
             this.setScreen('yearbook');
           } else if (s.pauseTabIdx === 3) {
-            const choice = s.pauseMenuItems[s.pauseCursor] || 'main_menu';
+            const choiceItem = s.pauseMenuItems[s.pauseCursor];
+            const choice = typeof choiceItem === 'string' ? choiceItem : (choiceItem?.id || 'main_menu');
             if (choice === 'resume') {
               this.setScreen('gameplay');
             } else if (choice === 'options') {

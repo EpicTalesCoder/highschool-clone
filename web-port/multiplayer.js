@@ -141,6 +141,11 @@ class HttpApiTransport {
   start() {
     if (typeof fetch === 'undefined' || this.closed || typeof window === 'undefined') return;
     if (!window.location?.origin?.startsWith('http')) return;
+    const host = window.location.hostname || '';
+    if ((host === '127.0.0.1' || host === 'localhost') && !window.__HS_ENABLE_API_MP__) {
+      this.disabled = true;
+      return;
+    }
     const poll = async () => {
       if (this.closed || this.disabled) return;
       let delayMs = 240;
@@ -180,7 +185,7 @@ class HttpApiTransport {
     this.timer = setTimeout(poll, 45);
   }
   async send(dir, packet, { keepalive = false } = {}) {
-    if (typeof fetch === 'undefined' || this.disabled || this.closed || typeof window === 'undefined') return;
+    if (typeof fetch === 'undefined' || this.disabled || this.closed || !this.ready || typeof window === 'undefined') return;
     if (!window.location?.origin?.startsWith('http')) return;
     const body = JSON.stringify({ room: this.room, dir, from: this.clientId, packet });
     if (keepalive && typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {

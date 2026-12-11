@@ -157,18 +157,24 @@ test('Shell state machine: T9/keyboard name entry, confirm modals, pause->help/o
     if (loop !== false) playedBgm.push(id);
   };
 
-  // 1. Char select T9 + direct keyboard name entry
+  // 1. Char select 2-step flow (gender -> name on fire) + T9 (including num5) + direct keyboard
   app.setScreen('main_menu');
   app.state.menuIdx = app.state.menuItems.findIndex((m) => m.id === 'new_game');
   app.handleKeyAction('fire');
   assert.equal(app.state.screen, 'char_select');
-  app.handleKeyAction('down'); // enter name mode
+  assert.equal(app.state.charSubMode, 'gender');
+  app.handleKeyAction('fire'); // gender -> name
+  assert.equal(app.state.screen, 'char_select');
   assert.equal(app.state.charSubMode, 'name');
   app.handleKeyAction('num2'); // 'A'
   app.handleKeyAction('num2'); // 'B'
   app._tick(850); // commit 'B'
   app._handleNameDirectChar('o');
   app._handleNameDirectChar('b');
+  app.handleKeyAction('num5'); // T9 'J' in name mode
+  app._tick(850); // commit 'j'
+  assert.equal(app.state.draftName, 'Bobj');
+  app._backspaceDraftName();
   app.handleKeyAction('fire');
   assert.equal(app.state.screen, 'chapter_intro');
   assert.equal(app.world.playerName, 'Bob');
@@ -197,13 +203,14 @@ test('Shell state machine: T9/keyboard name entry, confirm modals, pause->help/o
   assert.equal(app.state.screen, 'pause');
 
   app.handleKeyAction('right'); // tab 3 (Menu)
-  app.state.pauseCursor = app.state.pauseMenuItems.indexOf('help');
+  assert.ok(app.state.pauseMenuItems.every((it) => typeof it.id === 'string' && typeof it.label === 'string'));
+  app.state.pauseCursor = app.state.pauseMenuItems.findIndex((it) => it.id === 'help');
   app.handleKeyAction('fire');
   assert.equal(app.state.screen, 'help');
   app.handleKeyAction('rsk');
   assert.equal(app.state.screen, 'pause');
 
-  app.state.pauseCursor = app.state.pauseMenuItems.indexOf('options');
+  app.state.pauseCursor = app.state.pauseMenuItems.findIndex((it) => it.id === 'options');
   app.handleKeyAction('fire');
   assert.equal(app.state.screen, 'options');
   assert.equal(app.state.optionsInGame, true);
@@ -211,7 +218,7 @@ test('Shell state machine: T9/keyboard name entry, confirm modals, pause->help/o
   app.handleKeyAction('rsk');
   assert.equal(app.state.screen, 'pause');
 
-  app.state.pauseCursor = app.state.pauseMenuItems.indexOf('main_menu');
+  app.state.pauseCursor = app.state.pauseMenuItems.findIndex((it) => it.id === 'main_menu');
   app.handleKeyAction('fire');
   assert.equal(app.state.screen, 'confirm');
   assert.equal(app.state.confirmModal.type, 'main_menu');
