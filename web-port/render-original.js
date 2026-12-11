@@ -815,8 +815,8 @@ export class OriginalRenderer {
       }
       const pageText = Array.isArray(box.pages) ? (box.pages[box.pageIdx || 0] || '') : (box.text || '');
       const lines = fs.wrapText(pageText, VIEW_W - 26);
-      for (let i = 0; i < Math.min(5, lines.length); i++) {
-        fs.drawString(ctx, lines[i], 12, 145 + i * 10, LEFT | TOP, FONT_BLACK);
+      for (let i = 0; i < Math.min(4, lines.length); i++) {
+        fs.drawString(ctx, lines[i], 12, 154 + i * 10, LEFT | TOP, FONT_BLACK);
       }
       if (ui21 && this.blinkPhase === 0) {
         ui21.drawFrame(ctx, 40, VIEW_W - 10, VIEW_H - 8, 0, 0);
@@ -1037,7 +1037,7 @@ export class OriginalRenderer {
       drawLineMIDP(ctx, 0, 44, VIEW_W - 1, 44, '#94b6cc');
       drawLineMIDP(ctx, 0, 156, VIEW_W - 1, 156, '#94b6cc');
       const fs = this._fSmall();
-      const body = this.world.str(99) || 'HIGH SCHOOL HOOK UPS';
+      const body = (this.world.str(99, ['1.1.5']) || 'HIGH SCHOOL HOOK UPS').replace(/%s0/g, '1.1.5');
       const lines = fs.wrapText(body, VIEW_W - 20);
       const scroll = endSt.scrollY ?? 0;
       ctx.save();
@@ -1104,21 +1104,22 @@ export class OriginalRenderer {
     }
 
     const loveLines = fs.wrapText(`${this.world.str(1125)}: ${prof.loves}`, VIEW_W - 32);
-    y = Math.max(y + 3, 124);
+    y = Math.max(y + 2, 122);
     for (let i = 0; i < Math.min(3, loveLines.length); i++) {
       fs.drawString(ctx, loveLines[i], 15, y, LEFT | TOP, FONT_BLUE);
       y += 9;
     }
 
     const quoteLines = fs.wrapText(prof.quote, VIEW_W - 32);
-    for (let i = 0; i < Math.min(2, quoteLines.length); i++) {
-      fs.drawString(ctx, quoteLines[i], 15, 158 + i * 9, LEFT | TOP, FONT_BLACK);
+    const quoteY = Math.max(y + 3, 152);
+    for (let i = 0; i < Math.min(3, quoteLines.length); i++) {
+      fs.drawString(ctx, quoteLines[i], 15, quoteY + i * 9, LEFT | TOP, FONT_BLACK);
     }
 
-    // Left / right /6[21] arrow sprites instead of literal '4 / 6'
+    // Left / right /6[21] chevron anims (anim 41 / anim 40) cleanly in bottom bar
     if (ui21) {
-      ui21.drawFrame(ctx, 41, 22, 182, 0, 0);
-      ui21.drawFrame(ctx, 40, VIEW_W - 14, 182, 0, 0);
+      ui21.drawAnimFrame(ctx, 41, 0, 18, VIEW_H - 12, 0);
+      ui21.drawAnimFrame(ctx, 40, 0, 42, VIEW_H - 12, 0);
     }
     this._drawSoftkeys(ctx, '', -3);
   }
@@ -1417,8 +1418,8 @@ export class OriginalRenderer {
 
     fs.drawString(ctx, `${page + 1}/5`, cx, 152, HCENTER | TOP, FONT_NAVY);
     if (ui21) {
-      if (page > 0) ui21.drawFrame(ctx, 41, 30, 160, 0, 0);
-      if (page < 4) ui21.drawFrame(ctx, 40, VIEW_W - 22, 160, 0, 0);
+      if (page > 0) ui21.drawAnimFrame(ctx, 41, 0, 30, 156, 0);
+      if (page < 4) ui21.drawAnimFrame(ctx, 40, 0, VIEW_W - 30, 156, 0);
     }
 
     this._drawSoftkeys(ctx, '', -3);
@@ -1438,7 +1439,8 @@ export class OriginalRenderer {
     const title = (this.world.str(71) || this.i18n.t('about')).toUpperCase();
     this._drawOutlinedString(ctx, this._fLarge(), title, cx, 32, HCENTER | VCENTER, FONT_BLACK, FONT_WHITE);
 
-    const body = `${this.world.str(99) || 'HIGH SCHOOL HOOK UPS'}\n\n${this.i18n.t('aboutBody')}`;
+    const rawCredits = this.world.str(99, ['1.1.5']) || 'HIGH SCHOOL HOOK UPS';
+    const body = `${rawCredits.replace(/%s0/g, '1.1.5')}\n\n${this.i18n.t('aboutBody')}`;
     const lines = fs.wrapText(body, VIEW_W - 20);
     const totalH = lines.length * fs.lineStep;
     const scrollY = appState.aboutScrollY != null
