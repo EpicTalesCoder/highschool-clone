@@ -142,3 +142,116 @@ test('Campus Free Roam syncs player position and chat emotes from Guest to Host 
     delete globalThis.BroadcastChannel;
   }
 });
+
+test('Shell state machine: T9/keyboard name entry, confirm modals, pause->help/options return, flirt fail retry, and stuck-key clearing', async () => {
+  const raw = await loadAllPacks(PACK_DIR, async (n) => fs.readFileSync(path.join(PACK_DIR, n)));
+  const app = new HighschoolApp();
+  app.world.initFromRawPacks(raw);
+  app._rebuildMenus();
+
+  const playedBgm = [];
+  app.audio.play = (id, loop) => {
+    if (loop) playedBgm.push(id);
+  };
+
+  // 1. Char select T9 + direct keyboard name entry
+  app.setScreen('main_menu');
+  app.state.menuIdx = app.state.menuItems.findIndex((m) => m.id === 'new_game');
+  app.handleKeyAction('fire');
+  assert.equal(app.state.screen, 'char_select');
+  app.handleKeyAction('down'); // enter name mode
+  assert.equal(app.state.charSubMode, 'name');
+  app.handleKeyAction('num2'); // 'A'
+  app.handleKeyAction('num2'); // 'B'
+  app._tick(850); // commit 'B'
+  app._handleNameDirectChar('o');
+  app._handleNameDirectChar('b');
+  app.handleKeyAction('fire');
+  assert.equal(app.state.screen, 'chapter_intro');
+  assert.equal(app.world.playerName, 'Bob');
+
+  // 2. Enter gameplay & verify stuck-key clearing + Room 5 BGM slot 3
+  app.handleKeyAction('fire');
+  assert.equal(app.state.screen, 'gameplay');
+  assert.equal(playedBgm.at(-1), 3);
+
+  app.heldDirs.add('right');
+  app.openMpLobby(true);
+  assert.equal(app.heldDirs.size, 0, 'Opening MP lobby must clear heldDirs');
+  app.openMpLobby(false);
+
+  app.heldDirs.add('up');
+  app.handleKeyAction('rsk'); // pause
+  assert.equal(app.state.screen, 'pause');
+  assert.equal(app.heldDirs.size, 0, 'Screen transition must clear heldDirs');
+
+  // 3. Pause phone 4-tab navigation: Friends->Yearbook->Pause, Menu->Help->Pause, Menu->MainMenu Confirm
+  app.handleKeyAction('right');
+  app.handleKeyAction('right'); // tab 2 (Friends/Yearbook)
+  app.handleKeyAction('fire');
+  assert.equal(app.state.screen, 'yearbook');
+  app.handleKeyAction('rsk');
+  assert.equal(app.state.screen, 'pause');
+
+  app.handleKeyAction('right'); // tab 3 (Menu)
+  app.state.pauseCursor = app.state.pauseMenuItems.indexOf('help');
+  app.handleKeyAction('fire');
+  assert.equal(app.state.screen, 'help');
+  app.handleKeyAction('rsk');
+  assert.equal(app.state.screen, 'pause');
+
+  app.state.pauseCursor = app.state.pauseMenuItems.indexOf('options');
+  app.handleKeyAction('fire');
+  assert.equal(app.state.screen, 'options');
+  assert.equal(app.state.optionsInGame, true);
+  assert.equal(app.state.optionRows.some((r) => r.id === 'reset'), false);
+  app.handleKeyAction('rsk');
+  assert.equal(app.state.screen, 'pause');
+
+  app.state.pauseCursor = app.state.pauseMenuItems.indexOf('main_menu');
+  app.handleKeyAction('fire');
+  assert.equal(app.state.screen, 'confirm');
+  assert.equal(app.state.confirmModal.type, 'main_menu');
+  // Default cursor=1 (No) -> confirm returns to pause
+  app.handleKeyAction('fire');
+  assert.equal(app.state.screen, 'pause');
+
+  // Confirm Yes -> returns to main_menu (BGM 0)
+  app.handleKeyAction('fire');
+  app.handleKeyAction('left'); // Yes
+  app.handleKeyAction('fire');
+  assert.equal(app.state.screen, 'main_menu');
+  assert.equal(playedBgm.at(-1), 0);
+
+  // 4. Options Reset confirmation modal
+  app.state.menuIdx = app.state.menuItems.findIndex((m) => m.id === 'options');
+  app.handleKeyAction('fire');
+  assert.equal(app.state.screen, 'options');
+  app.state.optionCursor = app.state.optionRows.findIndex((r) => r.id === 'reset');
+  app.handleKeyAction('fire');
+  assert.equal(app.state.screen, 'confirm');
+  assert.equal(app.state.confirmModal.type, 'reset');
+  app.handleKeyAction('rsk');
+  assert.equal(app.state.screen, 'options');
+
+  // 5. Flirt fail -> retry loop & BGM slot 1
+  app.world.startChapter(0, { gender: 0, playerName: 'Lena' });
+  app.setScreen('gameplay');
+  app.world.startDiaEncounter(0, app.world.npcs[0] || { archetype: 2, variant: 0, name: 'Ben' });
+  app.setScreen('flirt');
+  assert.equal(playedBgm.at(-1), 1);
+  app.world.activeDiaState.won = false;
+  app.setScreen('flirt_result');
+  app.handleKeyAction('fire'); // retry!
+  assert.equal(app.state.screen, 'flirt');
+  app.world.activeDiaState.won = true;
+  app.setScreen('flirt_result');
+  app.handleKeyAction('fire'); // exit to gameplay on win
+  assert.equal(app.state.screen, 'gameplay');
+
+  // 6. About smooth scroll
+  app.setScreen('about');
+  const y0 = app.state.aboutScrollY;
+  app._tick(66);
+  assert.ok(app.state.aboutScrollY > y0);
+});

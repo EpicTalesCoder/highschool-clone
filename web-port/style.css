@@ -48,8 +48,10 @@ html, body {
 
 #game {
   display: block;
-  width: 384px;
-  height: 454px;
+  width: 352px;
+  height: 416px;
+  max-width: calc(100vw - 32px);
+  aspect-ratio: 176 / 208;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   background: #0d0e15;
@@ -57,24 +59,28 @@ html, body {
 }
 
 .stage.zoom-sm #game {
-  width: 320px;
-  height: 378px;
+  width: 264px;
+  height: 312px;
 }
 
 .stage.zoom-md #game {
-  width: 384px;
-  height: 454px;
+  width: 352px;
+  height: 416px;
 }
 
 .stage.zoom-lg #game {
-  width: 458px;
-  height: 541px;
+  width: 440px;
+  height: 520px;
 }
 
-@media (max-width: 600px), (max-height: 760px) {
-  #game {
-    width: 320px;
-    height: 378px;
+@media (max-width: 520px) {
+  .stage:not(.zoom-sm):not(.zoom-md):not(.zoom-lg) #game {
+    width: 264px;
+    height: 312px;
+  }
+  .stage.zoom-lg #game {
+    width: min(440px, calc(100vw - 32px));
+    height: auto;
   }
 }
 
@@ -152,6 +158,19 @@ button:disabled {
 .keypad-drawer .fire-btn {
   background: var(--accent);
   border-color: #ffe082;
+}
+
+.t9-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(56px, 1fr));
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.t9-grid button {
+  min-width: 0;
+  padding: 5px 6px;
+  font-size: 11px;
 }
 
 .mp-modal {

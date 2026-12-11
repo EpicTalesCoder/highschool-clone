@@ -13,6 +13,28 @@ import {
 import { DialogueVM } from './dialogue-vm.js';
 
 const TICK_MS = 66; // g.java:14 fixed 66ms logic tick
+const T9_COMMIT_MS = 800; // f.java:5256 800ms T9 letter commit timeout
+const T9_MAP = {
+  num2: 'ABC',
+  num3: 'DEF',
+  num4: 'GHI',
+  num5: 'JKL',
+  num6: 'MNO',
+  num7: 'PQRS',
+  num8: 'TUV',
+  num9: 'WXYZ',
+};
+
+const SCREEN_TO_BL = {
+  gameplay: 0,
+  dialogue_box: 1,
+  cutscene: 2,
+  yearbook: 5,
+  flirt: 7,
+  flirt_result: 8,
+  level_up: 9,
+  ending_credits: 27,
+};
 
 export class HighschoolApp {
   constructor() {
@@ -25,25 +47,76 @@ export class HighschoolApp {
     this.save = loadSaveData();
     this.i18n.setLang(this.save.lang || 'en');
     this.audio.setEnabled(this.save.soundOn !== false);
+    this.tipsOn = this.save.tipsOn !== false;
+    this.zoomMode = ['sm', 'md', 'lg'].includes(this.save.zoomMode) ? this.save.zoomMode : 'md';
 
-    // UI state
+    // UI state (aligned with f.java states F..X and bL sub-states)
     this.state = {
-      screen: 'splash', // splash | title | main_menu | char_select | chapter_select | chapter_intro | gameplay | flirt | flirt_result | level_up | yearbook | pause | minimap | conversations | options | help | about | mp_flirt
+      screen: 'splash', // splash | title | main_menu | char_select | chapter_select | chapter_intro | gameplay | dialogue_box | cutscene | flirt | flirt_result | level_up | ending_credits | yearbook | pause | minimap | conversations | options | help | about | confirm | mp_flirt
+      bL: 0,
       prevScreen: 'main_menu',
-      splashTimerMs: 1200,
+      splashTimerMs: 1400,
       menuIdx: 0,
       menuItems: [],
+      // Character select & T9/keyboard name entry (J/R)
+      charSubMode: 'gender', // 'gender' | 'name'
       draftGender: this.save.gender || 0,
       draftName: this.save.playerName || 'Lena',
+      draftNamePristine: true,
+      t9PendingChar: '',
+      t9PendingKey: '',
+      t9PendingIdx: 0,
+      t9TimerMs: 0,
+      // Chapter select & intro (L/H)
       chapterCursor: this.save.chapterIdx || 0,
+      chapterScroll: 0,
+      loadingPhase: 'chapter', // 'boot' | 'chapter' | 'room' | 'menu'
+      loadingProgress: 1,
+      loadingReady: true,
+      loadingText: '',
+      // Flirt / Dialogue
       choiceCursor: 0,
+      choiceRects: [],
+      flirtRetryPending: false,
+      // Level up & Ending (bL=9, bL=27)
+      levelUpTimerMs: 0,
+      levelUpReturnScreen: 'flirt_result',
+      endingState: {
+        scrollY: 0,
+        creditsDone: false,
+        gradeIdx: 0,
+        animPhase: 0,
+        timerMs: 0,
+        fast: false,
+      },
+      // Yearbook
       yearbookIdx: 0,
-      pauseTab: 0,
+      yearbookReturnScreen: 'main_menu',
+      // Pause Phone (N)
+      pauseTabIdx: 0,
+      pauseTab: 0, // backward-compatible alias
+      pauseCursor: 0,
+      pauseMenuItems: ['resume', 'options', 'help', 'main_menu'],
+      // Minimap (Q)
+      minimapCamX: 0,
+      minimapCamY: 0,
+      minimapTutorialIdx: 0,
+      // Conversations (R)
       convCursor: 0,
       convReplayMode: false,
+      // Options (K/V)
       optionCursor: 0,
       optionRows: [],
+      optionsInGame: false,
+      // Help (S)
       helpPage: 0,
+      helpReturnScreen: 'main_menu',
+      // About (O)
+      aboutScrollY: 0,
+      aboutFastScroll: false,
+      // Confirmation modal (T)
+      confirmModal: null,
+      // Multiplayer
       mpChoiceCursor: 0,
       mpState: null,
     };
@@ -77,6 +150,41 @@ export class HighschoolApp {
     this.roamSyncTimer = 0;
   }
 
+  _tFallback(key, fallback) {
+    const val = this.i18n.t(key);
+    return val && val !== key ? val : fallback;
+  }
+
+  _playBgm(trackId, loop = true) {
+    if (typeof this.audio.playBgm === 'function') {
+      this.audio.playBgm(trackId, loop);
+    } else {
+      this.audio.play(trackId, loop);
+    }
+  }
+
+  _playSfx(trackId) {
+    if (typeof this.audio.playSfx === 'function') {
+      this.audio.playSfx(trackId);
+    } else {
+      this.audio.play(trackId, false);
+    }
+  }
+
+  _getGameplayBgmSlot() {
+    if (typeof this.world.roomMusicSlot === 'function') {
+      return this.world.roomMusicSlot(this.world.roomId);
+    }
+    return this.world.roomId === 5 ? 3 : 2;
+  }
+
+  _getConversationsList() {
+    if (typeof this.world.getConversationsList === 'function') {
+      return this.world.getConversationsList();
+    }
+    return CONVERSATION_LIST;
+  }
+
   async mount(canvasEl) {
     this.canvas = canvasEl;
     this.canvas.width = VIEW_W;
@@ -86,14 +194,11 @@ export class HighschoolApp {
     this.fonts = loadOriginalFonts(rawPacks['2']);
     this.audio.loadFromPack(rawPacks['4']);
     this.world.initFromRawPacks(rawPacks);
-    this.world.gender = this.save.gender || 0;
-    this.world.playerName = this.save.playerName || 'Lena';
-    this.world.level = this.save.level || 0;
-    this.world.xp = this.save.xp || 0;
-    this.world.popularity = this.save.popularity || 20;
-    this.world.completedDia = new Set(this.save.completedDia || []);
+    this._applySaveToWorld(this.save);
+    if ('tipsOn' in this.world) this.world.tipsOn = this.tipsOn;
 
     this.renderer = new OriginalRenderer(this.canvas, this.world, this.fonts, this.i18n);
+    this._applyZoomClass();
     this._rebuildMenus();
     this._bindDomControls();
     this._bindKeyboard();
@@ -102,7 +207,7 @@ export class HighschoolApp {
     // Auto-join from ?mp=HSxxxx URL param
     const urlRoom = parseMpUrlParam();
     if (urlRoom) {
-      this.state.screen = 'main_menu';
+      this.setScreen('main_menu');
       this.openMpLobby(true);
       const joinInput = document.getElementById('mp-join-code');
       if (joinInput) joinInput.value = urlRoom;
@@ -114,20 +219,46 @@ export class HighschoolApp {
     this._startLoop();
   }
 
-  _persistSave() {
-    saveGameData({
-      hasSave: true,
+  _applySaveToWorld(save) {
+    if (!save) return;
+    if (typeof this.world.restoreState === 'function') {
+      this.world.restoreState(save);
+      return;
+    }
+    this.world.gender = save.gender || 0;
+    this.world.playerName = save.playerName || (this.world.gender === 0 ? 'Lena' : 'Ben');
+    this.world.level = save.level || 0;
+    this.world.xp = save.xp || 0;
+    this.world.popularity = save.popularity || 20;
+    this.world.completedDia = new Set(save.completedDia || []);
+    if (Array.isArray(save.inventory) && Array.isArray(this.world.inventory)) {
+      this.world.inventory = [...save.inventory];
+    }
+  }
+
+  _persistSave(hasSaveFlag = this.save?.hasSave) {
+    const serialized = typeof this.world.serializeState === 'function' ? this.world.serializeState() : {};
+    const payload = {
+      ...serialized,
+      version: 2,
+      hasSave: hasSaveFlag !== undefined ? !!hasSaveFlag : true,
       gender: this.world.gender,
       playerName: this.world.playerName,
       chapterIdx: this.world.chapterIdx,
       roomId: this.world.roomId,
+      playerX: serialized.playerX ?? this.world.player?.x,
+      playerY: serialized.playerY ?? this.world.player?.y,
+      playerDir: serialized.playerDir ?? this.world.player?.dir,
       level: this.world.level,
       xp: this.world.xp,
       popularity: this.world.popularity,
-      completedDia: Array.from(this.world.completedDia),
+      completedDia: Array.from(this.world.completedDia || []),
+      tipsOn: this.tipsOn,
       soundOn: this.audio.enabled,
       lang: this.i18n.lang,
-    });
+      zoomMode: this.zoomMode,
+    };
+    saveGameData(payload);
     this.save = loadSaveData();
   }
 
@@ -149,18 +280,35 @@ export class HighschoolApp {
     this.state.menuItems = items;
     if (this.state.menuIdx >= items.length) this.state.menuIdx = 0;
 
-    this.state.optionRows = [
-      { id: 'sound', label: this.i18n.t('optSound'), value: this.audio.enabled ? this.i18n.t('on') : this.i18n.t('off') },
-      { id: 'lang', label: this.i18n.t('optLang'), value: this.i18n.t('langName') },
-      { id: 'reset', label: this.i18n.t('optReset'), value: '---' },
+    const rows = [
+      {
+        id: 'sound',
+        label: this.i18n.t('optSound'),
+        value: this.audio.enabled ? this.i18n.t('on') : this.i18n.t('off'),
+      },
+      {
+        id: 'tips',
+        label: this._tFallback('optTips', this.i18n.lang === 'vi' ? 'Gợi ý' : 'Tips'),
+        value: this.tipsOn ? this.i18n.t('on') : this.i18n.t('off'),
+      },
+      {
+        id: 'lang',
+        label: this.i18n.t('optLang'),
+        value: this.i18n.t('langName'),
+      },
     ];
+    if (!this.state.optionsInGame) {
+      rows.push({ id: 'reset', label: this.i18n.t('optReset'), value: '---' });
+    }
+    this.state.optionRows = rows;
+    if (this.state.optionCursor >= rows.length) this.state.optionCursor = 0;
   }
 
   toggleLanguage(nextLang = null) {
     if (nextLang) this.i18n.setLang(nextLang);
     else this.i18n.toggleLang();
     this._rebuildMenus();
-    this._persistSave();
+    this._persistSave(this.save?.hasSave);
     this._syncToolbarText();
     this._renderLobbyDom();
     this.markDirty();
@@ -170,23 +318,82 @@ export class HighschoolApp {
     const enabled = next === null ? !this.audio.enabled : !!next;
     this.audio.setEnabled(enabled);
     this._rebuildMenus();
-    this._persistSave();
+    this._persistSave(this.save?.hasSave);
     this._syncToolbarText();
     this.markDirty();
   }
 
+  toggleTips(next = null) {
+    this.tipsOn = next === null ? !this.tipsOn : !!next;
+    if ('tipsOn' in this.world) this.world.tipsOn = this.tipsOn;
+    this._rebuildMenus();
+    this._persistSave(this.save?.hasSave);
+    this.markDirty();
+  }
+
   setScreen(screen) {
-    this.state.prevScreen = this.state.screen;
-    this.state.screen = screen;
-    if (screen === 'main_menu' || screen === 'title') {
-      this.audio.play(0, true);
-    } else if (screen === 'gameplay') {
-      this.audio.play(1, true);
-    } else if (screen === 'flirt' || screen === 'mp_flirt') {
-      this.audio.play(2, true);
+    // Always release held movement directions on screen change so keys never stick
+    this.heldDirs.clear();
+    this.state.aboutFastScroll = false;
+
+    if (this.state.screen !== 'confirm') {
+      this.state.prevScreen = this.state.screen;
     }
+    this.state.screen = screen;
+    if (screen === 'yearbook' && this.state.prevScreen === 'gameplay') {
+      this.state.bL = 5;
+    } else if (screen in SCREEN_TO_BL) {
+      this.state.bL = SCREEN_TO_BL[screen];
+    } else if (screen !== 'pause' && screen !== 'minimap' && screen !== 'confirm') {
+      this.state.bL = 0;
+    }
+
+    // Authentic /4 audio cues per screen/room (f.java:392, 4625, 10843, 11123)
+    if (
+      screen === 'title' || screen === 'main_menu' || screen === 'char_select' ||
+      screen === 'chapter_select' || screen === 'conversations' ||
+      screen === 'about' || screen === 'ending_credits' ||
+      ((screen === 'options' || screen === 'help' || screen === 'yearbook') && !this.state.optionsInGame && this.state.prevScreen !== 'pause')
+    ) {
+      this._playBgm(0, true);
+    } else if (screen === 'gameplay' || screen === 'dialogue_box' || screen === 'cutscene' || screen === 'minimap') {
+      this._playBgm(this._getGameplayBgmSlot(), true);
+    } else if (screen === 'flirt' || screen === 'mp_flirt') {
+      this._playBgm(1, true);
+    } else if (screen === 'chapter_intro') {
+      if (typeof this.audio.stopBgm === 'function') this.audio.stopBgm();
+      else this.audio.stop();
+    }
+
     this._rebuildMenus();
     this.markDirty();
+  }
+
+  openConfirm(type, returnScreen, onConfirm) {
+    const vi = this.i18n.lang === 'vi';
+    const titles = {
+      sound: this._tFallback('optSound', vi ? 'Âm thanh' : 'SOUND'),
+      new_game: this._tFallback('menuNewGame', vi ? 'CHƠI MỚI' : 'NEW GAME'),
+      reset: this._tFallback('optReset', vi ? 'Xóa dữ liệu' : 'RESET GAME'),
+      main_menu: this._tFallback('tabMainMenu', vi ? 'Menu chính' : 'MAIN MENU'),
+      exit: this._tFallback('tabExit', vi ? 'Thoát' : 'EXIT'),
+    };
+    const bodies = {
+      sound: this._tFallback('confirmSound', vi ? 'Bật âm thanh và nhạc nền?' : 'Enable sound and music?'),
+      new_game: this._tFallback('confirmNewGame', vi ? 'Bắt đầu mới sẽ ghi đè dữ liệu đã lưu?' : 'Start a new game? Existing progress will be overwritten.'),
+      reset: this._tFallback('confirmReset', vi ? 'Xóa toàn bộ dữ liệu và tiến trình?' : 'Erase all saved progress and data?'),
+      main_menu: this._tFallback('confirmMainMenu', vi ? 'Về Menu chính? Tiến trình chưa lưu sẽ mất.' : 'Return to Main Menu?'),
+      exit: this._tFallback('confirmExit', vi ? 'Thoát về màn hình tiêu đề?' : 'Exit to Title Screen?'),
+    };
+    this.state.confirmModal = {
+      type,
+      title: titles[type] || 'CONFIRM',
+      body: bodies[type] || 'Are you sure?',
+      cursor: (type === 'sound' || type === 'new_game') ? 0 : 1, // 0=Yes, 1=No
+      returnScreen,
+      onConfirm,
+    };
+    this.setScreen('confirm');
   }
 
   markDirty() {
@@ -215,16 +422,210 @@ export class HighschoolApp {
     this.rafId = requestAnimationFrame(frame);
   }
 
+  _handleWorldTrigger(trigger) {
+    if (!trigger) return;
+    const s = this.state;
+    if (trigger.type === 'flirt') {
+      const ok = this.world.startDiaEncounter(trigger.diaId, trigger.npc || null);
+      if (ok) {
+        this._playSfx(9);
+        s.choiceCursor = 0;
+        s.convReplayMode = false;
+        this.setScreen('flirt');
+      }
+    } else if (trigger.type === 'dialogue' || trigger.type === 'locked_door') {
+      this._playSfx(9);
+      this.setScreen('dialogue_box');
+    } else if (trigger.type === 'pickup') {
+      this._playSfx(11);
+    } else if (trigger.type === 'cutscene') {
+      this.setScreen('cutscene');
+    } else if (trigger.type === 'chapter_complete') {
+      this._playSfx(11);
+      if (trigger.ending) {
+        this._enterEndingCredits();
+      } else {
+        const nextIdx = Math.min(CHAPTERS.length - 1, trigger.nextChapterIdx ?? (this.world.chapterIdx + 1));
+        this.world.chapterIdx = nextIdx;
+        this._persistSave(true);
+        this._enterChapterIntro('chapter');
+      }
+    }
+  }
+
+  _enterChapterIntro(phase = 'chapter') {
+    const s = this.state;
+    s.loadingPhase = phase;
+    s.loadingProgress = 0;
+    s.loadingReady = false;
+    const ch = CHAPTERS[this.world.chapterIdx] || CHAPTERS[0];
+    s.loadingText = this.world.str(ch.introGid || ch.titleGid) || '';
+    this.setScreen('chapter_intro');
+  }
+
+  _enterEndingCredits() {
+    this.state.endingState = {
+      scrollY: 0,
+      creditsDone: false,
+      gradeIdx: Math.min(5, Math.max(0, 5 - Math.floor((this.world.level || 0) / 3))),
+      animPhase: 0,
+      timerMs: 0,
+      fast: false,
+    };
+    this._persistSave(true);
+    this.setScreen('ending_credits');
+  }
+
+  _commitT9Pending() {
+    const s = this.state;
+    if (!s.t9PendingChar) return;
+    const ch = s.draftName.length === 0 ? s.t9PendingChar.toUpperCase() : s.t9PendingChar.toLowerCase();
+    if (s.draftName.length < 8) {
+      s.draftName += ch;
+    }
+    s.t9PendingChar = '';
+    s.t9PendingKey = '';
+    s.t9PendingIdx = 0;
+    s.t9TimerMs = 0;
+  }
+
+  _handleNameT9Key(keyAction) {
+    const s = this.state;
+    const letters = T9_MAP[keyAction];
+    if (!letters) return false;
+    if (s.draftNamePristine) {
+      s.draftName = '';
+      s.draftNamePristine = false;
+    }
+    if (s.t9PendingKey === keyAction && s.t9PendingChar) {
+      s.t9PendingIdx = (s.t9PendingIdx + 1) % letters.length;
+      s.t9PendingChar = letters[s.t9PendingIdx];
+      s.t9TimerMs = T9_COMMIT_MS;
+    } else {
+      this._commitT9Pending();
+      if (s.draftName.length < 8) {
+        s.t9PendingKey = keyAction;
+        s.t9PendingIdx = 0;
+        s.t9PendingChar = letters[0];
+        s.t9TimerMs = T9_COMMIT_MS;
+      }
+    }
+    this.markDirty();
+    return true;
+  }
+
+  _handleNameDirectChar(letter) {
+    const s = this.state;
+    const clean = String(letter || '').replace(/[^a-zA-Z]/g, '');
+    if (!clean) return false;
+    s.charSubMode = 'name';
+    this._commitT9Pending();
+    if (s.draftNamePristine) {
+      s.draftName = '';
+      s.draftNamePristine = false;
+    }
+    if (s.draftName.length < 8) {
+      s.draftName += s.draftName.length === 0 ? clean.toUpperCase() : clean.toLowerCase();
+    }
+    this.markDirty();
+    return true;
+  }
+
+  _backspaceDraftName() {
+    const s = this.state;
+    s.draftNamePristine = false;
+    if (s.t9PendingChar) {
+      s.t9PendingChar = '';
+      s.t9PendingKey = '';
+      s.t9PendingIdx = 0;
+      s.t9TimerMs = 0;
+    } else if (s.draftName.length > 0) {
+      s.draftName = s.draftName.slice(0, -1);
+    } else {
+      s.charSubMode = 'gender';
+      s.draftName = s.draftGender === 0 ? 'Lena' : 'Ben';
+      s.draftNamePristine = true;
+    }
+    this.markDirty();
+  }
+
+  _confirmCharSelect() {
+    const s = this.state;
+    this._commitT9Pending();
+    const trimmed = String(s.draftName || '').trim();
+    const finalName = trimmed.length >= 2 ? trimmed.slice(0, 8) : (s.draftGender === 0 ? 'Lena' : 'Ben');
+    s.draftName = finalName;
+    this._playSfx(11);
+    this.world.gender = s.draftGender;
+    this.world.playerName = finalName;
+    this.world.chapterIdx = 0;
+    this._enterChapterIntro('chapter');
+  }
+
   _tick(dtMs) {
-    if (this.state.screen === 'splash') {
-      this.state.splashTimerMs -= dtMs;
-      if (this.state.splashTimerMs <= 0) {
-        this.state.screen = 'title';
+    const s = this.state;
+
+    if (s.screen === 'splash') {
+      s.splashTimerMs -= dtMs;
+      if (s.splashTimerMs <= 0) {
+        this.setScreen('title');
       }
       return;
     }
 
-    if (this.state.screen === 'gameplay') {
+    if (s.screen === 'chapter_intro') {
+      if (!s.loadingReady) {
+        s.loadingProgress = Math.min(1, s.loadingProgress + dtMs / 450);
+        if (s.loadingProgress >= 1) s.loadingReady = true;
+      }
+      return;
+    }
+
+    if (s.screen === 'char_select' && s.t9TimerMs > 0) {
+      s.t9TimerMs -= dtMs;
+      if (s.t9TimerMs <= 0) {
+        this._commitT9Pending();
+      }
+      return;
+    }
+
+    if (s.screen === 'about') {
+      s.aboutScrollY += s.aboutFastScroll ? 4 : 2;
+      if (s.aboutScrollY > 420) s.aboutScrollY = 0;
+      return;
+    }
+
+    if (s.screen === 'ending_credits') {
+      const es = s.endingState;
+      es.timerMs += dtMs;
+      if (!es.creditsDone) {
+        es.scrollY += es.fast ? 4 : 2;
+        if (es.scrollY >= 380) es.creditsDone = true;
+      } else {
+        es.animPhase = Math.floor(es.timerMs / 500) % 4;
+      }
+      return;
+    }
+
+    if (s.screen === 'level_up') {
+      s.levelUpTimerMs += dtMs;
+      return;
+    }
+
+    if (s.screen === 'cutscene') {
+      if (typeof this.world.stepCutscene === 'function') {
+        const res = this.world.stepCutscene(dtMs, false);
+        if (res?.done) {
+          if (res.nextAction) this._handleWorldTrigger(res.nextAction);
+          else this.setScreen('gameplay');
+        }
+      } else {
+        this.setScreen('gameplay');
+      }
+      return;
+    }
+
+    if (s.screen === 'gameplay') {
       let dx = 0;
       let dy = 0;
       if (this.heldDirs.has('left')) dx -= 1;
@@ -232,9 +633,18 @@ export class HighschoolApp {
       if (this.heldDirs.has('up')) dy -= 1;
       if (this.heldDirs.has('down')) dy += 1;
       const res = this.world.stepWorldTick(dx, dy);
-      if (res.warped) this.audio.play(14, false);
+      if (res.warped) {
+        this._playSfx(14);
+        this._playBgm(this._getGameplayBgmSlot(), true);
+      }
+      if (res.pickedUp) {
+        this._playSfx(11);
+      }
+      if (res.triggerAction) {
+        this._handleWorldTrigger(res.triggerAction);
+      }
 
-      if (this.state.mpState && this.state.mpState.mode === 'roam') {
+      if (s.mpState && s.mpState.mode === 'roam') {
         this.roamSyncTimer += dtMs;
         if (this.roamSyncTimer >= 130) {
           this.roamSyncTimer = 0;
@@ -249,14 +659,29 @@ export class HighschoolApp {
           });
         }
       }
-    } else if (this.state.screen === 'flirt') {
+    } else if (s.screen === 'flirt') {
       if (this.world.flirtStats.timerMs > 0) {
         this.world.flirtStats.timerMs = Math.max(0, this.world.flirtStats.timerMs - dtMs);
       }
     }
   }
 
-  /** Unified J2ME key action dispatcher (press code: up/down/left/right/fire/lsk/rsk/num1..num9/star/pound) */
+  _beginGameplayFromIntro() {
+    this.world.startChapter(this.world.chapterIdx, {
+      gender: this.world.gender,
+      playerName: this.world.playerName,
+    });
+    this._persistSave(true);
+    if (this.world.activeCutscene?.active) {
+      this.setScreen('cutscene');
+    } else if (this.world.activeDialogueBox) {
+      this.setScreen('dialogue_box');
+    } else {
+      this.setScreen('gameplay');
+    }
+  }
+
+  /** Unified J2ME key action dispatcher (up/down/left/right/fire/lsk/rsk/num1..num9/star/pound) */
   handleKeyAction(action) {
     this.audio.unlock();
     this.markDirty();
@@ -269,12 +694,12 @@ export class HighschoolApp {
 
     switch (s.screen) {
       case 'splash':
-        s.screen = 'title';
+        this.setScreen('title');
         return;
 
       case 'title':
         if (action === 'fire' || action === 'lsk' || action === 'num5') {
-          this.audio.play(9, false);
+          this._playSfx(9);
           this.setScreen('main_menu');
         }
         return;
@@ -285,31 +710,54 @@ export class HighschoolApp {
         else if (action === 'fire' || action === 'lsk' || action === 'num5') {
           const item = s.menuItems[s.menuIdx];
           if (!item) return;
-          this.audio.play(9, false);
+          this._playSfx(9);
           if (item.id === 'continue') {
             this.world.startChapter(this.save.chapterIdx || 0, {
               gender: this.save.gender || 0,
               playerName: this.save.playerName || 'Lena',
             });
-            if (this.save.roomId) this.world.enterRoom(this.save.roomId);
+            this._applySaveToWorld(this.save);
+            if (this.save.roomId && this.world.roomId !== this.save.roomId) {
+              this.world.enterRoom(this.save.roomId, this.save.playerX, this.save.playerY);
+            }
             this.setScreen('gameplay');
           } else if (item.id === 'new_game') {
-            s.draftGender = this.world.gender;
-            s.draftName = this.world.playerName;
-            this.setScreen('char_select');
+            const startNew = () => {
+              s.draftGender = this.world.gender;
+              s.draftName = s.draftGender === 0 ? 'Lena' : 'Ben';
+              s.draftNamePristine = true;
+              s.charSubMode = 'gender';
+              s.t9PendingChar = '';
+              s.t9TimerMs = 0;
+              this.setScreen('char_select');
+            };
+            if (this.save.hasSave) {
+              this.openConfirm('new_game', 'main_menu', startNew);
+            } else {
+              startNew();
+            }
           } else if (item.id === 'mp') {
             this.openMpLobby(true);
           } else if (item.id === 'chapters') {
+            s.chapterCursor = Math.min(CHAPTERS.length - 1, Math.max(0, this.world.chapterIdx || 0));
+            s.chapterScroll = Math.max(0, s.chapterCursor - 3);
             this.setScreen('chapter_select');
           } else if (item.id === 'yearbook') {
+            s.yearbookReturnScreen = 'main_menu';
             this.setScreen('yearbook');
           } else if (item.id === 'conversations') {
             this.setScreen('conversations');
           } else if (item.id === 'options') {
+            s.optionsInGame = false;
+            s.optionCursor = 0;
             this.setScreen('options');
           } else if (item.id === 'help') {
+            s.helpPage = 0;
+            s.helpReturnScreen = 'main_menu';
             this.setScreen('help');
           } else if (item.id === 'about') {
+            s.aboutScrollY = 0;
+            s.aboutFastScroll = false;
             this.setScreen('about');
           }
         } else if (action === 'rsk') {
@@ -318,39 +766,71 @@ export class HighschoolApp {
         return;
 
       case 'char_select':
-        if (action === 'left' || action === 'right') {
-          s.draftGender = s.draftGender === 0 ? 1 : 0;
-          s.draftName = s.draftGender === 0 ? 'Lena' : 'Ben';
-        } else if (action === 'fire' || action === 'lsk' || action === 'num5') {
-          this.audio.play(11, false);
-          this.world.gender = s.draftGender;
-          this.world.playerName = s.draftName;
-          this.world.chapterIdx = 0;
-          this.setScreen('chapter_intro');
-        } else if (action === 'rsk') {
-          this.setScreen('main_menu');
+        if (s.charSubMode === 'name') {
+          if (action in T9_MAP) {
+            this._handleNameT9Key(action);
+            return;
+          }
+          if (action === 'rsk') {
+            this._backspaceDraftName();
+            return;
+          }
+          if (action === 'up') {
+            this._commitT9Pending();
+            s.charSubMode = 'gender';
+            return;
+          }
+          if (action === 'fire' || action === 'lsk') {
+            this._confirmCharSelect();
+            return;
+          }
+        } else {
+          if (action === 'left' || action === 'right') {
+            s.draftGender = s.draftGender === 0 ? 1 : 0;
+            if (s.draftNamePristine || s.draftName === 'Lena' || s.draftName === 'Ben') {
+              s.draftName = s.draftGender === 0 ? 'Lena' : 'Ben';
+              s.draftNamePristine = true;
+            }
+          } else if (action === 'down') {
+            s.charSubMode = 'name';
+          } else if (action === 'num2' || action === 'num3' || action === 'num4' || action === 'num6' || action === 'num7' || action === 'num8' || action === 'num9') {
+            s.charSubMode = 'name';
+            this._handleNameT9Key(action);
+          } else if (action === 'fire' || action === 'lsk' || action === 'num5') {
+            this._confirmCharSelect();
+          } else if (action === 'rsk') {
+            this.setScreen('main_menu');
+          }
         }
         return;
 
-      case 'chapter_select':
-        if (action === 'up') s.chapterCursor = (s.chapterCursor - 1 + CHAPTERS.length) % CHAPTERS.length;
-        else if (action === 'down') s.chapterCursor = (s.chapterCursor + 1) % CHAPTERS.length;
-        else if (action === 'fire' || action === 'lsk' || action === 'num5') {
+      case 'chapter_select': {
+        const total = Math.max(1, CHAPTERS.length);
+        const visible = 5;
+        if (action === 'up') {
+          s.chapterCursor = (s.chapterCursor - 1 + total) % total;
+        } else if (action === 'down') {
+          s.chapterCursor = (s.chapterCursor + 1) % total;
+        } else if (action === 'fire' || action === 'lsk' || action === 'num5') {
+          this._playSfx(9);
           this.world.chapterIdx = s.chapterCursor;
-          this.setScreen('chapter_intro');
+          this._enterChapterIntro('chapter');
+          return;
         } else if (action === 'rsk') {
           this.setScreen('main_menu');
+          return;
         }
+        if (s.chapterCursor < s.chapterScroll) s.chapterScroll = s.chapterCursor;
+        else if (s.chapterCursor >= s.chapterScroll + visible) s.chapterScroll = s.chapterCursor - visible + 1;
         return;
+      }
 
       case 'chapter_intro':
         if (action === 'fire' || action === 'lsk' || action === 'num5') {
-          this.world.startChapter(this.world.chapterIdx, {
-            gender: this.world.gender,
-            playerName: this.world.playerName,
-          });
-          this._persistSave();
-          this.setScreen('gameplay');
+          s.loadingProgress = 1;
+          s.loadingReady = true;
+          this._playSfx(9);
+          this._beginGameplayFromIntro();
         } else if (action === 'rsk') {
           this.setScreen('main_menu');
         }
@@ -358,19 +838,61 @@ export class HighschoolApp {
 
       case 'gameplay':
         if (action === 'fire' || action === 'num5') {
-          const npc = this.world.findNearbyNpc(38) || this.world.npcs[0];
-          if (npc && this.world.startDiaEncounter(npc.diaId, npc)) {
-            this.audio.play(9, false);
-            s.choiceCursor = 0;
-            s.convReplayMode = false;
-            this.setScreen('flirt');
+          if (typeof this.world.interact === 'function') {
+            const res = this.world.interact();
+            this._handleWorldTrigger(res);
+          } else {
+            const npc = this.world.findNearbyNpc(38);
+            if (npc && this.world.startDiaEncounter(npc.diaId, npc)) {
+              this._playSfx(9);
+              s.choiceCursor = 0;
+              s.convReplayMode = false;
+              this.setScreen('flirt');
+            }
           }
         } else if (action === 'lsk') {
+          s.minimapCamX = 0;
+          s.minimapCamY = 0;
           this.setScreen('minimap');
         } else if (action === 'rsk') {
+          s.pauseTabIdx = 0;
+          s.pauseTab = 0;
+          s.pauseCursor = 0;
           this.setScreen('pause');
-        } else if (action === 'num1' || action === 'num3' || action === 'num7' || action === 'num9') {
-          // Quick portal cycle helper via corner keys if desired
+        } else if (action === 'num7' && s.mpState?.mode === 'roam') {
+          this.mp.sendChat('Hey!', true);
+        }
+        return;
+
+      case 'dialogue_box':
+        if (action === 'fire' || action === 'lsk' || action === 'num5') {
+          this._playSfx(9);
+          if (typeof this.world.advanceDialogueBox === 'function') {
+            const res = this.world.advanceDialogueBox();
+            if (res?.done) {
+              if (res.nextAction) this._handleWorldTrigger(res.nextAction);
+              else this.setScreen('gameplay');
+            }
+          } else {
+            this.setScreen('gameplay');
+          }
+        } else if (action === 'rsk') {
+          if (this.world.activeDialogueBox) this.world.activeDialogueBox = null;
+          this.setScreen('gameplay');
+        }
+        return;
+
+      case 'cutscene':
+        if (action === 'fire' || action === 'lsk' || action === 'num5' || action === 'rsk') {
+          if (typeof this.world.stepCutscene === 'function') {
+            const res = this.world.stepCutscene(0, true);
+            if (res?.done) {
+              if (res.nextAction) this._handleWorldTrigger(res.nextAction);
+              else this.setScreen('gameplay');
+            }
+          } else {
+            this.setScreen('gameplay');
+          }
         }
         return;
 
@@ -382,16 +904,24 @@ export class HighschoolApp {
         } else if (action === 'down' && nChoices > 0) {
           s.choiceCursor = (s.choiceCursor + 1) % nChoices;
         } else if (action === 'fire' || action === 'lsk' || action === 'num5') {
-          this.audio.play(9, false);
+          this._playSfx(9);
           const res = this.world.advanceOrPickDia(nChoices > 0 ? s.choiceCursor : -1);
           s.choiceCursor = 0;
           if (res.done) {
-            this._persistSave();
+            if (s.convReplayMode) {
+              this._playSfx(res.won ? 11 : 14);
+              this.setScreen('flirt_result');
+              return;
+            }
+            this._persistSave(true);
             if (res.leveled) {
-              this.audio.play(11, false);
+              this._playSfx(11);
+              s.levelUpTimerMs = 0;
+              s.levelUpReturnScreen = 'flirt_result';
               this.setScreen('level_up');
             } else {
-              this.audio.play(res.won ? 11 : 14, false);
+              this._playSfx(res.won ? 11 : 14);
+              s.flirtRetryPending = !res.won;
               this.setScreen('flirt_result');
             }
           }
@@ -401,15 +931,46 @@ export class HighschoolApp {
         return;
       }
 
-      case 'flirt_result':
-        if (action === 'fire' || action === 'lsk' || action === 'num5' || action === 'rsk') {
+      case 'flirt_result': {
+        const won = !!this.world.activeDiaState?.won;
+        if (action === 'rsk') {
           this.setScreen(s.convReplayMode ? 'conversations' : 'gameplay');
+          return;
+        }
+        if (action === 'fire' || action === 'lsk' || action === 'num5') {
+          if (!won && !s.convReplayMode && this.world.activeDiaId >= 0) {
+            // f.java:4334-4336: Flirt fail -> retry persuasion (bL = 7)
+            this._playSfx(9);
+            this.world.startDiaEncounter(this.world.activeDiaId, this.world.activeNpc);
+            s.choiceCursor = 0;
+            s.flirtRetryPending = false;
+            this.setScreen('flirt');
+          } else {
+            this.setScreen(s.convReplayMode ? 'conversations' : 'gameplay');
+            if (won && !s.convReplayMode && typeof this.world.checkChapterComplete === 'function') {
+              const chRes = this.world.checkChapterComplete();
+              if (chRes) this._handleWorldTrigger(chRes);
+            }
+          }
         }
         return;
+      }
 
       case 'level_up':
         if (action === 'fire' || action === 'lsk' || action === 'num5' || action === 'rsk') {
-          this.setScreen('flirt_result');
+          this.setScreen(s.levelUpReturnScreen || 'flirt_result');
+        }
+        return;
+
+      case 'ending_credits':
+        if (action === 'down') {
+          s.endingState.fast = true;
+        } else if (action === 'fire' || action === 'lsk' || action === 'num5' || action === 'rsk') {
+          if (!s.endingState.creditsDone) {
+            s.endingState.creditsDone = true;
+          } else {
+            this.setScreen('main_menu');
+          }
         }
         return;
 
@@ -418,18 +979,55 @@ export class HighschoolApp {
         else if (action === 'right' || action === 'down' || action === 'fire' || action === 'num5') {
           s.yearbookIdx = (s.yearbookIdx + 1) % YEARBOOK_COUNT;
         } else if (action === 'rsk') {
-          this.setScreen(s.prevScreen === 'pause' ? 'pause' : 'main_menu');
+          this.setScreen(s.yearbookReturnScreen || (s.prevScreen === 'pause' ? 'pause' : 'main_menu'));
         }
         return;
 
-      case 'pause':
-        if (action === 'left') s.pauseTab = (s.pauseTab + 3) % 4;
-        else if (action === 'right') s.pauseTab = (s.pauseTab + 1) % 4;
-        else if (action === 'fire' || action === 'lsk' || action === 'num5') {
-          if (s.pauseTab === 2) this.setScreen('yearbook');
-          else if (s.pauseTab === 3) {
-            this._persistSave();
-            this.setScreen('main_menu');
+      case 'pause': {
+        const friendsCount = Math.max(1, this.world.friends?.length || YEARBOOK_COUNT);
+        if (action === 'left') {
+          s.pauseTabIdx = (s.pauseTabIdx + 3) % 4;
+          s.pauseTab = s.pauseTabIdx;
+          s.pauseCursor = 0;
+        } else if (action === 'right') {
+          s.pauseTabIdx = (s.pauseTabIdx + 1) % 4;
+          s.pauseTab = s.pauseTabIdx;
+          s.pauseCursor = 0;
+        } else if (action === 'up') {
+          const maxLen = s.pauseTabIdx === 0 ? Math.max(1, this.world.objectives?.length || 1)
+            : s.pauseTabIdx === 1 ? Math.max(1, this.world.inventory?.length || 1)
+            : s.pauseTabIdx === 2 ? friendsCount
+            : s.pauseMenuItems.length;
+          s.pauseCursor = (s.pauseCursor - 1 + maxLen) % maxLen;
+        } else if (action === 'down') {
+          const maxLen = s.pauseTabIdx === 0 ? Math.max(1, this.world.objectives?.length || 1)
+            : s.pauseTabIdx === 1 ? Math.max(1, this.world.inventory?.length || 1)
+            : s.pauseTabIdx === 2 ? friendsCount
+            : s.pauseMenuItems.length;
+          s.pauseCursor = (s.pauseCursor + 1) % maxLen;
+        } else if (action === 'fire' || action === 'lsk' || action === 'num5') {
+          if (s.pauseTabIdx === 2) {
+            s.yearbookIdx = s.pauseCursor % YEARBOOK_COUNT;
+            s.yearbookReturnScreen = 'pause';
+            this.setScreen('yearbook');
+          } else if (s.pauseTabIdx === 3) {
+            const choice = s.pauseMenuItems[s.pauseCursor] || 'main_menu';
+            if (choice === 'resume') {
+              this.setScreen('gameplay');
+            } else if (choice === 'options') {
+              s.optionsInGame = true;
+              s.optionCursor = 0;
+              this.setScreen('options');
+            } else if (choice === 'help') {
+              s.helpPage = 0;
+              s.helpReturnScreen = 'pause';
+              this.setScreen('help');
+            } else if (choice === 'main_menu') {
+              this.openConfirm('main_menu', 'pause', () => {
+                this._persistSave(true);
+                this.setScreen('main_menu');
+              });
+            }
           } else {
             this.setScreen('gameplay');
           }
@@ -437,21 +1035,29 @@ export class HighschoolApp {
           this.setScreen('gameplay');
         }
         return;
+      }
 
       case 'minimap':
-        if (action === 'lsk' || action === 'rsk' || action === 'fire' || action === 'num5') {
+        if (action === 'left') s.minimapCamX = Math.max(0, s.minimapCamX - 16);
+        else if (action === 'right') s.minimapCamX += 16;
+        else if (action === 'up') s.minimapCamY = Math.max(0, s.minimapCamY - 16);
+        else if (action === 'down') s.minimapCamY += 16;
+        else if (action === 'lsk' || action === 'rsk' || action === 'fire' || action === 'num5') {
           this.setScreen('gameplay');
         }
         return;
 
-      case 'conversations':
-        if (action === 'up') s.convCursor = (s.convCursor - 1 + CONVERSATION_LIST.length) % CONVERSATION_LIST.length;
-        else if (action === 'down') s.convCursor = (s.convCursor + 1) % CONVERSATION_LIST.length;
+      case 'conversations': {
+        const list = this._getConversationsList();
+        if (action === 'up') s.convCursor = (s.convCursor - 1 + list.length) % list.length;
+        else if (action === 'down') s.convCursor = (s.convCursor + 1) % list.length;
         else if (action === 'num7') {
           this.world.gender = this.world.gender === 0 ? 1 : 0;
+          this._playSfx(9);
         } else if (action === 'fire' || action === 'lsk' || action === 'num5') {
-          const c = CONVERSATION_LIST[s.convCursor];
-          if (c && this.world.startDiaEncounter(c.diaId, { archetype: 2 + (c.npcIdx % 5), variant: c.npcIdx, name: c.titleEn })) {
+          const c = list[s.convCursor];
+          if (c && this.world.startDiaEncounter(c.diaId, { archetype: 2 + ((c.npcIdx ?? 1) % 5), variant: c.npcIdx ?? 1, name: c.titleEn })) {
+            this._playSfx(9);
             s.choiceCursor = 0;
             s.convReplayMode = true;
             this.setScreen('flirt');
@@ -460,38 +1066,88 @@ export class HighschoolApp {
           this.setScreen('main_menu');
         }
         return;
+      }
 
       case 'options':
         if (action === 'up') s.optionCursor = (s.optionCursor - 1 + s.optionRows.length) % s.optionRows.length;
         else if (action === 'down') s.optionCursor = (s.optionCursor + 1) % s.optionRows.length;
         else if (action === 'fire' || action === 'lsk' || action === 'left' || action === 'right' || action === 'num5') {
           const row = s.optionRows[s.optionCursor];
-          if (row?.id === 'sound') this.toggleSound();
-          else if (row?.id === 'lang') this.toggleLanguage();
-          else if (row?.id === 'reset') {
-            clearSaveData();
-            this.save = loadSaveData();
-            this.world.completedDia.clear();
-            this.world.level = 0;
-            this.world.xp = 0;
-            this.world.popularity = 20;
-            this._rebuildMenus();
-            s.optionRows[2].value = this.i18n.t('resetDone');
+          if (row?.id === 'sound') {
+            this.toggleSound();
+          } else if (row?.id === 'tips') {
+            this.toggleTips();
+          } else if (row?.id === 'lang') {
+            this.toggleLanguage();
+          } else if (row?.id === 'reset') {
+            this.openConfirm('reset', 'options', () => {
+              clearSaveData(undefined, { preserveSettings: true });
+              // Ensure settings persist even if legacy clearSaveData wiped the key
+              saveGameData({
+                hasSave: false,
+                soundOn: this.audio.enabled,
+                tipsOn: this.tipsOn,
+                lang: this.i18n.lang,
+                zoomMode: this.zoomMode,
+              });
+              this.save = loadSaveData();
+              this.world.completedDia.clear();
+              this.world.level = 0;
+              this.world.xp = 0;
+              this.world.popularity = 20;
+              this.world.chapterIdx = 0;
+              if (Array.isArray(this.world.inventory)) this.world.inventory = [];
+              if (Array.isArray(this.world.objectives)) this.world.objectives = [];
+              if ('unlockedChapterMax' in this.world) this.world.unlockedChapterMax = 0;
+              this.setScreen('options');
+              const resetRow = this.state.optionRows.find((r) => r.id === 'reset');
+              if (resetRow) resetRow.value = this.i18n.t('resetDone');
+            });
           }
         } else if (action === 'rsk') {
-          this.setScreen('main_menu');
+          const ret = s.optionsInGame ? 'pause' : 'main_menu';
+          s.optionsInGame = false;
+          this.setScreen(ret);
         }
         return;
 
       case 'help':
         if (action === 'left' || action === 'up') s.helpPage = (s.helpPage + 4) % 5;
         else if (action === 'right' || action === 'down' || action === 'fire' || action === 'num5') s.helpPage = (s.helpPage + 1) % 5;
-        else if (action === 'rsk') this.setScreen('main_menu');
+        else if (action === 'rsk') {
+          this.setScreen(s.helpReturnScreen || 'main_menu');
+        }
         return;
 
       case 'about':
-        if (action === 'fire' || action === 'rsk' || action === 'num5') this.setScreen('main_menu');
+        if (action === 'down') s.aboutScrollY = (s.aboutScrollY + 18) % 420;
+        else if (action === 'up') s.aboutScrollY = Math.max(0, s.aboutScrollY - 18);
+        else if (action === 'fire' || action === 'rsk' || action === 'num5') this.setScreen('main_menu');
         return;
+
+      case 'confirm': {
+        const cm = s.confirmModal;
+        if (!cm) {
+          this.setScreen('main_menu');
+          return;
+        }
+        if (action === 'left' || action === 'right' || action === 'up' || action === 'down') {
+          cm.cursor = cm.cursor === 0 ? 1 : 0;
+        } else if (action === 'fire' || action === 'lsk' || action === 'num5') {
+          this._playSfx(9);
+          const fn = cm.onConfirm;
+          const ret = cm.returnScreen || 'main_menu';
+          const yes = cm.cursor === 0;
+          s.confirmModal = null;
+          if (yes && typeof fn === 'function') fn();
+          else this.setScreen(ret);
+        } else if (action === 'rsk') {
+          const ret = cm.returnScreen || 'main_menu';
+          s.confirmModal = null;
+          this.setScreen(ret);
+        }
+        return;
+      }
 
       case 'mp_flirt': {
         const mp = s.mpState;
@@ -508,7 +1164,7 @@ export class HighschoolApp {
         if (action === 'up' && nC > 0) s.mpChoiceCursor = (s.mpChoiceCursor - 1 + nC) % nC;
         else if (action === 'down' && nC > 0) s.mpChoiceCursor = (s.mpChoiceCursor + 1) % nC;
         else if ((action === 'fire' || action === 'lsk' || action === 'num5') && nC > 0) {
-          this.audio.play(9, false);
+          this._playSfx(9);
           this.mp.sendMatchAction({
             type: 'flirt_pick',
             roundIdx: mp.roundIdx,
@@ -530,6 +1186,16 @@ export class HighschoolApp {
       ArrowUp: 'up', KeyW: 'up', Numpad2: 'up', Digit2: 'up',
       ArrowDown: 'down', KeyS: 'down', Numpad8: 'down', Digit8: 'down',
     };
+    const codeToT9 = {
+      Digit2: 'num2', Numpad2: 'num2',
+      Digit3: 'num3', Numpad3: 'num3',
+      Digit4: 'num4', Numpad4: 'num4',
+      Digit5: 'num5', Numpad5: 'num5',
+      Digit6: 'num6', Numpad6: 'num6',
+      Digit7: 'num7', Numpad7: 'num7',
+      Digit8: 'num8', Numpad8: 'num8',
+      Digit9: 'num9', Numpad9: 'num9',
+    };
     const codeToAction = {
       ...codeToDir,
       Enter: 'fire', Space: 'fire', NumpadEnter: 'fire', Digit5: 'fire', Numpad5: 'fire',
@@ -540,29 +1206,85 @@ export class HighschoolApp {
       NumpadMultiply: 'star', Minus: 'star',
     };
 
+    const clearHeld = () => {
+      this.heldDirs.clear();
+      this.state.aboutFastScroll = false;
+    };
+
+    window.addEventListener('blur', clearHeld);
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          clearHeld();
+          this.audio.pause?.();
+        } else {
+          this.audio.resume?.();
+        }
+      });
+    }
+
+    window.addEventListener('beforeunload', () => {
+      if (this.mp?.roomCode) this.mp.leaveRoom({ unloading: true });
+    });
+
     window.addEventListener('keydown', (e) => {
-      const tag = document.activeElement?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      const ae = document.activeElement;
+      const tag = ae?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || ae?.isContentEditable) return;
       if (this.mpLobbyOpen && e.code !== 'Escape') return;
       if (this.mpLobbyOpen && e.code === 'Escape') {
         this.openMpLobby(false);
         return;
       }
 
+      // Character Name Entry: direct keyboard A-Z + T9 2-9 + Backspace
+      if (this.state.screen === 'char_select') {
+        if (e.code === 'Backspace') {
+          e.preventDefault();
+          if (this.state.charSubMode !== 'name') this.state.charSubMode = 'name';
+          this._backspaceDraftName();
+          return;
+        }
+        if (this.state.charSubMode === 'name' && (e.code in codeToT9) && !e.repeat) {
+          e.preventDefault();
+          this.handleKeyAction(codeToT9[e.code]);
+          return;
+        }
+        if (/^Key[A-Z]$/.test(e.code) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          // In gender mode, keep A/D/W/S/Q/E as navigation unless already in name mode
+          const navKeys = new Set(['KeyA', 'KeyD', 'KeyW', 'KeyS', 'KeyQ', 'KeyE']);
+          if (this.state.charSubMode === 'name' || !navKeys.has(e.code)) {
+            e.preventDefault();
+            this._handleNameDirectChar(e.key);
+            return;
+          }
+        }
+      }
+
       const dir = codeToDir[e.code];
       if (dir) {
         this.heldDirs.add(dir);
+        if (this.state.screen === 'about' && dir === 'down') {
+          this.state.aboutFastScroll = true;
+        }
       }
+
       const act = codeToAction[e.code];
       if (act) {
         e.preventDefault();
+        // Prevent accidental double-confirmations from key repeat on non-navigation actions
+        const isConfirmOrToggle = act === 'fire' || act === 'lsk' || act === 'rsk' || act === 'num5' || act === 'star' || act === 'num7';
+        if (e.repeat && isConfirmOrToggle) return;
         this.handleKeyAction(act);
       }
     });
 
     window.addEventListener('keyup', (e) => {
       const dir = codeToDir[e.code];
-      if (dir) this.heldDirs.delete(dir);
+      if (dir) {
+        this.heldDirs.delete(dir);
+        if (dir === 'down') this.state.aboutFastScroll = false;
+      }
     });
   }
 
@@ -580,19 +1302,47 @@ export class HighschoolApp {
     });
   }
 
+  _hitTestChoice(choices, startY, cw, gx, gy) {
+    const s = this.state;
+    if (Array.isArray(s.choiceRects) && s.choiceRects.length === choices.length) {
+      for (let i = 0; i < s.choiceRects.length; i++) {
+        const r = s.choiceRects[i];
+        if (r && gx >= r.x && gx <= r.x + r.w && gy >= r.y && gy <= r.y + r.h) {
+          return i;
+        }
+      }
+    }
+    let y = startY;
+    for (let i = 0; i < choices.length; i++) {
+      const lines = this.fonts?.small ? this.fonts.small.wrapText(choices[i].text, cw - 28) : [choices[i].text];
+      const h = Math.min(3, Math.max(1, lines.length)) * 9 + 6;
+      if (gy >= y && gy <= y + h + 3) return i;
+      y += h + 3;
+    }
+    return -1;
+  }
+
   handleCanvasTap(gx, gy) {
     const s = this.state;
     const cw = this.canvas?.width || VIEW_W;
     const ch = this.canvas?.height || VIEW_H;
+
     // Bottom softkeys bar
     if (gy >= ch - 15) {
       this.handleKeyAction(gx < cw / 2 ? 'lsk' : 'rsk');
       return;
     }
-    if (s.screen === 'title' || s.screen === 'splash' || s.screen === 'chapter_intro' || s.screen === 'flirt_result' || s.screen === 'level_up') {
+
+    if (
+      s.screen === 'title' || s.screen === 'splash' ||
+      s.screen === 'chapter_intro' || s.screen === 'flirt_result' ||
+      s.screen === 'level_up' || s.screen === 'dialogue_box' ||
+      s.screen === 'cutscene' || s.screen === 'ending_credits'
+    ) {
       this.handleKeyAction('fire');
       return;
     }
+
     if (s.screen === 'main_menu') {
       const idx = Math.floor((gy - 38) / 17);
       if (idx >= 0 && idx < s.menuItems.length) {
@@ -601,20 +1351,63 @@ export class HighschoolApp {
       }
       return;
     }
+
     if (s.screen === 'char_select') {
-      s.draftGender = gx < VIEW_W / 2 ? 0 : 1;
-      s.draftName = s.draftGender === 0 ? 'Lena' : 'Ben';
-      if (gy > 140) this.handleKeyAction('fire');
+      if (gy <= 140) {
+        s.draftGender = gx < cw / 2 ? 0 : 1;
+        s.draftName = s.draftGender === 0 ? 'Lena' : 'Ben';
+        s.draftNamePristine = true;
+        s.charSubMode = 'gender';
+      } else {
+        s.charSubMode = s.charSubMode === 'name' ? 'gender' : 'name';
+      }
+      this.markDirty();
       return;
     }
+
     if (s.screen === 'chapter_select') {
-      const idx = Math.floor((gy - 32) / 24);
-      if (idx >= 0 && idx < CHAPTERS.length) {
+      const row = Math.floor((gy - 32) / 26);
+      const idx = s.chapterScroll + row;
+      if (row >= 0 && idx >= 0 && idx < CHAPTERS.length) {
         s.chapterCursor = idx;
         this.handleKeyAction('fire');
       }
       return;
     }
+
+    if (s.screen === 'pause') {
+      if (gy >= 32 && gy <= 50) {
+        const tabIdx = Math.max(0, Math.min(3, Math.floor((gx - 6) / 41)));
+        s.pauseTabIdx = tabIdx;
+        s.pauseTab = tabIdx;
+        s.pauseCursor = 0;
+        this.markDirty();
+        return;
+      }
+      if (s.pauseTabIdx === 2) {
+        this.handleKeyAction('fire');
+      } else if (s.pauseTabIdx === 3) {
+        const row = Math.floor((gy - 60) / 22);
+        if (row >= 0 && row < s.pauseMenuItems.length) {
+          s.pauseCursor = row;
+          this.handleKeyAction('fire');
+        }
+      }
+      return;
+    }
+
+    if (s.screen === 'conversations') {
+      const list = this._getConversationsList();
+      const pageStart = Math.floor((s.convCursor | 0) / 6) * 6;
+      const row = Math.floor((gy - 36) / 25);
+      const idx = pageStart + row;
+      if (row >= 0 && row < 6 && idx < list.length) {
+        s.convCursor = idx;
+        this.handleKeyAction('fire');
+      }
+      return;
+    }
+
     if (s.screen === 'options') {
       const idx = Math.floor((gy - 40) / 28);
       if (idx >= 0 && idx < s.optionRows.length) {
@@ -623,23 +1416,48 @@ export class HighschoolApp {
       }
       return;
     }
+
+    if (s.screen === 'yearbook' || s.screen === 'help') {
+      this.handleKeyAction(gx < cw / 2 ? 'left' : 'right');
+      return;
+    }
+
+    if (s.screen === 'minimap') {
+      this.handleKeyAction('rsk');
+      return;
+    }
+
+    if (s.screen === 'about') {
+      this.handleKeyAction(gy > ch / 2 ? 'down' : 'up');
+      return;
+    }
+
+    if (s.screen === 'confirm' && s.confirmModal) {
+      s.confirmModal.cursor = gx < cw / 2 ? 0 : 1;
+      this.handleKeyAction('fire');
+      return;
+    }
+
     if (s.screen === 'flirt') {
-      const nChoices = this.world.activeDiaState?.choices?.length || 0;
-      if (nChoices > 0 && gy >= 100) {
-        const idx = Math.min(nChoices - 1, Math.floor((gy - 100) / 26));
-        s.choiceCursor = idx;
+      const choices = this.world.activeDiaState?.choices || [];
+      if (choices.length > 0 && gy >= 96) {
+        const idx = this._hitTestChoice(choices, 100, cw, gx, gy);
+        if (idx >= 0) s.choiceCursor = idx;
       }
       this.handleKeyAction('fire');
       return;
     }
+
     if (s.screen === 'mp_flirt') {
-      const nC = s.mpState?.choices?.length || 0;
-      if (nC > 0 && gy >= 102) {
-        s.mpChoiceCursor = Math.min(nC - 1, Math.floor((gy - 102) / 26));
+      const choices = s.mpState?.choices || [];
+      if (choices.length > 0 && gy >= 98) {
+        const idx = this._hitTestChoice(choices, 102, cw, gx, gy);
+        if (idx >= 0) s.mpChoiceCursor = idx;
       }
       this.handleKeyAction('fire');
       return;
     }
+
     if (s.screen === 'gameplay') {
       this.handleKeyAction('fire');
     }
@@ -703,6 +1521,9 @@ export class HighschoolApp {
         finished: false,
         players: seats.map((s, idx) => {
           const av = MP_AVATARS[s.avatarId % MP_AVATARS.length];
+          const spawn = this.world.rooms?.has(5)
+            ? this.world.findNearestWalkable(5, 220 + idx * 24, 258)
+            : { x: 220 + idx * 24, y: 258 };
           return {
             id: s.id,
             seat: s.seat,
@@ -711,8 +1532,8 @@ export class HighschoolApp {
             archetype: av.archetype,
             variant: av.variant,
             roomId: 5,
-            x: 220 + idx * 24,
-            y: 258,
+            x: spawn.x,
+            y: spawn.y,
             dir: 0,
             walking: false,
             score: 20,
@@ -885,6 +1706,10 @@ export class HighschoolApp {
   // ---------------- DOM Toolbar & Multiplayer Lobby ----------------
   openMpLobby(show) {
     this.mpLobbyOpen = !!show;
+    if (this.mpLobbyOpen) {
+      this.heldDirs.clear();
+      this.state.aboutFastScroll = false;
+    }
     if (typeof document === 'undefined') return;
     const el = document.getElementById('mp-lobby');
     if (el) el.hidden = !this.mpLobbyOpen;
@@ -967,11 +1792,11 @@ export class HighschoolApp {
       ? { sm: 'Góc nhìn: Nhỏ', md: 'Góc nhìn: Vừa', lg: 'Góc nhìn: Lớn' }
       : { sm: 'Zoom: Small', md: 'Zoom: Med', lg: 'Zoom: Large' };
     set('btn-zoom', zMap[this.zoomMode || 'md'] || zMap.md);
-    set('btn-mp-lobby', vi ? 'Online 2-4P' : 'Online 2-4P');
+    set('btn-mp-lobby', 'Online 2-4P');
     set('btn-keypad-toggle', vi ? 'Phím ĐT' : 'Keypad');
     set('btn-mp-host', vi ? 'Tạo phòng' : 'Create Room');
     set('btn-mp-join', vi ? 'Vào phòng' : 'Join Room');
-    set('btn-mp-copy', vi ? 'Copy Link' : 'Copy Link');
+    set('btn-mp-copy', 'Copy Link');
     set('btn-mp-leave', vi ? 'Rời phòng' : 'Leave');
     set('btn-mp-close', vi ? 'Đóng' : 'Close');
   }
@@ -1007,6 +1832,7 @@ export class HighschoolApp {
         avSel.appendChild(opt);
       }
       avSel.addEventListener('change', () => {
+        avSel.blur();
         const nameVal = document.getElementById('mp-player-name')?.value?.trim() || this.world.playerName;
         this.mp.updateProfile(nameVal, Number(avSel.value));
       });
@@ -1057,6 +1883,7 @@ export class HighschoolApp {
     const modeSel = document.getElementById('mp-mode-select');
     if (modeSel) {
       modeSel.addEventListener('change', () => {
+        modeSel.blur();
         this.mp.updateHostSettings({ roomConfig: { mode: modeSel.value } });
       });
     }
@@ -1067,32 +1894,53 @@ export class HighschoolApp {
       if (this.mp.sendChat(input.value)) input.value = '';
     });
 
-    // Virtual mobile phone keypad
+    // Virtual mobile phone keypad (D-pad + T9)
+    const numToDir = { num2: 'up', num4: 'left', num6: 'right', num8: 'down' };
     document.querySelectorAll('[data-key-action]').forEach((btn) => {
       const act = btn.getAttribute('data-key-action');
       const isDir = act === 'up' || act === 'down' || act === 'left' || act === 'right';
       btn.addEventListener('pointerdown', (e) => {
         e.preventDefault();
         btn.blur();
+        const isNameEntry = this.state.screen === 'char_select' && this.state.charSubMode === 'name';
+        if (!isNameEntry && act in numToDir) {
+          const mapped = numToDir[act];
+          this.heldDirs.add(mapped);
+          this.handleKeyAction(mapped);
+          return;
+        }
+        if (!isNameEntry && act === 'num5') {
+          this.handleKeyAction('fire');
+          return;
+        }
         if (isDir) this.heldDirs.add(act);
         this.handleKeyAction(act);
       });
-      const release = () => { if (isDir) this.heldDirs.delete(act); };
+      const release = () => {
+        if (isDir) this.heldDirs.delete(act);
+        if (act in numToDir) this.heldDirs.delete(numToDir[act]);
+      };
       btn.addEventListener('pointerup', release);
       btn.addEventListener('pointercancel', release);
       btn.addEventListener('pointerleave', release);
     });
   }
 
+  _applyZoomClass() {
+    if (typeof document === 'undefined') return;
+    const stage = document.querySelector('.stage');
+    if (stage) {
+      stage.classList.remove('zoom-sm', 'zoom-md', 'zoom-lg');
+      stage.classList.add(`zoom-${this.zoomMode || 'md'}`);
+    }
+  }
+
   cycleZoom() {
     const order = ['sm', 'md', 'lg'];
     const cur = order.indexOf(this.zoomMode || 'md');
     this.zoomMode = order[(cur + 1) % order.length];
-    const stage = document.querySelector('.stage');
-    if (stage) {
-      stage.classList.remove('zoom-sm', 'zoom-md', 'zoom-lg');
-      stage.classList.add(`zoom-${this.zoomMode}`);
-    }
+    this._applyZoomClass();
+    this._persistSave(this.save?.hasSave);
     this._syncToolbarText();
     this.markDirty();
   }
