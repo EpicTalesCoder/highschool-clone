@@ -929,21 +929,9 @@ export class WorldEngine {
     // Rebuild static tile collision + solid props/doors bit 4 (f.java:7641-7685)
     this._rebuildRoomCollision(room);
 
-    // Resolve safe walkable player spawn (must clear walls, props, closed doors, and ±4px hitbox)
-    const safe = this.findNearestWalkable(rid, sx, sy, { preferBounds: true });
-    this.player.x = safe.x;
-    this.player.y = safe.y;
-    this.player.prevX = safe.x;
-    this.player.prevY = safe.y;
-    this.player.interpValid = false; // Zero ghosting across room transitions
-
-    // Mark portals player spawns inside so they don't immediately ping-pong back (d.java:4134-4150)
-    for (const portal of this.portals) {
-      if (this._isInsideRect(this.player.x, this.player.y, portal)) {
-        portal.wasInside = true;
-      }
-    }
-
+    // Pre-position player near target before populating NPCs & running bE setup scripts
+    this.player.x = sx;
+    this.player.y = sy;
     this._populateRoomEntities(room, ch, chEnts);
 
     // Execute room entry script bE non-blocking setup (op 126 objectives, op 115 actor placements, etc.)
@@ -980,6 +968,22 @@ export class WorldEngine {
             break;
           }
         }
+      }
+    }
+
+    // Resolve safe walkable player spawn AFTER props, doors, and NPCs so player never wedges (p2_room_5 fix)
+    this._syncBlockingNpcTiles(room);
+    const safe = this.findNearestWalkable(rid, sx, sy, { preferBounds: true, requireOpenNeighbors: true });
+    this.player.x = safe.x;
+    this.player.y = safe.y;
+    this.player.prevX = safe.x;
+    this.player.prevY = safe.y;
+    this.player.interpValid = false; // Zero ghosting across room transitions
+
+    // Mark portals player spawns inside so they don't immediately ping-pong back (d.java:4134-4150)
+    for (const portal of this.portals) {
+      if (this._isInsideRect(this.player.x, this.player.y, portal)) {
+        portal.wasInside = true;
       }
     }
 
@@ -1123,15 +1127,23 @@ export class WorldEngine {
     return fallback;
   }
 
-  _resolveNpcName(castRaw, altFlag, idx) {
+  _resolveNpcName(castRaw, altFlag, arch) {
     // f.java:7225-7228 exact formula (no <=12 "Ty" clamp!)
-    let nameGid = 563 + castRaw;
+    const candidates = [];
     if (castRaw > 13 && castRaw < 34 && altFlag === 1) {
-      nameGid += 36;
+      candidates.push(563 + castRaw + 36);
     }
-    const rawName = this.str(nameGid, null, true);
-    if (rawName && rawName.trim().length > 0) return rawName.trim();
-    return `Student ${idx + 1}`;
+    candidates.push(563 + castRaw);
+    if (castRaw > 13 && castRaw < 34) {
+      candidates.push(563 + castRaw + 36);
+    }
+    for (const gid of candidates) {
+      const rawName = this.str(gid, null, true);
+      if (rawName && rawName.trim().length > 0) return rawName.trim();
+    }
+    // Clean role fallback without numbered "Student N" placeholders
+    if (arch === 6) return 'Staff';
+    return 'Classmate';
   }
 
   _populateRoomEntities(room, ch, chEnts = null) {
@@ -1189,9 +1201,9 @@ export class WorldEngine {
       const hidden = !inBounds(raw);
       const startPos = hidden
         ? { x: raw.x, y: raw.y }
-        : (this.isHitboxBlocked(room.id, raw.x, raw.y, 4)
-            ? this.findNearestWalkable(room.id, raw.x, raw.y)
-            : { x: raw.x, y: raw.y });
+        : (!this.isPixelBlocked(room.id, raw.x, raw.y, { ignoreActors: true })
+            ? { x: raw.x, y: raw.y }
+            : this.findNearestWalkable(room.id, raw.x, raw.y));
 
       let behavior = 'stand';
       let waypoints = null;
@@ -1229,8 +1241,8 @@ export class WorldEngine {
         ? rawDiaId
         : (scriptId === 0 && ch.diaIds.length > 0 ? ch.diaIds[diaCursor++ % ch.diaIds.length] : -1);
 
-      const npcName = this._resolveNpcName(castRaw, altFlag, i);
-      const castIdx = castRaw < YEARBOOK_COUNT ? castRaw : (castRaw % YEARBOOK_COUNT);
+      const npcName = this._resolveNpcName(castRaw, altFlag, arch);
+      const castIdx = castRaw < YEARBOOK_COUNT ? castRaw : undefined;
 
       this.npcs.push({
         id: raw.id,
@@ -1301,27 +1313,39 @@ export class WorldEngine {
     );
   }
 
-  findNearestWalkable(roomId, px, py, { preferBounds = false } = {}) {
+  findNearestWalkable(roomId, px, py, { preferBounds = false, requireOpenNeighbors = false } = {}) {
     const room = this.rooms.get(roomId);
     if (!room) return { x: 100, y: 100 };
     const startTx = Math.max(1, Math.min(room.w - 2, Math.floor(px / 12)));
     const startTy = Math.max(1, Math.min(room.h - 2, Math.floor(py / 12)));
 
-    const isGood = (cx, cy, strictBounds) => {
+    const isGood = (cx, cy, strictBounds, checkOpen) => {
       if (this.isHitboxBlocked(roomId, cx, cy, PLAYER_HITBOX_HALF)) return false;
       if (strictBounds && room.bounds.length > 0) {
-        return room.bounds.some((b) => !b.isFallback && this._isInsideRect(cx, cy, b));
+        if (!room.bounds.some((b) => this._isInsideRect(cx, cy, b))) return false;
+      }
+      if (checkOpen) {
+        if (this.npcs.some((n) => !n.hidden && Math.hypot(cx - n.x, cy - n.y) < 18)) return false;
+        let openCardinals = 0;
+        for (const [ox, oy] of [[-12, 0], [12, 0], [0, -12], [0, 12]]) {
+          if (!this.isHitboxBlocked(roomId, cx + ox, cy + oy, PLAYER_HITBOX_HALF)) openCardinals++;
+        }
+        if (openCardinals < 2) return false;
       }
       return true;
     };
 
     const startCx = startTx * 12 + 6;
     const startCy = startTy * 12 + 6;
-    if (isGood(startCx, startCy, false)) {
+    if (isGood(startCx, startCy, preferBounds, requireOpenNeighbors)) {
       return { x: startCx, y: startCy };
     }
 
-    for (const strict of (preferBounds ? [true, false] : [false])) {
+    const passes = requireOpenNeighbors
+      ? [[preferBounds, true], [false, true], [false, false]]
+      : (preferBounds ? [[true, false], [false, false]] : [[false, false]]);
+
+    for (const [strict, checkOpen] of passes) {
       for (let r = 1; r < Math.max(room.w, room.h); r++) {
         for (let dy = -r; dy <= r; dy++) {
           for (let dx = -r; dx <= r; dx++) {
@@ -1331,7 +1355,7 @@ export class WorldEngine {
             if (tx <= 0 || ty <= 0 || tx >= room.w - 1 || ty >= room.h - 1) continue;
             const cx = tx * 12 + 6;
             const cy = ty * 12 + 6;
-            if (isGood(cx, cy, strict)) return { x: cx, y: cy };
+            if (isGood(cx, cy, strict, checkOpen)) return { x: cx, y: cy };
           }
         }
       }
@@ -1930,15 +1954,22 @@ export class WorldEngine {
 
   _addFriend(npc) {
     if (!npc) return;
-    if (!this.friends.some((f) => f.castIdx === npc.castIdx && f.name === npc.name)) {
+    const keyName = npc.name || '';
+    const existing = this.friends.find((f) => (
+      (npc.castIdx !== undefined && f.castIdx === npc.castIdx && f.name === keyName) ||
+      (keyName && f.name === keyName)
+    ));
+    if (!existing) {
       this.friends.push({
         id: npc.id,
         castIdx: npc.castIdx,
-        name: npc.name,
+        name: keyName,
         archetype: npc.archetype,
         variant: npc.variant,
         flirted: Boolean(npc.flirted),
       });
+    } else if (npc.flirted) {
+      existing.flirted = true;
     }
   }
 

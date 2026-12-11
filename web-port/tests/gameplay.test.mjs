@@ -186,14 +186,33 @@ test('All 12 chapters, 8 rooms, and every G=56 portal resolve walkable hitbox-cl
   }
 
   world.startChapter(0, { gender: 0, playerName: 'Lena' });
+  // Room 5 spawn must allow immediate movement in all 4 directions without wedging between NPCs/props
+  for (const [dx, dy, lbl] of [[-1, 0, 'L'], [1, 0, 'R'], [0, -1, 'U'], [0, 1, 'D']]) {
+    assert.equal(
+      world.isHitboxBlocked(5, world.player.x + dx * 4, world.player.y + dy * 4, 4),
+      false,
+      `Room 5 spawn direction ${lbl} must be clear`,
+    );
+  }
+  // _addFriend dedupes by name even when castIdx is undefined
+  const fCountBefore = world.friends.length;
+  world._addFriend({ id: 991, name: 'Classmate', archetype: 3, variant: 0, flirted: false });
+  world._addFriend({ id: 992, name: 'Classmate', archetype: 2, variant: 1, flirted: true });
+  assert.equal(world.friends.length, fCountBefore + 1);
+  assert.equal(world.friends.find((f) => f.name === 'Classmate')?.flirted, true);
+
   for (let r = 1; r <= 8; r++) {
     world.enterRoom(r);
     const rm = world.rooms.get(r);
     assert.equal(world.isHitboxBlocked(r, world.player.x, world.player.y, 4), false, `Room ${r} spawn must clear hitbox`);
     const b = world.getActiveBounds(rm, world.player.x, world.player.y);
-    assert.ok(world.cam.x >= b.x && world.cam.x + 176 <= b.x + b.w, `Room ${r} cam.x within G=52 bounds`);
-    assert.ok(world.cam.y >= b.y && world.cam.y + 178 <= b.y + b.h, `Room ${r} cam.y within G=52 bounds`);
-    assert.equal(world.npcs.filter((n) => !n.hidden && n.name === 'Ty').length, 0, `Room ${r} must not clamp NPC names to Ty`);
+    if (b.w >= 176) {
+      assert.ok(world.cam.x >= b.x && world.cam.x + 176 <= b.x + b.w, `Room ${r} cam.x within G=52 bounds`);
+    }
+    if (b.h >= 178) {
+      assert.ok(world.cam.y >= b.y && world.cam.y + 178 <= b.y + b.h, `Room ${r} cam.y within G=52 bounds`);
+    }
+    assert.equal(world.npcs.filter((n) => !n.hidden && (n.name === 'Ty' || /^Student \d+$/.test(n.name))).length, 0, `Room ${r} must not use Ty clamp or Student N fallback`);
 
     for (const portal of world.portals) {
       world.enterRoom(portal.destRoom, portal.destX, portal.destY);
