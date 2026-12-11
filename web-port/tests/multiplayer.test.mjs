@@ -153,6 +153,9 @@ test('Shell state machine: T9/keyboard name entry, confirm modals, pause->help/o
   app.audio.play = (id, loop) => {
     if (loop) playedBgm.push(id);
   };
+  app.audio.playBgm = (id, loop = true) => {
+    if (loop !== false) playedBgm.push(id);
+  };
 
   // 1. Char select T9 + direct keyboard name entry
   app.setScreen('main_menu');
