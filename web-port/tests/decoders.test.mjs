@@ -120,5 +120,5 @@ test('All 8 campus rooms, 5 modular CHARACTERS, and 12 Yearbook profiles decode'
     assert.ok(prof.quote.length > 0, `Yearbook[${i}] should have quote`);
   }
 
-  assert.equal(CHAPTERS.length, 6);
+  assert.equal(CHAPTERS.length, 12);
 });
