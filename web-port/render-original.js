@@ -418,19 +418,19 @@ export class OriginalRenderer {
       const baseName = appState.draftName ?? '';
       const pending = appState.t9PendingChar || '';
       const display = `${promptPrefix}${baseName}${pending}`;
-      fs.drawString(ctx, display, 14, 154, LEFT | TOP, FONT_BLACK);
+      fs.drawString(ctx, display, 14, 162, LEFT | TOP, FONT_BLACK);
       if (this.blinkPhase === 0) {
         const w = fs.measureWidth(display);
         ctx.fillStyle = '#000000';
-        ctx.fillRect(14 + w + 1, 162, 6, 2);
+        ctx.fillRect(14 + w + 1, 170, 6, 2);
       }
       const hint = this.i18n.t('nameHint') || 'Type A-Z or 2-9 (T9)';
-      fs.drawString(ctx, hint, cx, 174, HCENTER | TOP, FONT_NAVY);
+      fs.drawString(ctx, hint, cx, 180, HCENTER | TOP, FONT_NAVY);
     } else {
       const desc = this.world.str(gender === 0 ? 1119 : 1120) || (gender === 0 ? 'Lena' : 'Ben');
       const lines = fs.wrapText(desc, VIEW_W - 28);
       for (let i = 0; i < Math.min(4, lines.length); i++) {
-        fs.drawString(ctx, lines[i], cx, 145 + i * 10, HCENTER | TOP, FONT_BLACK);
+        fs.drawString(ctx, lines[i], cx, 160 + i * 9, HCENTER | TOP, FONT_BLACK);
       }
     }
 
@@ -871,17 +871,17 @@ export class OriginalRenderer {
       this._fSmall().drawString(ctx, `${this.i18n.t('attraction')}: ${st.attraction}/${st.threshold}`, cx, 3, HCENTER | TOP, FONT_NAVY);
     }
 
-    // Stage portraits above speech card (y=30..92)
+    // Stage portraits above speech card (y=30..78, feet resting cleanly on card top)
     const npcArch = this.world.activeNpc?.archetype || (this.world.gender === 0 ? 2 : 3);
     const npcSpr = this.world.getCharacterSprite(npcArch, this.world.activeNpc?.variant || 0);
     if (npcSpr) {
       const poseAnim = st.poseId > 0 ? st.poseId : (st.mood ? 24 : 1);
       const safeAnim = poseAnim < npcSpr.anims.length ? poseAnim : 1;
-      npcSpr.drawAnimFrame(ctx, safeAnim, 0, 34, 92, 0);
+      npcSpr.drawAnimFrame(ctx, safeAnim, 0, 34, 78, 0);
     }
     const playerSpr = this.world.getCharacterSprite(this.world.player.archetype, this.world.player.variant || 0);
     if (playerSpr) {
-      playerSpr.drawAnimFrame(ctx, 1, 0, VIEW_W - 34, 92, 0);
+      playerSpr.drawAnimFrame(ctx, 1, 0, VIEW_W - 34, 78, 0);
     }
 
     // /6[44] Flirt speech stage card (f.java:5100-5107)
@@ -1151,11 +1151,25 @@ export class OriginalRenderer {
     ];
     fl.drawString(ctx, tabTitles[tab].toUpperCase(), cx, 22, HCENTER | VCENTER, FONT_WHITE);
 
-    // Interactive tab strip rects at bottom of phone keypad (for pointer hit-testing)
+    // Interactive phone keypad tab strip (y=160..182) cleanly visible & clickable
+    const shortTabs = [
+      this.i18n.t('tabObjectives') || 'Goals',
+      this.i18n.t('tabInventory') || 'Bag',
+      this.i18n.t('tabFriends') || 'Friends',
+      this.i18n.t('skMenu') || 'Menu',
+    ];
     appState.pauseTabRects = [];
     for (let i = 0; i < 4; i++) {
-      const tx = 14 + i * 38;
-      appState.pauseTabRects.push({ x: tx, y: 150, w: 36, h: 42, idx: i });
+      const tx = 13 + i * 38;
+      const tw = 36;
+      const ty = 160;
+      const th = 22;
+      const isAct = i === tab;
+      ctx.fillStyle = isAct ? '#fffb99' : '#242223';
+      ctx.fillRect(tx, ty, tw, th);
+      drawRectMIDP(ctx, tx, ty, tw - 1, th - 1, isAct ? '#000000' : '#ffffff');
+      fs.drawString(ctx, shortTabs[i].slice(0, 7), tx + (tw >> 1), ty + 7, HCENTER | TOP, isAct ? FONT_BLACK : FONT_WHITE);
+      appState.pauseTabRects.push({ x: tx, y: ty, w: tw, h: th, idx: i });
     }
 
     if (tab === 0) {
@@ -1174,10 +1188,10 @@ export class OriginalRenderer {
     } else if (tab === 1) {
       const inv = this.world.inventory || [];
       if (inv.length === 0) {
-        fs.drawString(ctx, this.i18n.t('emptyInv'), cx, 82, HCENTER | TOP, textPal);
+        fs.drawString(ctx, this.i18n.t('emptyInv'), cx, 78, HCENTER | TOP, textPal);
       } else {
-        for (let i = 0; i < Math.min(8, inv.length); i++) {
-          fs.drawString(ctx, `- ${inv[i]}`, 18, 42 + i * 12, LEFT | TOP, textPal);
+        for (let i = 0; i < Math.min(7, inv.length); i++) {
+          fs.drawString(ctx, `- ${inv[i]}`, 18, 41 + i * 11, LEFT | TOP, textPal);
         }
       }
     } else if (tab === 2) {
@@ -1201,13 +1215,17 @@ export class OriginalRenderer {
         { id: 'main_menu', label: this.i18n.t('tabMenu') },
       ];
       const pCur = appState.pauseCursor | 0;
-      for (let i = 0; i < Math.min(5, items.length); i++) {
-        const iy = 48 + i * 19;
+      for (let i = 0; i < Math.min(4, items.length); i++) {
+        const iy = 49 + i * 19;
         const isSel = i === pCur;
+        const item = items[i];
+        const rawLabel = typeof item === 'string'
+          ? (this.i18n.t(item === 'resume' ? 'skResume' : item === 'main_menu' ? 'tabMenu' : item) || item)
+          : (item?.label || item?.id || '');
         if (ui32 && isSel) {
           ui32.drawFrame(ctx, 3 + (i % 5), cx, iy, 0, 0);
         }
-        fs.drawString(ctx, items[i].label.toUpperCase(), cx, iy - 4, HCENTER | TOP, isSel ? FONT_BLACK : textPal);
+        fs.drawString(ctx, String(rawLabel).toUpperCase(), cx, iy - 4, HCENTER | TOP, isSel ? FONT_BLACK : textPal);
         appState.choiceRects.push({ x: 16, y: iy - 9, w: 144, h: 18, idx: i });
       }
     }
