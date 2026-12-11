@@ -1,7 +1,7 @@
 // Port of h.java:109-1257, 1905-1998 & g.java:102-129 (Gameloft BSprite v2 0x05df decoder & renderer)
 import {
   s8, u8, u16LE, s16LE, u32LE, s32LE,
-  drawRectMIDP, drawLineMIDP, argbIntToCss,
+  drawRectMIDP, drawLineMIDP, argbIntToCss, rgbIntToCss,
 } from './midp-graphics.js';
 
 // Port of g.java:102-129: J2ME/MIDP transform -> BSprite transform
@@ -189,36 +189,44 @@ export function transformArgbBuffer(src, w, h, trans) {
       si = w * h - 1;
       while (si >= 0) dst[di++] = src[si--];
       return { data: dst, w, h };
-    case 4:
+    case 4: {
+      // h.java:1939-1950 + f.java:13910-13917 (var1=dstW=h, var2=dstH=w)
       di = w * h;
-      for (let x = h - 1; x >= 0; x--) {
+      for (let x = w - 1; x >= 0; x--) {
         let k = x;
-        for (let y = w - 1; y >= 0; y--, k += h) dst[--di] = src[k];
+        for (let y = h - 1; y >= 0; y--, k += w) dst[--di] = src[k];
       }
       return { data: dst, w: h, h: w };
-    case 5:
+    }
+    case 5: {
+      // h.java:1951-1962 + f.java:13910-13917 (TRANS_ROT90)
       di = w * h;
-      for (let x = 0; x < h; x++) {
+      for (let x = 0; x < w; x++) {
         let k = x;
-        for (let y = w - 1; y >= 0; y--, k += h) dst[--di] = src[k];
+        for (let y = h - 1; y >= 0; y--, k += w) dst[--di] = src[k];
       }
       return { data: dst, w: h, h: w };
-    case 6:
+    }
+    case 6: {
+      // h.java:1963-1974 + f.java:13910-13917 (TRANS_ROT270)
       di = w * h;
       si = w * h - 1;
-      for (let x = h - 1; x >= 0; x--) {
+      for (let x = w - 1; x >= 0; x--) {
         let k = si--;
-        for (let y = w - 1; y >= 0; y--, k -= h) dst[--di] = src[k];
+        for (let y = h - 1; y >= 0; y--, k -= w) dst[--di] = src[k];
       }
       return { data: dst, w: h, h: w };
-    case 7:
+    }
+    case 7: {
+      // h.java:1975-1986 + f.java:13910-13917
       di = w * h;
-      let base = w * h - h;
-      for (let x = h - 1; x >= 0; x--) {
+      let base = w * h - w;
+      for (let x = w - 1; x >= 0; x--) {
         let k = base++;
-        for (let y = w - 1; y >= 0; y--, k -= h) dst[--di] = src[k];
+        for (let y = h - 1; y >= 0; y--, k -= w) dst[--di] = src[k];
       }
       return { data: dst, w: h, h: w };
+    }
   }
   return { data: src, w, h };
 }
@@ -582,14 +590,38 @@ export class BSprite {
     return c;
   }
 
-  drawModule(ctx, modIdx, x, y, trans = 0, palIdx = this.curPal) {
-    let resolvedMod = modIdx;
+  resolveModuleId(modIdx) {
     if (this.curModuleMap >= 0) {
       const map = this.moduleMaps.get(this.curModuleMap);
-      if (map && resolvedMod >= 0 && resolvedMod < map.length) {
-        resolvedMod = map[resolvedMod];
+      if (map && modIdx >= 0 && modIdx < map.length) {
+        const mapped = map[modIdx];
+        if (mapped >= 0 && mapped < (this.sharedDataOwner || this).modules.length) {
+          return mapped;
+        }
       }
     }
+    return modIdx;
+  }
+
+  getNonEmptyAnimFrame(animIdx, preferredAfIdx = 0) {
+    const a = this.anims[animIdx];
+    if (!a || a.afCount <= 0) return 0;
+    const total = a.afCount;
+    const start = ((preferredAfIdx % total) + total) % total;
+    for (let step = 0; step < total; step++) {
+      const cand = (start + step) % total;
+      const af = this.aframes[a.firstAf + cand];
+      if (!af) continue;
+      const frId = af.frameIdLo | ((af.flags & 0xc0) << 2);
+      const b = this.frameBounds[frId];
+      if (b && b.w > 0 && b.h > 0) return cand;
+    }
+    return start;
+  }
+
+  drawModule(ctx, modIdx, x, y, trans = 0, palIdx = this.curPal) {
+    // Port of h.java:971-1068: map module ID once via curModuleMap
+    const resolvedMod = this.resolveModuleId(modIdx);
     const owner = this.sharedDataOwner || this;
     const mod = owner.modules[resolvedMod];
     if (!mod) return;
@@ -604,12 +636,44 @@ export class BSprite {
 
     if (mod.kind !== 0) {
       if (!ctx) return;
-      const css = argbIntToCss(mod.color);
+      // h.java:996-1003: MIDP Graphics treats alpha 0x00 and 0xff as opaque
+      const aByte = (mod.color >>> 24) & 0xff;
+      const css = (aByte === 0 || aByte === 0xff) ? rgbIntToCss(mod.color) : argbIntToCss(mod.color);
       ctx.fillStyle = css;
       if (mod.kind === 1) {
         drawRectMIDP(ctx, x, y, Math.max(0, w - 1), Math.max(0, h - 1), css);
       } else if (mod.kind === 2) {
         ctx.fillRect(Math.round(x), Math.round(y), w, h);
+      } else if ((mod.kind === 3 || mod.kind === 4) && mod.extra) {
+        // h.java:1005-1031: drawArc / fillArc
+        let startDeg = mod.extra[0];
+        let arcDeg = mod.extra[1];
+        if (trans & 1) startDeg = 90 - startDeg;
+        if (trans & 2) {
+          startDeg = -startDeg;
+          arcDeg = -arcDeg;
+        }
+        if (trans & 4) startDeg -= 90;
+        const rx = w / 2;
+        const ry = h / 2;
+        if (rx > 0 && ry > 0 && arcDeg !== 0) {
+          const cx = Math.round(x) + rx;
+          const cy = Math.round(y) + ry;
+          const a0 = (-startDeg * Math.PI) / 180;
+          const a1 = (-(startDeg + arcDeg) * Math.PI) / 180;
+          const ccw = arcDeg > 0;
+          ctx.beginPath();
+          if (mod.kind === 4) ctx.moveTo(cx, cy);
+          ctx.ellipse(cx, cy, rx, ry, 0, a0, a1, ccw);
+          if (mod.kind === 4) {
+            ctx.closePath();
+            ctx.fill();
+          } else {
+            ctx.strokeStyle = css;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
       } else if (mod.kind === 6 && mod.extra) {
         const [x1, y1, x2, y2] = mod.extra;
         drawLineMIDP(ctx, x, y, x + x1, y + y1, css);
@@ -618,9 +682,9 @@ export class BSprite {
       } else if (mod.kind === 7 && mod.extra) {
         const [x1, y1, x2, y2] = mod.extra;
         ctx.beginPath();
-        ctx.moveTo(x, y);
-        ctx.lineTo(x + x1, y + y1);
-        ctx.lineTo(x + x2, y + y2);
+        ctx.moveTo(Math.round(x), Math.round(y));
+        ctx.lineTo(Math.round(x + x1), Math.round(y + y1));
+        ctx.lineTo(Math.round(x + x2), Math.round(y + y2));
         ctx.closePath();
         ctx.fill();
       }
@@ -637,22 +701,17 @@ export class BSprite {
   _drawFrameInternal(ctx, frameIdx, x, y, flags, box = null, palIdx = this.curPal) {
     const fr = this.frames[frameIdx];
     if (!fr) return;
+    const owner = this.sharedDataOwner || this;
     for (let i = 0; i < fr.fmCount; i++) {
       const fm = this.fmodules[fr.firstFm + i];
       if (!fm) continue;
       let fFlags = fm.flags;
-      let modId = fm.modIdLo | ((fFlags & 0xc0) << 2);
+      const rawModId = fm.modIdLo | ((fFlags & 0xc0) << 2);
       const isSubFrame = (fFlags & 16) !== 0;
 
-      if (!isSubFrame && this.curModuleMap >= 0) {
-        const map = this.moduleMaps.get(this.curModuleMap);
-        if (map && modId >= 0 && modId < map.length) {
-          modId = map[modId];
-        }
-      }
-
-      const owner = this.sharedDataOwner || this;
-      const mod = !isSubFrame ? owner.modules[modId] : null;
+      // h.java:645-689: map once for width/height lookup, pass rawModId to drawModule (which maps once)
+      const mappedId = isSubFrame ? rawModId : this.resolveModuleId(rawModId);
+      const mod = !isSubFrame ? owner.modules[mappedId] : null;
       let w = mod ? mod.w : 0;
       let h = mod ? mod.h : 0;
       if (fFlags & 4) {
@@ -682,9 +741,9 @@ export class BSprite {
       const dy = y + oy;
 
       if (isSubFrame) {
-        this._drawFrameInternal(ctx, modId, dx, dy, fFlags & 15, box, palIdx);
+        this._drawFrameInternal(ctx, rawModId, dx, dy, fFlags & 15, box, palIdx);
       } else if (box) {
-        if (mod && mod.kind === 0) {
+        if (mod && (w > 0 || h > 0)) {
           let bw = mod.w;
           let bh = mod.h;
           if ((fFlags & 4) !== 0) {
@@ -698,7 +757,7 @@ export class BSprite {
           if (dy + bh > box[3]) box[3] = dy + bh;
         }
       } else {
-        this.drawModule(ctx, modId, dx, dy, fFlags & 15, palIdx);
+        this.drawModule(ctx, rawModId, dx, dy, fFlags & 15, palIdx);
       }
     }
   }

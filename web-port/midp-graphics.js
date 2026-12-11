@@ -4,9 +4,9 @@ export const VIEW_W = 176;
 export const VIEW_H = 208;
 export const HUD_H = 30;
 export const GAME_VIEW_H = VIEW_H - HUD_H; // f.java:344 cf = cx - 30 = 178
-export const GAMEPLAY_VIEW_W = 240;
-export const GAMEPLAY_VIEW_H = 284;
-export const GAMEPLAY_WORLD_H = GAMEPLAY_VIEW_H - HUD_H - 13;
+export const GAMEPLAY_VIEW_W = VIEW_W;
+export const GAMEPLAY_VIEW_H = VIEW_H;
+export const GAMEPLAY_WORLD_H = GAME_VIEW_H;
 
 // J2ME Graphics anchor bitmasks
 export const HCENTER = 1;

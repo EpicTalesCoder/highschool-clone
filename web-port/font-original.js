@@ -264,54 +264,57 @@ export class OriginalFont {
     return lines;
   }
 
-  _drawDiacriticMarks(ctx, x, baselineY, adv, baseChar, marks, crossbar, palIdx) {
+  _drawDiacriticMarks(ctx, x, lineTopY, adv, baseChar, marks, crossbar, palIdx) {
     const css = this._getInkCss(palIdx);
     ctx.fillStyle = css;
     const cx = Math.round(x + Math.max(1, (adv >> 1)));
     const isUpper = baseChar >= 'A' && baseChar <= 'Z';
-    let topY = baselineY + (isUpper ? 0 : 1);
+    // Exact top pixel row of base glyph in /2[1] (topOffset=5) and /2[2] (topOffset=8)
+    const baseY = lineTopY + this.topOffset;
+    const glyphTop = baseY + (isUpper ? -6 : -4);
 
     if (crossbar) {
-      const barY = baselineY + (isUpper ? 4 : 3);
-      ctx.fillRect(Math.round(x) - 1, barY, Math.min(4, adv + 1), 1);
+      const barY = glyphTop + (isUpper ? 3 : 2);
+      ctx.fillRect(Math.round(x) - 1, barY, Math.min(4, adv), 1);
     }
 
     let hasTopShape = false;
     for (const m of marks) {
       if (m === NFD_MARK.CIRCUMFLEX) {
-        ctx.fillRect(cx - 1, topY, 1, 1);
-        ctx.fillRect(cx, topY - 1, 1, 1);
-        ctx.fillRect(cx + 1, topY, 1, 1);
-        topY -= 2;
+        ctx.fillRect(cx - 1, glyphTop - 2, 1, 1);
+        ctx.fillRect(cx, glyphTop - 3, 1, 1);
+        ctx.fillRect(cx + 1, glyphTop - 2, 1, 1);
         hasTopShape = true;
       } else if (m === NFD_MARK.BREVE) {
-        ctx.fillRect(cx - 1, topY - 1, 1, 1);
-        ctx.fillRect(cx, topY, 1, 1);
-        ctx.fillRect(cx + 1, topY - 1, 1, 1);
-        topY -= 2;
+        ctx.fillRect(cx - 1, glyphTop - 3, 1, 1);
+        ctx.fillRect(cx, glyphTop - 2, 1, 1);
+        ctx.fillRect(cx + 1, glyphTop - 3, 1, 1);
         hasTopShape = true;
       } else if (m === NFD_MARK.HORN) {
-        ctx.fillRect(Math.round(x + adv - 1), baselineY + 1, 2, 1);
-        ctx.fillRect(Math.round(x + adv), baselineY + 2, 1, 1);
+        const hx = Math.round(x + adv - 1);
+        ctx.fillRect(hx, glyphTop - 1, 2, 1);
+        ctx.fillRect(hx, glyphTop, 1, 1);
       }
     }
 
-    const toneY = hasTopShape ? topY : topY;
+    const toneX = hasTopShape ? cx + 2 : cx;
+    const toneY = hasTopShape ? glyphTop - 3 : glyphTop - 2;
     for (const m of marks) {
       if (m === NFD_MARK.ACUTE) {
-        ctx.fillRect(cx, toneY, 1, 1);
-        ctx.fillRect(cx + 1, toneY - 1, 1, 1);
+        ctx.fillRect(toneX, toneY, 1, 1);
+        ctx.fillRect(toneX + 1, toneY - 1, 1, 1);
       } else if (m === NFD_MARK.GRAVE) {
-        ctx.fillRect(cx - 1, toneY - 1, 1, 1);
-        ctx.fillRect(cx, toneY, 1, 1);
+        ctx.fillRect(toneX - 1, toneY - 1, 1, 1);
+        ctx.fillRect(toneX, toneY, 1, 1);
       } else if (m === NFD_MARK.HOOK) {
-        ctx.fillRect(cx, toneY - 1, 2, 1);
-        ctx.fillRect(cx, toneY, 1, 1);
+        ctx.fillRect(toneX, toneY - 1, 2, 1);
+        ctx.fillRect(toneX, toneY, 1, 1);
       } else if (m === NFD_MARK.TILDE) {
-        ctx.fillRect(cx - 1, toneY, 2, 1);
-        ctx.fillRect(cx, toneY - 1, 2, 1);
+        ctx.fillRect(toneX - 1, toneY, 2, 1);
+        ctx.fillRect(toneX, toneY - 1, 2, 1);
       } else if (m === NFD_MARK.DOT_BELOW) {
-        ctx.fillRect(cx, baselineY + this.charHeight, 1, 1);
+        const dotY = (baseChar === 'y' || baseChar === 'Y') && !isUpper ? baseY + 3 : baseY + 2;
+        ctx.fillRect(cx, dotY, 1, 1);
       }
     }
   }
