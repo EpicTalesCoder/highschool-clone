@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { loadAllPacks } from '../pack-loader.js';
-import { WorldEngine } from '../world-engine.js';
+import { WorldEngine, CHAPTERS, LEVEL_THRESHOLDS } from '../world-engine.js';
 import { HighschoolApp } from '../game.js';
 import { loadSaveData, saveGameData, clearSaveData } from '../storage-i18n.js';
 
@@ -174,4 +174,90 @@ test('Room spawns mixed walking, standing, and sitting NPCs with smooth walker m
     assert.ok(Number.isFinite(lerpPos.x) && Number.isFinite(lerpPos.y));
   }
   assert.ok(walkedDistance > 5, `Expected walking NPCs to move smoothly, got total dist=${walkedDistance}`);
+});
+
+test('All 12 chapters, 8 rooms, and every G=56 portal resolve walkable hitbox-clear spawns and G=52 camera bounds', async () => {
+  const world = await createBootedWorld();
+
+  for (let i = 0; i < CHAPTERS.length; i++) {
+    world.startChapter(i, { gender: i % 2, playerName: 'Tester' });
+    assert.equal(world.isHitboxBlocked(world.roomId, world.player.x, world.player.y, 4), false, `Chapter ${i} spawn must be clear`);
+    assert.ok(world.objectives.length >= 1, `Chapter ${i} should have objectives`);
+  }
+
+  world.startChapter(0, { gender: 0, playerName: 'Lena' });
+  for (let r = 1; r <= 8; r++) {
+    world.enterRoom(r);
+    const rm = world.rooms.get(r);
+    assert.equal(world.isHitboxBlocked(r, world.player.x, world.player.y, 4), false, `Room ${r} spawn must clear hitbox`);
+    const b = world.getActiveBounds(rm, world.player.x, world.player.y);
+    assert.ok(world.cam.x >= b.x && world.cam.x + 176 <= b.x + b.w, `Room ${r} cam.x within G=52 bounds`);
+    assert.ok(world.cam.y >= b.y && world.cam.y + 178 <= b.y + b.h, `Room ${r} cam.y within G=52 bounds`);
+    assert.equal(world.npcs.filter((n) => !n.hidden && n.name === 'Ty').length, 0, `Room ${r} must not clamp NPC names to Ty`);
+
+    for (const portal of world.portals) {
+      world.enterRoom(portal.destRoom, portal.destX, portal.destY);
+      assert.equal(
+        world.isHitboxBlocked(world.roomId, world.player.x, world.player.y, 4),
+        false,
+        `Portal ${portal.id} -> room ${portal.destRoom} must land walkable`,
+      );
+    }
+    world.enterRoom(r);
+  }
+});
+
+test('G=6 doors level-gate & auto-open, G=56 portal walks warp, G=18 compass routes, and state serializes', async () => {
+  const world = await createBootedWorld();
+  world.startChapter(0, { gender: 0, playerName: 'Lena' });
+
+  // G=18 compass should guide toward opening objective target
+  assert.equal(world.compass.visible, true);
+  assert.ok(world.compass.animDir >= 28 && world.compass.animDir <= 36);
+
+  // Room 1 has a level-locked / locked door (id=10112) and unlocked doors
+  world.enterRoom(1);
+  assert.ok(world.doors.length >= 4);
+  const lockedDoor = world.doors.find((d) => d.locked);
+  assert.ok(lockedDoor, 'Room 1 should have a locked G=6 door');
+  world.player.x = lockedDoor.x;
+  world.player.y = lockedDoor.y + 16;
+  const hit = world.interact();
+  assert.equal(hit.type, 'locked_door');
+  assert.ok(hit.text.length > 0);
+
+  // Unlocked door opens when player approaches within range
+  const openDoor = world.doors.find((d) => !d.locked && world.level >= d.reqLevel);
+  assert.ok(openDoor);
+  world.player.x = openDoor.x;
+  world.player.y = openDoor.y + 12;
+  world.stepWorldTick(0, 0);
+  assert.equal(openDoor.open, true);
+
+  // Stepping into enabled G=56 portal warps cleanly
+  const portal = world.portals.find((p) => p.enabled && p.destRoom === 5);
+  assert.ok(portal);
+  portal.wasInside = false;
+  world.player.x = portal.x + (portal.w >> 1) - 4;
+  world.player.y = portal.y + (portal.h >> 1);
+  const res = world.stepWorldTick(1, 0);
+  assert.equal(res.warped, true);
+  assert.equal(world.roomId, 5);
+
+  // Level thresholds follow J2ME d.f[] (100, 200, ...)
+  world.popularity = 20;
+  world.level = 0;
+  const leveled = world.addPopularity(80);
+  assert.equal(leveled, true);
+  assert.equal(world.level, 1);
+  assert.equal(world.maxPopularity, LEVEL_THRESHOLDS[1]);
+
+  // Serialize / Restore round-trip
+  world.inventory.push('Hall Pass');
+  const snap = world.serializeState();
+  const world2 = await createBootedWorld();
+  world2.restoreState(snap);
+  assert.equal(world2.roomId, world.roomId);
+  assert.equal(world2.level, 1);
+  assert.deepEqual(world2.inventory, ['Hall Pass']);
 });

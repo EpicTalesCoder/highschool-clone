@@ -149,6 +149,18 @@ export function getBankString(banks, gid) {
   return list[idx] || '';
 }
 
+/**
+ * Strip J2ME inline formatting tokens (`\^`, `\_`, `\0..\9`, bare `_`, `\[...]`)
+ * for clean plain-text UI rendering (f.java:2661-2800, h.java:1349).
+ */
+export function stripFormatMarkers(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/\\\[[^\]]*\]/g, '')
+    .replace(/\\[\^_0-9]/g, '')
+    .replace(/(^|[^\\])_/g, '$1');
+}
+
 export function resolveGameString(raw, {
   gender = 0,
   playerName = '',
@@ -157,6 +169,7 @@ export function resolveGameString(raw, {
   counters = null,
   params = null,
   stripEmoteTags = true,
+  stripFormatting = false,
 } = {}) {
   if (!raw) return '';
   let str = String(raw);
@@ -180,10 +193,11 @@ export function resolveGameString(raw, {
     str = str.slice(0, start) + picked + str.slice(end + 1);
   }
 
-  // %l / %b protagonist names (f.java:2683-2697)
+  // %l / %b / %n protagonist names (f.java:2683-2697; EN[1717])
   const activeLena = gender === 0 && playerName ? playerName : lenaName;
   const activeBen = gender === 1 && playerName ? playerName : benName;
-  str = str.replace(/%l/g, activeLena).replace(/%b/g, activeBen);
+  const activeName = gender === 0 ? activeLena : activeBen;
+  str = str.replace(/%l/g, activeLena).replace(/%b/g, activeBen).replace(/%n/g, activeName);
 
   // %s0..%s9 substitutions (f.java:14194-14226)
   if (params && params.length > 0) {
@@ -193,9 +207,16 @@ export function resolveGameString(raw, {
     });
   }
 
+  // Bare '_' is a zero-width line-wrap hint in J2ME BSprite font (h.java:1349) — never printed
+  str = str.replace(/(^|[^\\])_/g, '$1');
+
   // Optional strip \[0|0|4] inline emote tokens (f.java:2775-2801)
   if (stripEmoteTags) {
     str = str.replace(/\\\[[^\]]*\]/g, '');
+  }
+
+  if (stripFormatting) {
+    str = str.replace(/\\[\^_0-9]/g, '');
   }
 
   return str;
